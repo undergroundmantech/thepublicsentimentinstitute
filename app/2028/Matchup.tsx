@@ -111,7 +111,7 @@ export default function Matchup({ base, cands, mode, grid = [], gnames }: { base
           {a != null && <div><span>2024</span><b>{fmtMg(a)}</b></div>}
           {a != null && <div><span>Shift</span><b className={m - a < 0 ? "d" : "r"}>{fmtMg(m - a)}</b></div>}
         </div>
-        {st === "AK" && <div className="x28-tipf">Alaska is forecast statewide and spread over its boroughs by their 2024 presidential and 2026 Senate lean. Alaska reports 2024 by district, so there is no borough 2024 result to compare.</div>}
+        {st === "AK" && <div className="x28-tipf">Alaska&apos;s boroughs start from their 2024 presidential result, estimated from Pew&apos;s county file because Alaska reports by district, and move with the modeled voters of each borough.</div>}
         {st === "CT" && <div className="x28-tipf">Connecticut is forecast statewide and spread over its eight counties by their 2024 lean and 2020 to 2024 swing</div>}
       </>
     );

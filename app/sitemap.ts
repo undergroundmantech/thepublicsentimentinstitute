@@ -41,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u("/accuracy", today, "daily", 1),
     u("/most-accurate-pollster", today, "weekly", 1),
     u("/on-point-polling", today, "weekly", 1),
+    u("/nvidia-inception", "2026-11-30", "monthly", 0.7),
     u("/forecast/2026", "2026-11-03", "yearly", 0.9),
     u("/swingometer", fc, "daily", 0.9),
     u("/what-if", fc, "daily", 0.9),

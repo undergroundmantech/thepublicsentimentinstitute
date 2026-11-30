@@ -134,7 +134,8 @@ export const MENU: NavGroup[] = [
       ] },
       { h: "Our record", links: [
         { href: "/accuracy", label: "The 2026 accuracy report", note: "Every race against the count" },
-        { href: "/most-accurate-pollster", label: "Pollster ranking", note: "D +13.1 against a D +14.0 count, second of 42" },
+        { href: "/most-accurate-pollster", label: "Pollster ranking", note: "D +13.1 against a D +14.0 count, second of 28" },
+        { href: "/nvidia-inception", label: "NVIDIA Inception Program", note: "On Point Polling is a member" },
         { href: "/on-point-polling/polls", label: "Poll releases" },
         { href: "/on-point-polling/methodology", label: "Methodology" },
       ] },

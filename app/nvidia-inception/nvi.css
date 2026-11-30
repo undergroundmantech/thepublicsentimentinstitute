@@ -1,0 +1,36 @@
+/* Nov 30 2026: the NVIDIA Inception membership page, on the site's own dark tokens. NVIDIA Green belongs to the badge only,
+   so nothing here uses it; the badge sits on a white panel because the badge pack has no dark background version. */
+.nvi { display: grid; gap: 8px; }
+.nvi-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; padding: 18px 0 10px; }
+.nvi-hero h1 { margin: 10px 0 12px; font: 800 clamp(32px, 4.6vw, 56px)/1.02 var(--font-d); letter-spacing: -.035em; text-wrap: balance; }
+.nvi-hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nvi-hero .lede { max-width: 68ch; color: var(--ink2); font-size: 16px; line-height: 1.6; margin: 0; }
+.nvi-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.nvi-badge { display: inline-flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 16px; }
+.nvi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.nvi-card { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: 18px; border: 1px solid var(--line2); background: rgba(var(--line-rgb), .04); }
+.nvi-card .k { font: 700 10.5px/1 var(--font-m); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.nvi-card h2 { margin: 2px 0 0; font: 800 19px/1.2 var(--font-d); letter-spacing: -.02em; }
+.nvi-card p { margin: 0; color: var(--ink2); font-size: 14px; line-height: 1.55; }
+.nvi-card a { color: var(--hi, #c08ad9); font-weight: 700; font-size: 13.5px; text-decoration: none; margin-top: 4px; }
+.nvi-card a:hover { text-decoration: underline; }
+.nvi-record { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 28px; border-radius: 20px; border: 1px solid var(--line2); background: var(--bg3); }
+.nvi-record h2 { margin: 8px 0; font: 800 clamp(22px, 2.6vw, 30px)/1.15 var(--font-d); letter-spacing: -.02em; text-wrap: balance; }
+.nvi-record p { margin: 0; color: var(--ink2); max-width: 70ch; line-height: 1.55; }
+.nvi-faq h2 { font: 800 22px/1.2 var(--font-d); margin: 0 0 10px; }
+.nvi-faq details { border-top: 1px solid var(--line2); padding: 12px 2px; }
+.nvi-faq summary { cursor: pointer; font-weight: 700; }
+.nvi-faq p { color: var(--ink2); margin: 8px 0 0; line-height: 1.55; }
+.nvi-legal { margin: 24px 0 8px; font-size: 11px; color: var(--mute); max-width: 90ch; }
+/* the home page strip */
+.nvi-home { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 18px 22px; border-radius: 18px; border: 1px solid var(--line2); background: rgba(var(--line-rgb), .04); color: inherit; text-decoration: none; }
+.nvi-home:hover, .nvi-home:focus-visible { border-color: rgba(192, 138, 217, .55); }
+.nvi-home .t { font: 800 18px/1.25 var(--font-d); }
+.nvi-home .s { color: var(--ink2); font-size: 13.5px; margin-top: 4px; }
+.nvi-home .go { font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.nvi-home .nvi-mark { font: 700 10.5px/1 var(--font-m); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.nvi-home small { display: block; margin-top: 6px; font-size: 10px; color: var(--mute); }
+@media (max-width: 760px) {
+  .nvi-hero, .nvi-record { grid-template-columns: 1fr; }
+  .nvi-home { grid-template-columns: 1fr; }
+}

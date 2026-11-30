@@ -22,6 +22,7 @@ import { featured } from "@/app/2028/data28";
 import { STATE_NAME } from "@/app/2028/lib";
 import { STATES as ST27, stateModel } from "@/app/2027/data27";
 import StayConnected from "@/app/components/StayConnected";
+import HomeInception from "@/app/nvidia-inception/HomeInception";
 import { articleBySlug } from "@/app/analysis/lib";
 const APPROVAL_POLLS = aggPolls("trump-approval");
 const GENERIC_POLLS = aggPolls("generic-ballot");
@@ -98,6 +99,7 @@ export default function Home() {
           odds: [{ l: "White House 2028", v: pair.pD, href: "/2028" }, ...g27.map((S) => ({ l: S.name, v: 1 - S.pR, href: `/2027/${S.slug}` }))],
           cta: [{ label: "The 2028 forecast", href: "/2028" }, { label: "2027 governors", href: "/2027" }, { label: "Play Campaign 2028", href: "/play" }] }} />
       <HomeNext />
+      <HomeInception />
       <ResultsBand />
       <HomeDeck />
       <HomeWhatIf />

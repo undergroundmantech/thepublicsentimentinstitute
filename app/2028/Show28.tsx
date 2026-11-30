@@ -49,8 +49,6 @@ export default function Show28({ why, res, dp, rp, dvp, rvp }: { why: Why; res: 
   const LBL: Record<string, string> = { col: "Cost of living", health: "Health care", corruption: "Corruption", immig: "Immigration", civil: "Civil rights", crime: "Crime", educ: "Schools and housing", energy: "Energy and climate", guns: "Guns", foreign: "Foreign policy" };
   const issueRows = low && high ? Object.keys(LBL).map((k) => ({ k, lo: (low as unknown as Record<string, number>)[k], hi: (high as unknown as Record<string, number>)[k] })).sort((a, b) => (b.lo - b.hi) - (a.lo - a.hi)) : [];
   const open = why.notes.filter((n) => n.kind.startsWith("Openness"));
-  const drivers = why.notes.filter((n) => n.kind.startsWith("2026 turnout"));
-  const DRV: Record<string, string> = { college: "College graduates", hisp: "Hispanic voters", black: "Black voters", young: "Young voters", old: "Seniors", rural: "Rural voters", evang: "Evangelicals" };
   return (
     <section className="s28-card g28-show" aria-labelledby="g28-sh">
       <div className="g28-show-h"><h2 id="g28-sh">Who shows up, and why</h2><span>Every voter group&apos;s chance to vote, for this ballot</span></div>
@@ -121,11 +119,6 @@ export default function Show28({ why, res, dp, rp, dvp, rvp }: { why: Why; res: 
           <ul className="g28-chipsx">{open.map((n) => <li key={n.item}><b>{n.value.toFixed(1)}%</b> {n.item}</li>)}</ul>
           <p className="s28-say">2024 nonvoters: {why.flow.filter((x) => x.from === "Did not vote").map((x) => `${x.to} ${x.share.toFixed(0)}%`).join(", ")}. A third party ticket brings some of them out: each ticket&apos;s new voters come from its message, its media audience and how many low propensity voters it reaches, county by county.</p>
           {tks.length ? <ul className="g28-chipsx">{tks.map((t) => <li key={t.key} style={{ borderColor: t.color }}><b style={{ color: t.color }}>+{fmtN(t.newV ?? 0)}</b> new voters for {t.name} · {((100 * (t.newV ?? 0)) / Math.max(1, t.votes)).toFixed(0)}% of its vote</li>)}</ul> : null}
-        </div>
-        <div>
-          <h3>What moved turnout in 2026</h3>
-          <p className="s28-say">Turnout against the 2026 forecast, points per standard deviation of each county trait, carried into 2028.</p>
-          <ul className="g28-chipsx">{drivers.map((n) => <li key={n.item} className={n.value >= 0 ? "up" : "dn"}><b>{sign(n.value, 2)}</b> {DRV[n.item] ?? n.item}</li>)}</ul>
         </div>
       </div>
     </section>

@@ -1,26 +1,24 @@
-// Nov 30 2026: the ad diet. One place decides where ads may run and how many a page may hold, so no page has to be
-// edited to turn its ads down. Every AdUnit on the site asks here before it renders.
+// Nov 30 2026: the ad diet, set to Medium. One place decides where ads may run and how many a page may hold, so no
+// page has to be edited to turn its ads up or down. Every AdUnit on the site asks here before it renders.
 //
-//   Ad free     the home page, every forecast, the 2028 and 2027 desks, the game, the polling firm's own pages, the
-//               accuracy record, and the private desks. These are the pages that sell On Point, so they stay clean.
-//   One ad      results, early vote maps, poll averages, candidate profiles and other reference pages.
-//   Two ads     long reads: analysis pieces and news stories.
+//   No ads      the game, the private desks, embeds, the live monitor and the contact and search pages.
+//   One ad      the home page, the 2028 and 2027 desks, the polling firm's own pages and the accuracy record.
+//   Two ads     everything else: every forecast, poll average, results page, analysis piece and news story.
 //
-// The AdSense script itself only loads on a page that is allowed an ad (see loadAdsense below), so the ad free pages
-// never load Google's ad code at all, and Auto ads, anchors and vignettes have nothing to run on there.
+// The AdSense script itself only loads on a page that places an ad (see loadAdsense below), so the ad free pages never
+// load Google's ad code at all, and Auto ads, anchors and vignettes have nothing to run on there.
 
 const FREE = [
-  /^\/$/, /^\/forecast(\/|$)/, /^\/2028(\/|$)/, /^\/2027(\/|$)/, /^\/play(\/|$)/, /^\/on-point-polling(\/|$)/,
-  /^\/accuracy(\/|$)/, /^\/most-accurate-pollster(\/|$)/, /^\/what-if(\/|$)/, /^\/swingometer(\/|$)/, /^\/majority-tracker(\/|$)/,
-  /^\/contact(\/|$)/, /^\/search(\/|$)/, /^\/embed(\/|$)/, /^\/portal(\/|$)/, /^\/backroom(\/|$)/, /^\/desk(\/|$)/, /^\/admin(\/|$)/,
-  /^\/results\/monitor(\/|$)/, /^\/results\/tonight(\/|$)/, /^\/maps\/electoral(\/|$)/, /^\/brasil(\/|$)/,
+  /^\/play(\/|$)/, /^\/contact(\/|$)/, /^\/search(\/|$)/, /^\/embed(\/|$)/, /^\/portal(\/|$)/, /^\/backroom(\/|$)/, /^\/desk(\/|$)/,
+  /^\/admin(\/|$)/, /^\/results\/monitor(\/|$)/, /^\/results\/tonight(\/|$)/, /^\/maps\/electoral(\/|$)/, /^\/brasil(\/|$)/,
+  /^\/swingometer\/studio(\/|$)/, /^\/on-point-polling\/portal(\/|$)/, /^\/nvidia-inception(\/|$)/,
 ];
-const LONG = [/^\/analysis\/./, /^\/news\/story\/./];
+const ONE = [/^\/$/, /^\/2028(\/|$)/, /^\/2027(\/|$)/, /^\/on-point-polling(\/|$)/, /^\/accuracy(\/|$)/, /^\/most-accurate-pollster(\/|$)/];
 
 /** How many ads this page may show: 0, 1 or 2. */
 export function adCap(path: string): number {
   if (!path || FREE.some((r) => r.test(path))) return 0;
-  return LONG.some((r) => r.test(path)) ? 2 : 1;
+  return ONE.some((r) => r.test(path)) ? 1 : 2;
 }
 
 // the ads a page has already placed; the count starts over on every page change
