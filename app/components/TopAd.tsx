@@ -6,8 +6,9 @@ import AdUnit from "./AdUnit";
 
 export const NO_ADS = ["/play", "/portal", "/backroom", "/desk", "/admin", "/results/monitor", "/results/tonight"];
 export const noAds = (path: string) => NO_ADS.some((p) => path === p || path.startsWith(p + "/"));
+// Nov 30 2026: retired. The banner under the navigation bar was the first thing on every page; it no longer renders.
 export default function TopAd() {
   const path = usePathname() || "";
-  if (noAds(path)) return null;
-  return <AdUnit key={path} format="horizontal" minH={90} className="top" />;
+  void path; void AdUnit;
+  return null;
 }

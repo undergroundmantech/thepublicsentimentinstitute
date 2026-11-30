@@ -14,7 +14,7 @@ import "./[id]/stateResults.css";
 import "../monitor/monitor.css";
 
 export const metadata: Metadata = seo({
-  title: "2026 Election Results: Live Senate, Governor and House Results by State | On Point Politics", absoluteTitle: true, path: "/results/2026",
+  title: "2026 Election Results: Final Senate, Governor and House Results by State | On Point Politics", absoluteTitle: true, path: "/results/2026",
   description: "Live November 3, 2026 election results for every Senate, governor and House race and every statewide office, ballot measure and state legislature On Point Politics forecasts, state by state, with the expected vote beside the count.",
   keywords: ["2026 election results", "midterm election results", "election results tonight", "senate results 2026", "governor results 2026", "house results 2026"],
 });

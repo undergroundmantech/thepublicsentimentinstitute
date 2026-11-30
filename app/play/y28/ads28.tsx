@@ -12,6 +12,9 @@ import React, { useEffect, useRef, useState } from "react";
 import SiteAd from "@/app/components/AdUnit";
 
 export const SLOT = "1176653089";
+// Nov 30 2026: the game runs ad free. No breaks between weeks, no sponsor buttons, no panels, so the web version plays
+// like the Steam game it is turning into. Flip to true to bring the breaks and rewards back.
+export const GAME_ADS = false;
 
 type AdW = Window & { adsbygoogle?: unknown[]; adBreak?: (o: Record<string, unknown>) => void; adConfig?: (o: Record<string, unknown>) => void };
 const w = () => (typeof window === "undefined" ? null : (window as AdW));
@@ -34,7 +37,7 @@ let lastBreak = 0;
 /** A full screen ad at a natural pause. Resolves when it is over, or right away when no ad shows. */
 export function adBreak(name: string, type: "start" | "next" | "browse" = "next"): Promise<void> {
   return new Promise((done) => {
-    const x = w(); if (!x) return done();
+    const x = w(); if (!x || !GAME_ADS) return done();
     // never two in a row: Google spaces them too, this only saves a wasted request
     if (Date.now() - lastBreak < 25_000) return done();
     adSetup(); let over = false, showing = false; const finish = () => { if (!over) { over = true; mute?.(false); done(); } };
@@ -53,7 +56,8 @@ export function adBreak(name: string, type: "start" | "next" | "browse" = "next"
 export function useReward(name: string, key: string | number) {
   const [ready, setReady] = useState(false); const show = useRef<(() => void) | null>(null); const cb = useRef<((ok: boolean) => void) | null>(null);
   useEffect(() => {
-    adSetup(); setReady(false); show.current = null; let live = true;
+    setReady(false); show.current = null; if (!GAME_ADS) return;
+    adSetup(); let live = true;
     push({
       type: "reward", name,
       beforeAd: () => { if (document.fullscreenElement) leaveNative?.(); mute?.(true); },
@@ -78,6 +82,7 @@ export function RewardBtn({ name, k, label, note, onReward, className }: { name:
 
 /** A display ad in the site's one ad panel, the same look as every other ad on the site. */
 export function AdUnit({ minH, className }: { format?: string; minH?: number; className?: string; k?: string }) {
+  if (!GAME_ADS) return null;
   return <SiteAd minH={minH} className={className} />;
 }
 

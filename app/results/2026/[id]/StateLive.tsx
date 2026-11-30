@@ -83,7 +83,7 @@ export default function StateLive({ groups, st }: { groups: LiveGroup[]; st?: st
           </ul>
         </section>
       )}
-      <p className="srs-live">{live.loading ? "Connecting to live returns" : live.at ? `Live returns from civicAPI, last read ${live.at.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" })} Eastern. Before the polls close every race shows the On Point forecast.` : "Before the polls close every race shows the On Point forecast."}</p>
+      <p className="srs-live">{live.loading ? "Connecting to live returns" : live.at ? `Live returns from civicAPI, last read ${live.at.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" })} Eastern. The final count beside the final On Point forecast.` : "The final count beside the final On Point forecast."}</p>
     </div>
   );
 }

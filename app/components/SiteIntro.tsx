@@ -8,12 +8,13 @@ import { Icon, Lockup } from "./opp/Logo";
 // `?intro=1` forces it back up for review; `?nointro=1` suppresses it.
 const SEEN_KEY = "psi-intro-v2";
 
+// Nov 30 2026: the season after the midterms. What a new reader can do here now.
 const FEATURES: [string, string, string][] = [
-  ["Polls", "Polling averages", "Every tracked race, weighted by recency, sample and pollster quality."],
-  ["Forecast", "The 2026 forecast, scored", "The final forecast as published on November 3, and how every call held up against the count."],
-  ["Results", "The 2026 results", "Every November 3 race on one globe, county by county."],
-  ["News", "News from every side", "Headlines from Left, Center and Right outlets, grouped by story, with neutral summaries."],
-  ["Fieldwork", "Polls by On Point Polling", "Original surveys fielded by On Point Polling."],
+  ["2028", "The 2028 forecast", "Every matchup, the primaries and the map, state by state and county by county."],
+  ["Game", "Campaign 2028", "The free game on the forecast's own numbers: run for president and win it county by county."],
+  ["2027", "The 2027 governors", "Kentucky, Mississippi and Louisiana, the next races on the calendar."],
+  ["2026", "The midterms, scored", "The final 2026 forecast against the count, and every result by county."],
+  ["Polls", "Polls and fieldwork", "Polling averages for every race and original surveys by On Point Polling."],
 ];
 
 export default function SiteIntro() {
@@ -25,6 +26,9 @@ export default function SiteIntro() {
     try {
       const q = new URLSearchParams(window.location.search);
       if (q.has("nointro")) return;
+      // Nov 30 2026: only on the home page. A reader who arrives from a search on a results or poll page gets the page
+      // they asked for, not a dialog over it.
+      if (!q.has("intro") && window.location.pathname !== "/") return;
       if (!q.has("intro") && localStorage.getItem(SEEN_KEY)) return;
     } catch {
       return;
@@ -128,7 +132,7 @@ export default function SiteIntro() {
         <div className="body">
           <div className="eye g">Welcome</div>
           <h2 id="opp-intro-title">This is <em>On Point Politics</em></h2>
-          <p className="lede">The new home for polling averages, the 2026 forecast, live election results and news from every side, with fieldwork by On Point Polling.</p>
+          <p className="lede">The 2028 forecast and the game built on it, the 2027 governor races, the 2026 midterms scored race by race, and polls from every side, with fieldwork by On Point Polling.</p>
           {FEATURES.map(([k, t, s]) => (
             <div className="feat" key={k}>
               <div className="k">{k}</div>

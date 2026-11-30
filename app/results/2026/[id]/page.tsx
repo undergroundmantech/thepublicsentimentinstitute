@@ -63,14 +63,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const st = BY_SLUG()[key];
   if (st) {
     const m = stateMeta(st);
-    return seo({ title: `${m.name} Election Results 2026: Live ${m.parts || "Race"} Count | On Point Politics`, absoluteTitle: true, path: `/results/2026/${key}`, type: "article",
-      description: `Live ${m.name} election results for November 3, 2026, race by race: ${[m.sen ? `Senate, ${who(m.sen)}` : null, m.gov ? `governor, ${who(m.gov)}` : null].filter(Boolean).join("; ") || `${m.rs.length} races`}, with the On Point forecast beside the count and results by county.`,
+    return seo({ title: `${m.name} Election Results 2026: Final ${m.parts || "Race"} Results by County | On Point Politics`, absoluteTitle: true, path: `/results/2026/${key}`, type: "article",
+      description: `Final ${m.name} election results for November 3, 2026, race by race: ${[m.sen ? `Senate, ${who(m.sen)}` : null, m.gov ? `governor, ${who(m.gov)}` : null].filter(Boolean).join("; ") || `${m.rs.length} races`}, with the On Point forecast beside the count and results by county.`,
       keywords: [`${m.name} election results`, `${m.name} election results 2026`, `${m.name} results tonight`, `${m.name} senate results`, `${m.name} governor results`, `${m.name} midterm results`] });
   }
   const r = races().find((x) => x.id === key);
   if (!r) return {};
   const w = who(r);
-  return seo({ title: `${r.nm} Results 2026: Live Count${w && r.k !== "measure" ? `, ${w}` : ""} | On Point Politics`, absoluteTitle: true, path: `/results/2026/${encodeURIComponent(r.id)}`, type: "article",
+  return seo({ title: `${r.nm} Results 2026: Final Count${w && r.k !== "measure" ? `, ${w}` : ""} | On Point Politics`, absoluteTitle: true, path: `/results/2026/${encodeURIComponent(r.id)}`, type: "article",
     description: `Live results for the ${r.nm} race on November 3, 2026${w && r.k !== "measure" ? `, ${w}` : ""}: the count as it comes in, county by county, against the On Point Politics forecast, with an estimate of the final result.` });
 }
 
@@ -81,7 +81,7 @@ function StatePage({ st }: { st: string }) {
   const nHouse = rs.filter((r) => r.k === "house").length, nState = rs.filter((r) => r.k === "state").length, nMeas = rs.filter((r) => r.k === "measure").length;
   const marquee = [sen ? `the Senate race between ${between(sen)}` : null, gov ? `the governor race between ${between(gov)}` : null].filter(Boolean).join(" and ");
   const counts = [nHouse ? `${nHouse} House ${nHouse === 1 ? "seat" : "seats"}` : null, nState ? `${nState} statewide ${nState === 1 ? "office" : "offices"}` : null, nMeas ? `${nMeas} ballot ${nMeas === 1 ? "measure" : "measures"}` : null].filter(Boolean);
-  const lede = `Live ${name} election results for November 3, 2026${marquee ? `: ${marquee}` : ""}${counts.length ? `${marquee ? ", plus " : ": "}${counts.length > 1 ? `${counts.slice(0, -1).join(", ")} and ${counts[counts.length - 1]}` : counts[0]}` : ""}. ${close ?? ""} Until votes are counted each race shows the On Point forecast; returns fill in as counties report.`;
+  const lede = `Final ${name} election results for November 3, 2026${marquee ? `: ${marquee}` : ""}${counts.length ? `${marquee ? ", plus " : ": "}${counts.length > 1 ? `${counts.slice(0, -1).join(", ")} and ${counts[counts.length - 1]}` : counts[0]}` : ""}. Each race shows the count beside the final On Point forecast, county by county.`;
   const ORDER: XRace["k"][] = ["sen", "gov", "house", "state", "measure", "leg", "other"];
   const groups: LiveGroup[] = ORDER.map((k) => {
     const all = rs.filter((r) => r.k === k).sort((a, b) => (k === "house" ? Number(a.id.split("-")[2]) - Number(b.id.split("-")[2]) : a.nm.localeCompare(b.nm)));
@@ -90,13 +90,12 @@ function StatePage({ st }: { st: string }) {
       more: all.length > cap ? { n: all.length - cap, href: `/results/2026?st=${st}` } : undefined };
   }).filter((g) => g.rows.length);
   const faq: [string, string][] = [
-    ...(close ? [[`When do polls close in ${name}?`, `${close} Results begin to appear here as soon as the first counties report.`] as [string, string]] : []),
     ...(sen && favored(sen) ? [[`Who is favored in the ${name} Senate race?`, `${who(sen)}. ${favored(sen)}`] as [string, string]] : []),
     ...(gov && favored(gov) ? [[`Who is favored in the ${name} governor race?`, `${who(gov)}. ${favored(gov)}`] as [string, string]] : []),
     [`Where can I see ${name} results by county?`, `Open any race on this page for its county by county count, the share of the expected vote in, and an estimate of the final margin from the counties still out.`],
-    [`How often do these results update?`, `The page reads the live count from civicAPI, which gathers it from state and county election offices, about once a minute on election night.`],
+    [`Are these the final ${name} results?`, `Yes. The count is final as reported by state and county election offices through civicAPI, shown beside the final On Point forecast, which was frozen before the first polls closed on November 3.`],
+    [`What comes next in ${name}?`, `The 2028 presidential race. See where ${name} stands in the On Point 2028 forecast, or run for president yourself in Campaign 2028, the free game built on it.`],
   ];
-  const evSlug = slug;
   return (
     <main className="opp srs">
       <JsonLd data={graph(pageLd({ name: `${name} election results 2026`, description: lede, path: p }), crumbsLd([["Home", "/"], ["Results", "/results"], ["2026", "/results/2026"], [name, p]]), faqLd(faq))} />
@@ -109,7 +108,8 @@ function StatePage({ st }: { st: string }) {
           <Link className="btn sm" href="/results/2026">All 2026 results</Link>
           <Link className="btn sm" href="/results/monitor">Situation Monitor</Link>
           <a className="btn sm" href="#past">Past results by county</a>
-          <Link className="btn sm" href={`/maps/early-vote/${evSlug}`}>{name} early vote</Link>
+          <Link className="btn sm white" href={`/2028/${st.toLowerCase()}`}>{name} in the 2028 forecast</Link>
+          <Link className="btn sm" href="/play">Play Campaign 2028</Link>
           {sen ? <Link className="btn sm" href={forecastHref(sen)}>Senate forecast</Link> : null}
           {gov ? <Link className="btn sm" href={forecastHref(gov)}>Governor forecast</Link> : null}
         </div>
@@ -117,7 +117,7 @@ function StatePage({ st }: { st: string }) {
       <StateLive groups={groups} st={st} />
       <StateCharts state={name} races={rs.filter((r) => r.k === "sen" || r.k === "gov").map((r) => ({ id: r.id, label: rs.filter((x) => x.k === r.k).length > 1 ? short(r) : KIND_LABEL[r.k] }))} />
       <PastResults st={st} stateName={name} />
-      <AlertSignup from="results" title={`${name} results in your inbox`} note="The On Point newsletter: the final forecast before Election Day and the results as races are called. Free, and you can leave any time." />
+      <AlertSignup from="results" title={`${name} and the 2028 race in your inbox`} note="The On Point newsletter: the 2028 forecast as it moves and the 2027 governor races. Free, and you can leave any time." />
       <AdUnit />
       <section className="srs-faq" aria-labelledby="srs-faq">
         <h2 id="srs-faq">{name} results, answered</h2>

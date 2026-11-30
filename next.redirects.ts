@@ -8,8 +8,11 @@ const p = (source: string, destination: string, permanent = true): Redirect => (
 export const redirects: Redirect[] = [
   // Nov 8 2026: after the midterms the early vote tracker, Brazil 2026 and the election night pages are retired; their
   // addresses go to the pages that replaced them. The code stays in the repo and can be deleted later.
-  p("/maps/early-vote", "/accuracy"),
-  p("/maps/early-vote/:path*", "/accuracy"),
+  // Nov 30 2026: a state's early vote page now goes to that state's final results, not the national report, so the
+  // reader who searched for Texas lands on Texas; the hub goes to the 2026 results map
+  p("/maps/early-vote", "/results/2026"),
+  p("/maps/early-vote/:state", "/results/2026/:state"),
+  p("/maps/early-vote/:state/:path*", "/results/2026/:state"),
   p("/brasil", "/"),
   p("/brasil/:path*", "/"),
   p("/results", "/results/2026"),
@@ -30,7 +33,7 @@ export const redirects: Redirect[] = [
   p("/early-vote", "/accuracy"),
   p("/early-voting", "/accuracy"),
   p("/early-vote-tracker", "/accuracy"),
-  p("/early-vote/:state", "/accuracy"),
+  p("/early-vote/:state", "/results/2026/:state"),
   // Oct 24 2026: Indiana's comptroller race was listed twice, as auditor and as comptroller; one page now
   p("/forecast/statewide/in/comptroller", "/forecast/statewide/in/auditor"),
   p("/results/2026/comp-IN", "/results/2026/aud-IN"),

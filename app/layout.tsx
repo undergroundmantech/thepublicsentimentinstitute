@@ -35,7 +35,6 @@ import VideoPromo from "./components/VideoPromo";
 import { FLAG_VALUES, flagJson } from "./lib/flagValues";
 import { KEYWORDS, SITE, graph, orgLd } from "./lib/seo";
 import AdSlot from "./components/AdSlot";
-import TopAd from "./components/TopAd";
 import SiteSignup from "./components/SiteSignup";
 
 // Same type system as the main site: Geist for display and body, JetBrains Mono for data.
@@ -83,10 +82,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Nov 23 2026: the sketchbook look is retired. The site runs the On Point UI, dark first, glass surfaces. */}
         <script dangerouslySetInnerHTML={{ __html: SK_INIT }} />
         <script dangerouslySetInnerHTML={{ __html: LITE_INIT_SCRIPT }} />
-        {/* Google AdSense: the account tag that verifies onpointpolitics.us, and the AdSense loader, as AdSense asks, in
-            the head of every page. public/ads.txt carries the same publisher id. */}
+        {/* Google AdSense: the account tag that verifies onpointpolitics.us. public/ads.txt carries the same publisher id.
+            Nov 30 2026: the AdSense loader no longer sits in the head of every page. app/lib/adPolicy.ts loads it only
+            when a page that is allowed ads places one, so ad free pages never run Auto ads, anchors or vignettes. */}
         <meta name="google-adsense-account" content="ca-pub-7542770820535344" />
-        <script async data-ad-frequency-hint="30s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7542770820535344" crossOrigin="anonymous" />
         <link rel="alternate" type="text/plain" title="On Point Politics for language models" href="/llms.txt" />
         <JsonLd data={graph(orgLd())} />
       </head>
@@ -98,7 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <RouteFx />
         <Navbar />
         <main className="opp-main">
-          <div className="opp-page"><TopAd />{children}</div>
+          <div className="opp-page">{children}</div>
         </main>
         <SiteSignup />
         <AdSlot />
