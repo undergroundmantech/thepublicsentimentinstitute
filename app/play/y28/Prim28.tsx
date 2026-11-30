@@ -12,6 +12,8 @@ import { seedOf } from "../px/sprites";
 import { sfx, music } from "../px/sound";
 import { onRecord, storyOf, recordOn, recallText } from "./story28";
 import { adBreak, RewardBtn } from "./ads28";
+import * as NX from "./next28";
+import { ExpectBar } from "./Next28UI";
 
 type Tab = "state" | "nat" | "field" | "wire";
 export default function Prim28({ d, g, commit, onDone }: { d: E.Data; g: Game; commit: (x: Game) => void; onDone: (x: Game) => void }) {
@@ -159,6 +161,7 @@ export default function Prim28({ d, g, commit, onDone }: { d: E.Data; g: Game; c
             </div>
           ) : null}
           {tab === "wire" ? <ul className="y28-wire">{g.log.slice().reverse().slice(0, 40).map((l, k) => <li key={k} className={l.kind}><b>T{l.t + 1}</b> {l.s}</li>)}</ul> : null}
+          <ExpectBar d={d} P={P} states={T.states} onLower={(st) => run((x) => NX.lowerBar(d, x.P!, st), st)} />
           <div className="y28-end-bar">{T.debate && !debated ? <span className="px-tag hot">Debate this turn</span> : null}<button type="button" className="px-press" onClick={endTurn}>{T.debate && !debated ? "Take the debate stage" : T.states.length ? `Voting day: ${T.label}` : "End the turn"}</button></div>
         </div>
       </div>

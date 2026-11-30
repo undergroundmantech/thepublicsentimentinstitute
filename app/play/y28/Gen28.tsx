@@ -21,8 +21,10 @@ import * as MO from "./more28";
 import * as CT from "./cty28";
 import County28 from "./County28";
 import { adBreak, RewardBtn } from "./ads28";
+import * as NX from "./next28";
+import { PlatformPane, VotersPane, NewsPane, PollOrder, RunFileBar } from "./Next28UI";
 
-type Tab = "state" | "types" | "groups" | "early" | "camp" | "ticket" | "oppo" | "polls" | "wire";
+type Tab = "state" | "plat" | "voters" | "news" | "types" | "groups" | "early" | "camp" | "ticket" | "oppo" | "polls" | "wire";
 /** A debate's name from the calendar, which negotiations can change. */
 const debName = (S: E.GenS, x?: { w: number; kind: "pres" | "vp" }) => {
   if (!x) return "Debate"; if (x.kind === "vp") return "Vice presidential debate";
@@ -30,7 +32,7 @@ const debName = (S: E.GenS, x?: { w: number; kind: "pres" | "vp" }) => {
   return k === pres.length - 1 && k > 0 ? "Final presidential debate" : `${["First", "Second", "Third", "Fourth"][k] ?? "Another"} presidential debate`;
 };
 const TM_KEYS = Object.keys(TM.DEPTS) as TM.Dept[];
-const TABS: [Tab, string][] = [["state", "State"], ["types", "Voter types"], ["groups", "Groups"], ["early", "Early vote"], ["camp", "Campaign"], ["ticket", "Ticket"], ["oppo", "Oppo"], ["polls", "Polls"], ["wire", "Wire"]];
+const TABS: [Tab, string][] = [["state", "State"], ["plat", "Platform"], ["voters", "Voters"], ["news", "News"], ["types", "Voter types"], ["groups", "Groups"], ["early", "Early vote"], ["camp", "Campaign"], ["ticket", "Ticket"], ["oppo", "Oppo"], ["polls", "Polls"], ["wire", "Wire"]];
 
 export default function Gen28({ d, g, commit, onDone }: { d: E.Data; g: Game; commit: (x: Game) => void; onDone: (x: Game) => void }) {
   const S = g.Gn!; const me = S.me, op = S.op; const opP: E.Party = S.party === "D" ? "R" : "D";
@@ -85,7 +87,14 @@ export default function Gen28({ d, g, commit, onDone }: { d: E.Data; g: Game; co
     const x = structuredClone(g); const c0 = x.Gn!.cash; const r = fn(x); setToast({ t: r.t, ok: r.ok && (r.fx ?? 0) >= 0, k: Date.now() });
     { const dc = x.Gn!.cash - c0; if (dc > 0) x.Gn!.raised = (x.Gn!.raised ?? 0) + dc; else x.Gn!.spent = (x.Gn!.spent ?? 0) - dc; }
     if (r.ok && x.Gn!.days < S.days) { const t = MO.tired(x.Gn!, x); if (t) { x.log.push({ t: x.Gn!.week, kind: "bad", s: t, fx: -0.12 }); r.t = `${r.t} ${t}`; r.fx = -0.12; } }
-    if (r.ok) { commit(x); sfx((r.fx ?? 0) < 0 ? "bad" : "good"); if (at) setBurst([{ st: at, kind: "burst", t0: performance.now() }]); } else sfx("buzz");
+    if (r.ok) { NX.logAct(x.Gn!, r.t, at); commit(x); sfx((r.fx ?? 0) < 0 ? "bad" : "good"); if (at) setBurst([{ st: at, kind: "burst", t0: performance.now() }]); } else sfx("buzz");
+  };
+  // the Steam systems: a policy rollout, the news desk, commissioned polls (next28.ts)
+  const applyPlat = (pos: number[]) => {
+    const x = structuredClone(g); const s = x.Gn!; const r = NX.setPlatform(d, s, pos); setToast({ t: r.t, ok: r.ok && (r.fx ?? 0) >= 0, k: Date.now() });
+    if (!r.ok) { sfx("buzz"); return; }
+    NX.logAct(s, r.t); x.log.push({ t: s.week, kind: "you", s: r.t, fx: r.fx }); commit(x); sfx((r.fx ?? 0) < 0 ? "bad" : "good");
+    if (r.lines) setFx({ title: "Policy rollout", lines: r.lines });
   };
   const answer = (i: number) => {
     const x = structuredClone(g); const c = x.Gn!.cards[x.Gn!.cards.length - 1]; const o = c.opts[i];
@@ -106,6 +115,7 @@ export default function Gen28({ d, g, commit, onDone }: { d: E.Data; g: Game; co
     const r = E.answerCrisis(c, i, x, s.mgr, E.DIFF[s.diff].neg); const F = SY.storyOf(s).flags; let soft = 1;
     if (r.fx < 0 && F.prebuttal) { soft *= 0.6; delete F.prebuttal; } if (r.fx < 0 && F.vetted === 1) { soft *= 0.75; F.vetted = 2; }
     r.fx *= soft; s.nat += r.fx; s.crisis = null; SY.afterCrisis(s, c.id, o.label, r.bad);
+    if (r.bad) NX.addScar(s, c.title, Math.min(1.4, 0.6 + Math.abs(r.fx)));
     if (o.label === "Hit back" || o.label === "Counterattack") { s.enth[0] = Math.min(100, s.enth[0] + 1.5); s.enth[1] = Math.min(100, s.enth[1] + 1); }
     x.log.push({ t: s.week, kind: r.fx >= 0 ? "you" : "bad", s: `${c.title}: ${o.label.toLowerCase()}. ${r.bad ? "It went badly." : "It held."}`, fx: r.fx }); commit(x);
     setFx({ title: r.bad ? `${o.label}: it went badly` : `${o.label}: it held`, lines: [{ l: "Your national margin", v: r.fx }, ...(soft < 1 ? [{ l: "Your team was ready", v: -r.fx / soft + r.fx }] : [])] }); sfx(r.bad ? "bad" : "good");
@@ -389,6 +399,7 @@ export default function Gen28({ d, g, commit, onDone }: { d: E.Data; g: Game; co
 
           {tab === "polls" ? (
             <div className="y28-pane">
+              <PollOrder d={d} S={S} st={sel} onPoll={(st, n) => run((x) => NX.commissionPoll(d, x.Gn!, st, n, x), st)} />
               <h3>The race by week</h3>
               <Trend pts={S.trend.map((t) => ({ w: t.w * (10 / S.weeks), p: t.p, ev: t.ev }))} h={70} />
               <p className="px-note y28-small">Gold is your win chance, green your electoral votes, both on your campaign&apos;s read.</p>
@@ -401,6 +412,10 @@ export default function Gen28({ d, g, commit, onDone }: { d: E.Data; g: Game; co
                 <span><small>Unemployment</small><b>{S.econ.u.toFixed(1)}%</b></span><span><small>Inflation</small><b>{S.econ.cpi.toFixed(1)}%</b></span><span><small>Gas</small><b>${S.econ.gas.toFixed(2)}</b></span></div></> : null}
             </div>
           ) : null}
+          {tab === "plat" ? <PlatformPane key={`${S.week}-${S.nx?.platW ?? 0}`} d={d} S={S} onApply={applyPlat} /> : null}
+          {tab === "voters" ? <VotersPane d={d} S={S} st={sel} onPick={(st) => setSel(st)} /> : null}
+          {tab === "news" ? <NewsPane d={d} S={S} onRide={() => run((x) => NX.rideNews(d, x.Gn!))} onDodge={() => run((x) => NX.dodgeNews(x.Gn!))} /> : null}
+          {tab === "wire" ? <RunFileBar g={g} onLoad={(x) => commit(x)} /> : null}
           {tab === "wire" ? <ul className="y28-wire">{g.log.slice().reverse().slice(0, 60).map((l, k) => <li key={k} className={l.kind}><b>W{l.t}</b> {l.s}</li>)}</ul> : null}
           <div className="y28-end-bar">{deb ? <span className="px-tag hot">{debName(S, deb)}</span> : finalWeek ? <span className="px-tag hot">Final week</span> : null}<button type="button" className="px-press" onClick={endWeek}>{presDeb ? "Take the debate stage" : finalWeek && !S.finalDone ? "Plan the final weekend" : finalWeek ? "Election Day" : "End the week"}</button></div>
         </div>

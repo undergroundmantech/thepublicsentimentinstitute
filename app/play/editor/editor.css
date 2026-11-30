@@ -1,0 +1,18 @@
+/* the scenario editor, on the game's pixel tokens */
+.opp.pg .ed { max-width: 1180px; margin: 0 auto; padding: 18px 16px 40px; display: grid; gap: 18px; color: var(--px-text, #e8e0ff); }
+.opp.pg .ed-h { display: grid; gap: 10px; justify-items: start; } .opp.pg .ed-h h1 { margin: 0; font: 400 20px var(--px-fd); color: var(--px-hi); } .opp.pg .ed-h p { margin: 0; max-width: 70ch; }
+.opp.pg .ed-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.opp.pg .ed-form, .opp.pg .ed-list { display: grid; gap: 12px; padding: 16px; background: var(--px-panel); box-shadow: 0 0 0 3px #000, var(--px-bevel); }
+.opp.pg .ed-form label { display: grid; gap: 6px; font: 400 9px var(--px-fd); color: var(--px-mute); text-transform: uppercase; }
+.opp.pg .ed-form input[type="text"], .opp.pg .ed-form input:not([type]), .opp.pg .ed-form select { font: 500 15px var(--px-fb); padding: 8px 10px; background: var(--px-deep); color: var(--px-hi); border: 0; box-shadow: 0 0 0 2px #000; }
+.opp.pg .ed-form input[type="range"] { accent-color: var(--px-gold); }
+.opp.pg .ed-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .opp.pg .ed-row > span { font: 400 9px var(--px-fd); color: var(--px-mute); text-transform: uppercase; margin-right: 6px; }
+.opp.pg .ed-pos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.opp.pg .ed-pos li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 120px; gap: 10px; align-items: center; font-size: 14px; }
+.opp.pg .ed-pos em { font: 400 8px var(--px-fd); color: var(--px-gold); font-style: normal; text-transform: uppercase; }
+.opp.pg .ed-msg { color: var(--px-gold); } .opp.pg .ed-note { font-size: 13px; color: var(--px-mute); margin: 0; }
+.opp.pg .ed-list h2 { margin: 0; font: 400 12px var(--px-fd); color: var(--px-hi); text-transform: uppercase; }
+.opp.pg .ed-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.opp.pg .ed-list li { display: grid; gap: 4px; padding: 10px; background: var(--px-deep); box-shadow: 0 0 0 2px #000; } .opp.pg .ed-list li b { font: 400 11px var(--px-fd); color: var(--px-hi); }
+.opp.pg .ed-list li span { font-size: 13px; color: var(--px-mute); } .opp.pg .ed-list li div { display: flex; gap: 6px; }
+@media (max-width: 760px) { .opp.pg .ed-grid { grid-template-columns: 1fr; } .opp.pg .ed-pos li { grid-template-columns: 1fr; } }

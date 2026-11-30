@@ -3,6 +3,7 @@
 // election night and the morning after.
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as E from "./engine28";
+import * as NX from "./next28";
 import * as X2 from "./deep28";
 import { DEBATE_Q, debateLines } from "./cards28";
 import { TROPHIES } from "./trophies28";
@@ -257,7 +258,7 @@ export function Night28({ d, s, res, onDone }: { d: E.Data; s: E.GenS; res: E.Ni
     const f = pctIn / 100; if (f <= 0) return null; const e = c.early ?? 0.5; const em = c.em ?? c.m, dm = c.dm ?? c.m;
     const first = X2.COUNTS_EARLY_FIRST.has(c.st.split("-")[0]);
     const ec = first ? Math.min(f, e) : Math.max(0, f - (1 - e)), dc = f - ec;
-    return (ec * em + dc * dm) / Math.max(1e-6, f);
+    return (ec * em + dc * dm) / Math.max(1e-6, f) + NX.lateShift(c.st, s.party, f);
   };
   // the needle: called states fixed, counting states drift toward their final margin as the count rises
   const q = Math.floor(clock * 4);
@@ -295,7 +296,7 @@ export function Night28({ d, s, res, onDone }: { d: E.Data; s: E.GenS; res: E.Ni
           <ul className="y28-watch">{key.map((c) => { const p = counted(c); const m = shown(c, p); const isCalled = c.at <= clock; return (
             <li key={c.st} className={cls(isCalled && (c.win ? "me" : "op"))}><b>{c.st}</b><span className="pb"><i style={{ width: `${p}%` }} /></span><em>{p > 0 ? `${Math.round(p)}%` : `${Math.round(d.states[c.i].close % 12 || 12)} PM`}</em><small className={m == null ? "" : m >= 0 ? "up" : "dn"}>{m == null ? "" : m >= 0 ? `${sur(s.me)} +${m.toFixed(1)}` : `${sur(s.op)} +${Math.abs(m).toFixed(1)}`}{isCalled ? " · called" : ""}</small></li>
           ); })}</ul>
-          <p className="px-note y28-small">States that count early ballots first start out leaning toward whoever banked more of them. The rest start with Election Day votes.</p>
+          <p className="px-note y28-small">States that count early ballots first start out leaning toward whoever banked more of them. The rest start with Election Day votes. Pennsylvania, Michigan, Wisconsin, Nevada and the big West Coast states count their last mail and city ballots last, so the early count there runs the other way.</p>
           {!myCall && !decided ? <button type="button" className="px-btn" onClick={() => setMyCall({ at: clock, me: needle >= 0.5 })}><small>Before the networks</small>Make your own call</button> : myCall ? <p className="px-note">You called it for {myCall.me ? sur(s.me) : sur(s.op)} at {Math.floor(myCall.at % 12 || 12)}:{String(Math.floor((myCall.at % 1) * 60)).padStart(2, "0")}. {decided ? (myCall.me === finalWin ? "You were right." : "You were wrong.") : ""}</p> : null}
         </div>
       </div>

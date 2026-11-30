@@ -30,7 +30,7 @@ export default function Page() {
       <App28 idx={idx} />
       <section className="px-about">
         <h1>Campaign 2028</h1>
-        <p className="px-how-links"><a href="/play?daily=1">Play today&apos;s daily challenge</a> · <a href="/2028">See the real 2028 forecast</a> · <a href="/2028-presidential-candidates">Who is running in 2028</a></p>
+        <p className="px-how-links"><a href="/play?daily=1">Play today&apos;s daily challenge</a> · <a href="/2028">See the real 2028 forecast</a> · <a href="/2028-presidential-candidates">Who is running in 2028</a> · <a href="/play/editor">Build your own candidate</a></p>
         <p>Run for president. Pick any of the 54 Democrats and Republicans in the On Point 2028 model and fight for the nomination state by state, from the first debate stages to the last primaries, or skip ahead to the general election, then fight for every county in the states that decide it. Every state&apos;s starting margin, every candidate&apos;s pull state by state, the delegate math, the primary standings and the vote history of every group of voters come from the same model that runs the On Point forecast. The midterm edition is still one click away from the title screen.</p>
         <AdUnit k="about1" minH={250} />
         <ul className="px-how">
@@ -50,6 +50,13 @@ export default function Page() {
           <li><b>Fog of war</b><span>Your map is your campaign&apos;s read; internal polls sharpen it.</span></li>
           <li><b>Super PACs and ad tone</b><span>Outside money on both sides, and attack ads that can backfire.</span></li>
           <li><b>Election night</b><span>Storms and long lines on Election Day, then the calls come in as polls close.</span></li>
+          <li><b>Your platform</b><span>Fifteen positions from the On Point voter model. Every state reacts through its own voters.</span></li>
+          <li><b>Commission polls</b><span>From a cheap 300 voter poll that can mislead you to a sharp 2,000 voter one.</span></li>
+          <li><b>Voters with faces</b><span>Six composite voters in each battleground whose minds change as you campaign.</span></li>
+          <li><b>The news cycle</b><span>One story a week: ride it if voters are with you, change the subject if not.</span></li>
+          <li><b>Rivals with a style</b><span>Aggressive, cautious or populist opponents who answer what you do.</span></li>
+          <li><b>The expectations game</b><span>Beat the number the press set for you, the way Iowa and New Hampshire really work.</span></li>
+          <li><b>A full term and 2032</b><span>Govern, then run again on the approval you earned.</span></li>
           <li><b>Trophies</b><span>Fifteen to earn, from a clean early sweep to a 400 vote landslide.</span></li>
         </ul>
         <AdUnit k="about2" minH={250} />

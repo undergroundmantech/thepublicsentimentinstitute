@@ -8,6 +8,7 @@ import { CRISES } from "./cards28";
 import { worldWeek, dueStory, storyOf, type Story, type Econ } from "./story28";
 import type { Meeting } from "./team28";
 import { moreWeek, weekStart, type More, type Recount } from "./more28";
+import { nextWeek, afterContest, initStyle } from "./next28";
 import { deepWeek, groupFx, groupStance, toGo, pollSd, payroll, bankOf, skewOf, earlyOf, type Grp, type Dma, type Staff, type Invite, type Closing } from "./deep28";
 
 export type Party = "D" | "R";
@@ -61,6 +62,7 @@ export type PrimS = {
   endorsed: string[]; debates: number; done: boolean; nominee?: string; contested?: boolean; cards: Card[]; cardT: number; ans?: number; debW?: number;
   mgr?: Mgr; gused?: Record<string, number>; vpPromise?: string; crisis?: Crisis | null; crisisT?: number; deals?: string[]; perfect?: number; early?: number;
   story?: Story; lastSh?: number; lifeline?: boolean; tvSat?: Record<string, number>; fundN?: number; lvl?: Record<string, number>;
+  ex?: Record<string, number>; // the expectation the press set for you in each contest (next28.ts)
 };
 /** Who can endorse in each party's primary, and what the endorsement does. */
 export const ENDORSERS: Record<Party, { id: string; who: string; what: string; mom: number; st?: string[]; local?: number; cash?: number; lean?: string; hard: number }[]> = {
@@ -300,6 +302,7 @@ export function primEnd(d: Data, s: PrimS, G: { rng: number }): LogItem[] {
     const early = winOf(d, s.party, st) === 1;
     for (const r of s.field) { if (!r.alive) continue; const v = noisy[r.n] ?? 0; const exp = sh[r.n] ?? 0; r.mom += (early ? 0.5 : 0.15) * ((v - exp) / 100) + (r.n === win ? (early ? 0.09 : 0.02) : 0); }
     s.results[st] = { sh: noisy, del: alloc, win };
+    afterContest(d, s, st, out);
     out.push({ t: s.t, kind: "result", s: `${nameOf(d, st)}: ${win} wins with ${noisy[win].toFixed(0)} percent${win === me0(s) ? ", your win" : ""}. You take ${alloc[me0(s)] ?? 0} of ${del} delegates.` });
   }
   if (T.states.length) {
@@ -379,6 +382,8 @@ export type GenS = {
   cw?: import("./cty28").CW; cfx?: number[];
   // sponsor rewards claimed, by week
   rwW?: number; rwS?: number;
+  // the Steam systems: platform, commissioned polls, the news cycle, the rival's personality, the run file (next28.ts)
+  nx?: import("./next28").NX;
 };
 export const nState = (d: Data) => d.states.length;
 export function candOf(d: Data, p: Party, n: string) { return d.cands[p].find((c) => c.n === n)!; }
@@ -425,6 +430,7 @@ export function newGeneral(d: Data, p: Party, me: string, op: string, vp: string
   const meC = candOf(d, p, me); let gen = 0;
   d.issues.forEach((is, k) => { const sh = shifts[is.k]; if (!sh || !meC.pos) return; const a = meC.pos[k], b = a + sh; gen += STANCE_IND * is.ci * ((is.i - a) ** 2 - (is.i - b) ** 2); });
   s.nat += gen;
+  initStyle(s, g); s.nx = { ...(s.nx ?? {}), start: marginsRD(d, s) };
   s.trend.push({ w: 0, ...snapshot(d, s) }); s.lowP = s.trend[0].p;
   return s;
 }
@@ -436,7 +442,7 @@ export function marginsRD(d: Data, s: GenS): number[] {
   const en = ((s.enth[0] - 50) - (s.enth[1] - 50)) / 25; // points from enthusiasm, the player's way
   const gf = groupFx(d, s);
   const pf = pewFx(d, s);
-  return base.map((b, i) => b + (s.scen?.[i] ?? 0) + vD[i] + vR[i] + th[i] + sg * (s.nat + s.pers[i] + s.ads[i] - s.opAds[i] + s.gotv[i] + en + gf[i] + (s.cfx?.[i] ?? 0) + pf[i]));
+  return base.map((b, i) => b + (s.scen?.[i] ?? 0) + (s.nx?.rd?.[i] ?? 0) + vD[i] + vR[i] + th[i] + sg * (s.nat + s.pers[i] + s.ads[i] - s.opAds[i] + s.gotv[i] + en + gf[i] + (s.cfx?.[i] ?? 0) + pf[i]));
 }
 /** Player margins (positive is the player leading). */
 export const myMargins = (d: Data, s: GenS) => marginsRD(d, s).map((m) => sideSign(s.party) * m);
@@ -485,6 +491,7 @@ export const TONES: Record<Tone, { name: string; blurb: string; k: number; risk:
 export function genTV(d: Data, s: GenS, st: string, amt: number, tone: Tone = "contrast", G?: { rng: number }): Res {
   if (s.cash < amt) return { ok: false, t: "Not enough cash." };
   const i = si(d, st); if (i < 0) return { ok: false, t: "Unknown state." };
+  if (tone === "attack") { s.nx ??= {}; s.nx.atkW = s.week; } // an aggressive rival answers attacks (next28.ts)
   const T = TONES[tone]; const V = d.states[i].votes * 1.6;
   // saturation: the week's spending in this state stacks on a log curve, so the tenth buy moves far less than the first;
   // persuadables: a state far from even has few voters left to move, so money there mostly buys nothing
@@ -574,6 +581,7 @@ export function genEnd(d: Data, s: GenS, G: { rng: number }): LogItem[] {
   // field programs keep paying
   for (const st of s.offices) s.gotv[si(d, st)] += 0.06 * mgrOf(s).field;
   moreWeek(d, s, G, out);
+  nextWeek(d, s, G, out);
   // the super PACs: outside money you cannot direct, spent where the race is closest, at worse ad rates
   const pacMe = 16e6 * DIFF[s.diff].fund * (0.6 + s.enth[0] / 100), pacOp = 16e6 * k * (0.6 + s.enth[1] / 100);
   s.pac = [(s.pac?.[0] ?? 0) + pacMe, (s.pac?.[1] ?? 0) + pacOp];

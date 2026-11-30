@@ -2,6 +2,8 @@
 // Campaign 2028: the title, the setup, and the road from the first debate stage to election night, played full screen.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as E from "./engine28";
+import * as NX from "./next28";
+import { TermCard } from "./Next28UI";
 import { LENGTHS } from "./deep28";
 import { newStory } from "./story28";
 import * as MO from "./more28";
@@ -88,7 +90,7 @@ export default function App28({ idx }: { idx: PIndex }) {
   useEffect(() => {
     // the campaign data, and every county from the forecast for the county ground game; the game still runs without them
     const cty = fetch("/play/cty/index.json").then((r) => (r.ok ? r.json() : null)).catch(() => null) as Promise<CT.CIdx | null>;
-    fetch("/play/2028.json").then((r) => r.json()).then(async (j: E.Data) => { const c = await cty; setD(c ? { ...j, cty: c } : j); }).catch(() => setErr("The 2028 campaign data did not load. Refresh to try again."));
+    fetch("/play/2028.json").then((r) => r.json()).then(async (j: E.Data) => { const c = await cty; await NX.loadPacks(); const j2 = NX.withCustom(j); setD(c ? { ...j2, cty: c } : j2); }).catch(() => setErr("The 2028 campaign data did not load. Refresh to try again."));
   }, []);
   useEffect(() => {
     const s = load28();
@@ -317,6 +319,18 @@ export default function App28({ idx }: { idx: PIndex }) {
         extra={<><Share28 r={resOf(d, g.Gn, g.night, { day: g.daily, diff: g.diff, seed: g.seed, sc: g.scen })} /><AfterCard d={d} s={g.Gn} res={g.night} legacy={g.legacy ?? 0} iron={g.iron} onGovern={g.night.win && !g.hund ? () => { const y = structuredClone(g); y.phase = "hundred"; commit(y); } : undefined} />{d.cty ? <section className="px-step y28-cty-res"><span className="px-k">County by county</span><div className="px-row">{g.night.calls.filter((c) => !c.st.includes("-") && d.cty?.[c.st]).sort((a, b) => a.close - b.close).slice(0, 6).map((c) => <button key={c.st} type="button" className={cls("px-btn sm", c.win ? "up" : "dn")} onClick={() => setNightCty(c.st)}>{E.nameOf(d, c.st)} {c.m >= 0 ? "+" : ""}{c.m.toFixed(1)}</button>)}</div></section> : null}<AdUnit minH={250} className="y28-ad-result" k="result" /></>} /> : null}
       {g.phase === "over" && g.Gn && g.night && nightCty ? <County28 d={d} S={g.Gn} st={nightCty} run={() => {}} onClose={() => setNightCty(null)} final={g.night.calls.find((c) => c.st === nightCty)?.m ?? 0} /> : null}
       {g.phase === "over" && g.Gn && g.night && !g.speech ? <Speech28 s={g.Gn} res={g.night} onPick={(k, v) => { const y = structuredClone(g); y.speech = k; y.legacy = (y.legacy ?? 0) + v; commit(y); }} /> : null}
+      {g.phase === "over" && g.hund && g.Gn && g.night?.win ? <TermCard g={g} onRun={() => {
+        // a full term, then 2032: the same ticket against the other party's next strongest name, on the approval earned
+        const T = NX.termOf(g.hund!); const opP: E.Party = g.party === "D" ? "R" : "D";
+        const op2 = d!.cands[opP].filter((c) => c.n !== g.op && !c.n.startsWith("Generic")).sort((a, b) => b.nom - a.nom)[0]?.n ?? g.op!;
+        const opVp2 = d!.cands[opP].find((c) => c.n !== op2 && !c.n.startsWith("Generic"))?.n ?? null;
+        const y = structuredClone(g); const seed = g.seed + 2032;
+        y.Gn = E.newGeneral(d!, g.party, g.me, op2, g.Gn!.vp, opVp2, null, g.diff, seed, {}, 0, g.mgr ?? "data", g.len ?? 12);
+        y.Gn.nat += T.nat; y.Gn.nx = { ...(y.Gn.nx ?? {}), cycle: 2032, approval: T.approval }; y.Gn.trend = [{ w: 0, ...E.snapshot(d!, y.Gn) }];
+        y.op = op2; y.opVp = opVp2; y.seed = seed; y.rng = seed ^ 0x2032; y.night = undefined; y.hund = undefined; y.trophies = undefined; y.speech = undefined; y.logged = undefined; y.phase = "general";
+        y.log = [{ t: 1, kind: "event", s: `2032: President ${g.me} runs for a second term at ${T.approval} percent approval, against ${op2}.` }];
+        commit(y);
+      }} /> : null}
       {g.phase === "over" && g.hund ? <div className="y28-hund-sum px-note">Your first hundred days: approval {g.hund.approval.toFixed(0)} percent, {g.hund.passed.length} of 3 priorities signed, 2030 House outlook {g.hund.midHouse >= 0 ? "+" : ""}{g.hund.midHouse} seats.</div> : null}
       {g.phase === "over" && !g.night ? (
         <div className="px-lobby y28-result">

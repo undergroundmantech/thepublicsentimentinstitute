@@ -455,3 +455,39 @@
 .px-title .y28-plug ul, .y28-result .y28-plug ul { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; flex-direction: initial; }
 .px-title .y28-plug li, .y28-result .y28-plug li { width: auto; margin: 0; }
 @media (max-width: 560px) { .px-title .y28-plug ul, .y28-result .y28-plug ul { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+/* Nov 30 2026: the Steam systems (next28.ts, Next28UI.tsx): platform, voters, news desk, polls, expectations, term, run file */
+.opp.pg .nx-sliders { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.opp.pg .nx-sliders li { display: grid; gap: 4px; padding: 10px; background: var(--px-deep); box-shadow: 0 0 0 2px #000; }
+.opp.pg .nx-sl-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+.opp.pg .nx-sl-h b { font: 600 14px var(--px-fb); color: var(--px-hi); }
+.opp.pg .nx-sl-h small { font: 400 8px var(--px-fd); text-transform: uppercase; letter-spacing: .04em; }
+.opp.pg .nx-sl-h small.up, .opp.pg .nx-gain.up { color: var(--px-green); } .opp.pg .nx-sl-h small.dn, .opp.pg .nx-gain.dn { color: var(--px-gop2); }
+.opp.pg .nx-sl-r { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 10px; align-items: center; }
+.opp.pg .nx-sl-r input[type="range"] { width: 100%; accent-color: var(--px-gold); }
+.opp.pg .nx-pos { font: 400 9px var(--px-fd); color: var(--px-gold); text-transform: uppercase; }
+.opp.pg .nx-marks { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 12.5px; color: var(--px-mute); }
+.opp.pg .nx-plat-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; position: sticky; bottom: -14px; padding: 10px 0; background: var(--px-panel); }
+.opp.pg .nx-gain { font: 400 11px var(--px-fd); margin-right: auto; }
+.opp.pg .nx-st { flex-wrap: wrap; gap: 6px; }
+.opp.pg .nx-pcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.opp.pg .nx-pcards li { display: grid; gap: 6px; padding: 12px; background: var(--px-deep); box-shadow: 0 0 0 2px #000; border-left: 6px solid var(--px-mute); }
+.opp.pg .nx-pcards li.me { border-left-color: var(--px-green); } .opp.pg .nx-pcards li.op { border-left-color: var(--px-gop2); } .opp.pg .nx-pcards li.mid { border-left-color: var(--px-gold); }
+.opp.pg .nx-ph b { display: block; font: 400 12px var(--px-fd); color: var(--px-hi); } .opp.pg .nx-ph span, .opp.pg .nx-pv { font-size: 13px; color: var(--px-mute); }
+.opp.pg .nx-lean { position: relative; height: 10px; background: linear-gradient(90deg, #5a1020, #2f1f5a 50%, #0f4a2a); box-shadow: 0 0 0 2px #000; }
+.opp.pg .nx-lean i, .opp.pg .nx-lean em { position: absolute; top: -4px; width: 4px; height: 18px; transform: translateX(-2px); background: var(--px-hi); }
+.opp.pg .nx-lean em { background: var(--px-mute); opacity: .6; width: 2px; }
+.opp.pg .nx-ps { display: flex; justify-content: space-between; gap: 8px; } .opp.pg .nx-ps b { font: 400 10px var(--px-fd); color: var(--px-gold); } .opp.pg .nx-ps small { color: var(--px-mute); font-size: 12px; }
+.opp.pg .nx-pcards p { margin: 0; font-size: 13.5px; line-height: 1.4; }
+.opp.pg .nx-story { display: grid; gap: 8px; padding: 12px; background: var(--px-deep); box-shadow: 0 0 0 2px #000; border-left: 6px solid var(--px-gold); }
+.opp.pg .nx-story.me { border-left-color: var(--px-green); } .opp.pg .nx-story.op { border-left-color: var(--px-gop2); }
+.opp.pg .nx-story b { font: 400 12px var(--px-fd); color: var(--px-hi); line-height: 1.5; } .opp.pg .nx-story p { margin: 0; }
+.opp.pg .nx-pollorder { display: grid; gap: 8px; padding-bottom: 10px; border-bottom: 2px solid #000; }
+.opp.pg .nx-pollorder .px-row { flex-wrap: wrap; gap: 6px; }
+.opp.pg .nx-expect { display: grid; gap: 8px; padding: 12px 14px; border-top: 3px solid #000; background: var(--px-panel); }
+.opp.pg .nx-expect ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.opp.pg .nx-expect li { display: grid; grid-template-columns: minmax(90px, auto) minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.opp.pg .nx-expect li b { font: 400 10px var(--px-fd); color: var(--px-hi); }
+.opp.pg .nx-term { display: grid; gap: 8px; } .opp.pg .nx-term b { font: 400 12px var(--px-fd); color: var(--px-gold); }
+.opp.pg .nx-run { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px 0; } .opp.pg .nx-run small { color: var(--px-mute); }
+@media (max-width: 640px) { .opp.pg .nx-sl-r { grid-template-columns: 1fr; } .opp.pg .nx-expect li { grid-template-columns: 1fr; } }
