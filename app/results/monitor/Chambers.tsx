@@ -76,7 +76,8 @@ export function SeatArc({ seats, onPick, label }: { seats: Seat[]; onPick?: (s: 
 
 /** The race to a majority: seats held or won, seats leading, seats not yet counted, from each end. */
 export function MajorityBar({ c, maj, majLabel }: { c: Count; maj: number; majLabel: string }) {
-  const N = c.n || 1, pc = (v: number) => `${(100 * v) / N}%`;
+  // every share is held inside the bar: with no seats counted yet the old math pushed the label thousands of pixels wide
+  const N = c.n || 1, pc = (v: number) => `${Math.max(0, Math.min(100, (100 * v) / N))}%`;
   return (
     <div className="mon-mb" aria-hidden="true">
       <div className="bar">

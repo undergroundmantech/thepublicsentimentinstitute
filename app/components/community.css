@@ -16,7 +16,7 @@
 .oc-fields .btn { flex: 0 0 auto; }
 .oc-fields input:focus-visible, .oc-chip:focus-visible, .oc-soc:focus-visible { outline: 2px solid var(--focus-ring, #6d28d9); outline-offset: 2px; }
 .oc-consent, .oc-news { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; font-size: 12px; line-height: 1.5; color: var(--ink2); }
-.oc-consent input, .oc-news input { width: 16px; height: 16px; margin-top: 1px; accent-color: #6d28d9; }
+.oc-consent input, .oc-news input { width: 16px; height: 16px; margin-top: 1px; accent-color: #e8c66a; }
 .oc-consent a { color: var(--hi); text-decoration: underline; }
 .oc-err { margin: 0; font-size: 13px; font-weight: 700; color: #c0392b; }
 .oc-done { font-size: 14.5px; color: var(--hi); display: grid; gap: 12px; }

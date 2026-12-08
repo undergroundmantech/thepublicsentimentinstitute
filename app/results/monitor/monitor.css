@@ -154,7 +154,7 @@
 @media (prefers-reduced-motion: reduce) { .mon *, .mon *::after { animation: none !important; transition: none !important; } }
 
 /* Light theme: the same room by day. A pale globe, white glass panels, ink type, the brand purple accent. */
-html[data-theme="light"] .mon { background: radial-gradient(120% 90% at 55% 45%, #f4f2fb 0%, #e9e5f5 60%, #dfdaee 100%); }
+html[data-theme="light"] .mon { background: none; }
 html[data-theme="light"] .mon-reticle i { background: rgba(17, 0, 25, .55); }
 html[data-theme="light"] .mon .glass, html[data-theme="light"] .mon-left > *, html[data-theme="light"] .mon-right, html[data-theme="light"] .mon-title,
 html[data-theme="light"] .mon-seg, html[data-theme="light"] .mon-hud, html[data-theme="light"] .mon-zoom button { background: rgba(255, 255, 255, .82); border-color: rgba(17, 0, 25, .1); box-shadow: 0 16px 36px -26px rgba(40, 20, 80, .5); }
@@ -339,7 +339,7 @@ html[data-theme="light"] .mon-cp-need .d b { color: var(--dem); } html[data-them
 .mon-toast.p-D .w { color: #cfdcff; } .mon-toast.p-D .w i { background: var(--dem); color: var(--dem); }
 .mon-toast.p-R { border-color: rgba(255, 110, 130, .8); background: linear-gradient(120deg, rgba(110, 16, 34, .97), rgba(30, 8, 22, .97)); box-shadow: 0 0 0 6px rgba(255, 59, 92, .14), 0 0 60px -10px rgba(255, 59, 92, .7), 0 30px 60px -20px #000; }
 .mon-toast.p-R .w { color: #ffd2da; } .mon-toast.p-R .w i { background: var(--gop); color: var(--gop); }
-.mon-toast.p-I { border-color: rgba(190, 150, 255, .8); background: linear-gradient(120deg, rgba(60, 30, 110, .97), rgba(20, 10, 40, .97)); } .mon-toast.p-I .w i { background: var(--ind); color: var(--ind); }
+.mon-toast.p-I { border-color: rgba(190, 150, 255, .8); background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); } .mon-toast.p-I .w i { background: var(--ind); color: var(--ind); }
 .mon-toast.p-Y .w i { background: #2fbf9b; } .mon-toast.p-N .w i { background: #e7794a; }
 .mon-toast.p-D::after { background: linear-gradient(100deg, transparent 30%, rgba(160, 190, 255, .35) 50%, transparent 70%); }
 .mon-toast.p-R::after { background: linear-gradient(100deg, transparent 30%, rgba(255, 180, 190, .35) 50%, transparent 70%); }

@@ -25,7 +25,7 @@
 .hg-copy .chip { display: inline-flex; align-items: center; gap: 8px; font: 800 11px var(--font-m); letter-spacing: .14em; text-transform: uppercase; color: #e9e2ff; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
 .hg-copy .chip i { width: 8px; height: 8px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 0 0 rgba(255,59,92,.6); animation: pulse 1.8s infinite; }
 .hg-copy h1 { font: 800 clamp(44px, 5.6vw, 92px)/.95 var(--font-d); letter-spacing: -.05em; margin: 18px 0 14px; text-shadow: 0 10px 40px rgba(0,0,0,.6); }
-.hg-copy h1 em { font-style: normal; background: linear-gradient(90deg, #8fb0ff, #c79bff 45%, #ff7a92); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hg-copy h1 em { font-style: normal; background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hg-copy p { max-width: 460px; color: #cfc7e2; font-size: 16px; margin: 0; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
 .hg-odds { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
 .hg-odds a { display: grid; gap: 2px; padding: 10px 14px; border-radius: 14px; background: rgba(10,6,18,.7); border: 1px solid rgba(255,255,255,.14); text-decoration: none; backdrop-filter: blur(8px); min-width: 110px; }
@@ -34,7 +34,7 @@
 .hg-cta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 .hg-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(10,6,18,.7); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(8px); justify-self: end; }
 .hg-tabs button { font: 800 13px var(--font-b); color: #a79fbd; background: none; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
-.hg-tabs button.on { color: #fff; background: linear-gradient(135deg, rgba(91,61,240,.95), rgba(180,80,220,.8)); }
+.hg-tabs button.on { color: #1a1405; background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); }
 .hg-list { padding: 12px 14px; border-radius: 16px; background: rgba(10,6,18,.72); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(10px); display: grid; gap: 2px; }
 .hg-list .eye { font: 800 10px var(--font-m); letter-spacing: .14em; text-transform: uppercase; color: #a79fbd; margin-bottom: 4px; }
 .hg-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 6px; margin: 0 -6px; border-radius: 9px; text-decoration: none; color: #f3eff8; }
@@ -87,7 +87,7 @@
 
 /* hero type in motion */
 .hg-copy h1 { animation: hg-rise .9s cubic-bezier(.2,.9,.3,1) both; }
-.hg-copy h1 em { background-size: 220% 100%; animation: hg-shine 6s linear infinite; background-image: linear-gradient(90deg, #8fb0ff, #c79bff 25%, #ff7a92 50%, #c79bff 75%, #8fb0ff); }
+.hg-copy h1 em { background-size: 220% 100%; animation: hg-shine 6s linear infinite; background-image: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); }
 .hg-copy p { animation: hg-rise .9s .12s cubic-bezier(.2,.9,.3,1) both; }
 .hg-odds a { animation: hg-rise .8s cubic-bezier(.2,.9,.3,1) both; position: relative; overflow: hidden; }
 .hg-odds a:nth-child(2) { animation-delay: .2s; } .hg-odds a:nth-child(3) { animation-delay: .28s; } .hg-odds a:nth-child(1) { animation-delay: .14s; }
@@ -149,7 +149,7 @@ html[data-theme="light"] .hg-bptr, html[data-theme="light"] .hg-tptr { color: #3
 html[data-theme="light"] .hg-tptr { border-top-color: rgba(17,0,25,.1); }
 html[data-theme="light"] .hg-copy .chip { color: #3a2f5c; background: rgba(255,255,255,.75); border-color: rgba(17,0,25,.1); }
 html[data-theme="light"] .hg-copy h1 { text-shadow: 0 6px 30px rgba(255,255,255,.9); }
-html[data-theme="light"] .hg-copy h1 em { background-image: linear-gradient(90deg, #2a63f0, #8b3fd9 25%, #e8264b 50%, #8b3fd9 75%, #2a63f0); }
+html[data-theme="light"] .hg-copy h1 em { background-image: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); }
 html[data-theme="light"] .hg-copy p { color: #3a3350; text-shadow: 0 1px 10px rgba(255,255,255,.95); }
 html[data-theme="light"] .hg-odds a, html[data-theme="light"] .hg-tabs, html[data-theme="light"] .hg-list { background: rgba(255,255,255,.78); border-color: rgba(17,0,25,.1); box-shadow: 0 14px 34px -22px rgba(40,20,80,.45); }
 html[data-theme="light"] .hg-odds a:hover { border-color: rgba(17,0,25,.3); }

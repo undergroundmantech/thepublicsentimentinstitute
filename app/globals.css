@@ -33,7 +33,7 @@
   --b1: #064bf9;
   --b2: #83449c;
   --b3: #f9064b;
-  --grad: linear-gradient(90deg, #064bf9 0%, #83449c 50%, #f9064b 100%);
+  --grad: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c);
   /* UI accent: brand purple, lifted on dark ground so it reads as text; --accent-fill is the button/chip surface */
   --accent: #c08ad9;
   --accent2: #9a5cb8;

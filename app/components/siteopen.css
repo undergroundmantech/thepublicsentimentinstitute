@@ -19,7 +19,7 @@ html[data-open="skip"] .so { animation: so-fade .32s ease forwards; }
 .so-film.on { opacity: 1; }
 @keyframes so-world { from { opacity: 0; } to { opacity: 1; } }
 .so-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, #06080f 0, rgba(6, 8, 15, .82) 12%, transparent 34%, transparent 74%, rgba(6, 8, 15, .7) 100%); }
-.so-strip { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, #3d7bff, #9b5cff 50%, #ff3b5c); transform-origin: 0 50%; transform: scaleX(0); animation: so-strip .55s cubic-bezier(.2, .8, .2, 1) .05s forwards; }
+.so-strip { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); transform-origin: 0 50%; transform: scaleX(0); animation: so-strip .55s cubic-bezier(.2, .8, .2, 1) .05s forwards; }
 @keyframes so-strip { to { transform: scaleX(1); } }
 
 .so-stage { position: absolute; left: 0; right: 0; top: clamp(30px, 6vh, 64px); display: grid; justify-items: center; gap: 10px; padding: 0 20px; animation: so-push .62s cubic-bezier(.7, 0, .2, 1) 4.85s forwards; }
@@ -29,7 +29,7 @@ html[data-open="skip"] .so { animation: so-fade .32s ease forwards; }
 .so-word span { display: block; overflow: hidden; padding: .04em .02em 0; }
 .so-word b { display: block; font-weight: 900; transform: translateY(112%); animation: so-rise .56s cubic-bezier(.2, .8, .2, 1) 2.5s forwards; }
 .so-word span + span b { animation-delay: 2.64s; }
-.so-word b.g { background: linear-gradient(90deg, #5c8dff, #9b5cff 55%, #ff3b5c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.so-word b.g { background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @keyframes so-rise { to { transform: none; } }
 .so-tag { font: 700 clamp(11px, 1.6vw, 14px) var(--font-numeric), ui-monospace, monospace; letter-spacing: .24em; text-transform: uppercase; color: #e8c66a; opacity: 0; transform: translateY(8px); animation: so-tag .45s ease 3.15s forwards; }
 @keyframes so-tag { to { opacity: 1; transform: none; } }

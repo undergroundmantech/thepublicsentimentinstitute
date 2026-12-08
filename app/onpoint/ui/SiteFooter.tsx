@@ -35,7 +35,7 @@ export default function SiteFooter() {
         </section>
         <div className="op-foot__cols">
           <div className="op-foot__brand">
-            <Link href="/" aria-label="On Point Politics home" className="op-lock"><Lockup tag="Politics" /></Link>
+            <Link href="/" aria-label="On Point Politics home" className="op-lock"><Lockup /></Link>
             <p>Polls, forecasts and results for every race in America. Every number leaned, every miss published.</p>
             <div className="op-foot__social">{SOCIAL.map(([l, h]) => <a key={l} className="op-btn op-btn--sm" href={h} target="_blank" rel="noopener noreferrer">{l}</a>)}</div>
           </div>

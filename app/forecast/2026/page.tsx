@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Link from "@/app/components/Link";
+import CrHero, { Hi, StatRow } from "@/app/components/cr/CrHero";
 import ForecastNav from "@/app/components/opp/ForecastNav";
 import { raceHref, STATE_NAME } from "@/app/lib/opp";
 import { seo } from "@/app/lib/seo";
@@ -39,19 +40,11 @@ export default function FinalForecastPage() {
     <div className="opp acc">
       <ForecastNav />
 
-      <header className="acc-hero">
-        <p className="eye g">Final forecast archive · frozen November 3, 2026</p>
-        <h1>The 2026 forecast, <em>exactly as published</em>.</h1>
-        <p className="lede">
-          These are the files the site served on Election Day, copied byte for byte and never edited since. The last one was written at {et(man.last_written_utc, { hour: "numeric", minute: "2-digit" })} on November 3,
-          {" "}{hh} hours and {mm} minutes before the first polls closed. Each file carries a SHA-256 fingerprint: change a single character and the fingerprint changes, so anyone can check that what is here is what we published.
-        </p>
-        <div className="acc-cta">
-          <Link className="btn g" href="/accuracy">How the forecast did</Link>
-          <a className="btn" href={`${FROZEN_DIR}/manifest.json`}>The manifest</a>
-          <a className="btn" href={`${FROZEN_DIR}/SHA256SUMS`}>Fingerprints</a>
-        </div>
-      </header>
+      <CrHero
+        eyebrow="Final forecast archive · frozen November 3, 2026"
+        title={<>The 2026 forecast, <Hi>exactly as published.</Hi></>}
+        lede={<>These are the files the site served on Election Day, copied byte for byte and never edited since. The last one was written at {et(man.last_written_utc, { hour: "numeric", minute: "2-digit" })} on November 3, {hh} hours and {mm} minutes before the first polls closed. Each file carries a SHA-256 fingerprint: change a single character and the fingerprint changes, so anyone can check that what is here is what we published.</>}
+        actions={[{ href: "/accuracy", label: "How the forecast did", primary: true }, { href: `${FROZEN_DIR}/manifest.json`, label: "The manifest", ext: true }, { href: `${FROZEN_DIR}/SHA256SUMS`, label: "Fingerprints", ext: true }]} />
 
       <section className="acc-proof">
         <div className="card">
@@ -84,37 +77,32 @@ export default function FinalForecastPage() {
       <section className="acc-sec">
         <div className="sec-h"><div><p className="eye">The final call</p><h2>Democrats favored for the Senate, the House and most governorships</h2>
           <p>The Democratic chance of control on every update from October 4 to Election Day, as the forecast pages showed it.</p></div></div>
-        <div className="acc-kpis">
-          {(["senate", "house", "governor"] as Office[]).map((o) => {
-            const c = model.chambers[o], a = A.chambers[o];
-            return (
-              <div key={o}>
-                <span className="l">{o === "governor" ? "Governors" : o === "senate" ? "Senate" : "House"}</span>
-                <span className="v d">{calledSeats(a)}</span>
-                <span className="s">The winner picked in every race plus seats not up, with D {pc(c.demControl)} to win control. Count {a.actualD} D · {a.actualR} R, seat miss {seatMiss(a.seat_err)}, control {a.right ? "called right" : "missed"}.</span>
-              </div>
-            );
-          })}
-          <div><span className="l">Races in the archive</span><span className="v">{model.races.length}</span><span className="s">Senate, House and governor, plus every legislative chamber, statewide office and ballot measure in the files below</span></div>
-        </div>
+        <StatRow stats={[
+          ...(["senate", "house", "governor"] as Office[]).map((o) => { const c = model.chambers[o], a = A.chambers[o]; return { k: o === "governor" ? "Governors" : o === "senate" ? "Senate" : "House", v: String(calledSeats(a)), tone: "d" as const, sub: <>D {pc(c.demControl)} to win control. Count {a.actualD} D · {a.actualR} R, seat miss {seatMiss(a.seat_err)}, control {a.right ? "called right" : "missed"}.</> }; }),
+          { k: "Races in the archive", v: model.races.length, sub: "Senate, House and governor, plus every chamber, statewide office and measure in the files below" },
+        ]} />
         <div className="card" style={{ marginTop: 16 }}><div className="card-h"><h3>Chance of Democratic control, October 4 to November 3</h3></div><div className="card-b"><PathChart days={days} /></div></div>
       </section>
 
       {(["senate", "governor"] as const).map((o) => (
         <section key={o} className="acc-sec">
           <div className="sec-h"><div><p className="eye">{o === "senate" ? "Senate" : "Governors"}</p><h2>Every {o === "senate" ? "Senate" : "governor"} race, final forecast and result</h2></div></div>
-          <div className="acc-races">
-            {statewide(o).map((r) => {
-              const x = res.get(r.id); const i = ind(r); const m = r.est.margin; const fav = r.est.prob >= 0.5 ? "R" : i ? "I" : "D";
-              return (
-                <Link key={r.id} href={raceHref(r.id)} className="acc-race">
-                  <span className="rt"><span>{STATE_NAME[r.st] ?? r.st}</span>{x ? (x.excl ? <span className="call x">Not scored</span> : x.right ? <span className="call ok">Right</span> : <span className="call no">Missed</span>) : null}</span>
-                  <span className="row"><span>Forecast</span><b className={cls(m, i)}>{Math.abs(m) >= 99 ? "Unopposed" : `${mg(m, i)} · ${fav} ${pc(Math.max(r.est.prob, 1 - r.est.prob))}`}</b></span>
-                  {x && x.act != null ? <span className="row"><span>Result{x.fin ? "" : ", counting"}</span><b className={cls(x.act, i)}>{mg(x.act, i)}</b></span> : null}
-                </Link>
-              );
-            })}
-          </div>
+          <div className="op-table-wrap"><table className="op-table">
+            <thead><tr><th>State</th><th>Final forecast</th><th>Result</th><th>Call</th></tr></thead>
+            <tbody>
+              {statewide(o).map((r) => {
+                const x = res.get(r.id); const i = ind(r); const m = r.est.margin; const fav = r.est.prob >= 0.5 ? "R" : i ? "I" : "D";
+                return (
+                  <tr key={r.id}>
+                    <td><Link href={raceHref(r.id)}>{STATE_NAME[r.st] ?? r.st}</Link></td>
+                    <td><b className={cls(m, i)}>{Math.abs(m) >= 99 ? "Unopposed" : `${mg(m, i)} · ${fav} ${pc(Math.max(r.est.prob, 1 - r.est.prob))}`}</b></td>
+                    <td>{x && x.act != null ? <b className={cls(x.act, i)}>{mg(x.act, i)}{x.fin ? "" : ", counting"}</b> : ""}</td>
+                    <td>{x ? (x.excl ? <span className="call x">Not scored</span> : x.right ? <span className="call ok">Right</span> : <span className="call no">Missed</span>) : ""}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table></div>
         </section>
       ))}
 

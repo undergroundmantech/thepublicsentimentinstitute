@@ -437,7 +437,7 @@ html:not([data-theme="light"]) body:has(.h28-page) { background: #0a0711; color:
 
 /* the way into the game */
 .h28-play { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; margin: 22px 0; padding: 16px 18px; border-radius: 20px; text-decoration: none; color: #f3eff8;
-  border: 1px solid rgba(255, 204, 77, .35); background: linear-gradient(100deg, rgba(255, 204, 77, .14), rgba(155, 92, 255, .12) 55%, rgba(255,255,255,.03)); transition: transform .15s, border-color .2s; }
+  border: 1px solid rgba(255, 204, 77, .35); background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); transition: transform .15s, border-color .2s; }
 .h28-play:hover { transform: translateY(-2px); border-color: rgba(255, 204, 77, .7); }
 .h28-play .art { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(0,0,0,.25); }
 .h28-play .art i { font-size: 32px; font-style: normal; }
@@ -693,7 +693,7 @@ html:not([data-theme="light"]) body:has(.h28-page) { background: #0a0711; color:
 .g28-show-t td small { display: block; font: 700 9.5px var(--fm); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
 .g28-bars { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 6px; }
 .g28-bars li { display: grid; grid-template-columns: 170px 1fr 44px; align-items: center; gap: 8px; font-size: 13px; }
-.g28-bars i { height: 12px; background: repeating-linear-gradient(40deg, #7b4fd6 0 2px, rgba(123,79,214,.18) 2px 5px); border: 1px solid var(--edge); border-radius: 4px; }
+.g28-bars i { height: 12px; background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); border: 1px solid var(--edge); border-radius: 4px; }
 .g28-bars b { font: 800 13px var(--fm); text-align: right; }
 .g28-chipsx { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .g28-chipsx li { border: 1px solid var(--edge); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; background: #15101e; }
@@ -711,7 +711,7 @@ html:not([data-theme="light"]) body:has(.h28-page) { background: #0a0711; color:
 .h28-page .h28-count { color: #b9b0c9; }
 .h28-page .h28-count i { background: #ff3b5c; box-shadow: 0 0 0 4px rgba(255,59,92,.2); }
 .h28-page .h28-h1 { color: #f3eff8; letter-spacing: -.04em; }
-.h28-page .h28-h1 em { background: linear-gradient(90deg, #064bf9, #83449c 50%, #f9064b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.h28-page .h28-h1 em { background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .h28-page .h28-h1 em::after { display: none; }
 
 /* the two candidate cards */
@@ -745,7 +745,7 @@ html:not([data-theme="light"]) body:has(.h28-page) { background: #0a0711; color:
 .h28-page .h28-ribbon .keys, .h28-page .sk-maplegend { color: #b9b0c9; }
 
 /* the map on its stage */
-.h28-page .h28-stage { background: radial-gradient(80% 70% at 50% 40%, rgba(131,68,156,.14), transparent 70%), #0f0b16; border-radius: 22px; }
+.h28-page .h28-stage { background: none, #0f0b16; border-radius: 22px; }
 .h28-page .h28-states path, .h28-page .s28-cty path { stroke: #0a0711; stroke-width: 1.1; }
 .h28-page .h28-states path:hover, .h28-page .h28-states path.hov { filter: brightness(1.15); }
 .h28-page .h28-states path.fade { opacity: .22; }
@@ -781,7 +781,7 @@ html:not([data-theme="light"]) body:has(.h28-page) { background: #0a0711; color:
 .h28-page .h28-mt .mini i { background: #3d7bff; }
 .h28-page .h28-mt .sc b.d { color: #7fa6ff; } .h28-page .h28-mt .sc b.r { color: #ff6680; }
 .h28-page .h28-go a { border-radius: 16px; color: #f3eff8; }
-.h28-page .h28-go a.hot { background: linear-gradient(135deg, #064bf9, #83449c 55%, #f9064b); border: 0; color: #fff; }
+.h28-page .h28-go a.hot { background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); border: 0; color: #1a1405; }
 .h28-page .h28-go a span { color: inherit; opacity: .8; }
 .h28-page .h28-dock-h a { color: #c08ad9; }
 .h28-page .h28-read, .h28-page .h28-read p, .h28-page .h28-read h2, .h28-page .h28-read h3 { color: #f3eff8; }

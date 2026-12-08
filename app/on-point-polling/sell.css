@@ -39,7 +39,7 @@
 .fx-on .sell-list:not([data-in]) li { opacity: 0; transform: translateX(-14px); }
 
 .sell-cta { position: relative; margin-top: clamp(80px, 12vh, 140px); padding: clamp(32px, 5vw, 64px); border-radius: 28px; background: #110019; border: 1px solid var(--line2); overflow: hidden; isolation: isolate; transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
-.sell-cta::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 70%; height: 140%; z-index: -1; background: radial-gradient(closest-side, rgba(131, 68, 156, .55), transparent), radial-gradient(closest-side at 30% 60%, rgba(6, 75, 249, .4), transparent); filter: blur(30px); }
+.sell-cta::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 70%; height: 140%; z-index: -1; background: none, radial-gradient(closest-side at 30% 60%, rgba(6, 75, 249, .4), transparent); filter: blur(30px); }
 .sell-cta .eye { color: var(--gold); }
 .sell-cta h2 { font: 800 clamp(30px, 4.6vw, 58px)/1.02 var(--font-d); letter-spacing: -.04em; margin: 12px 0 0; color: #fff; max-width: 18ch; }
 .sell-cta p:not(.eye) { color: #c9c2d6; font-size: 16px; line-height: 1.6; max-width: 60ch; margin: 16px 0 0; }

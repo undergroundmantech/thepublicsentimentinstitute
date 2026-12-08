@@ -17,7 +17,7 @@
 .phb-card:hover .ph-go { background: var(--c); border-color: var(--c); color: #0a0711; }
 .ph-game { --c: #b78cff; } .ph-yt { --c: #ff3b5c; } .ph-dc { --c: #8c9bff; } .ph-cm { --c: #3ddc97; } .ph-lb { --c: #e7b341; }
 .ph-mm { --c: #7fa6ff; } .ph-x { --c: #f3eff8; } .ph-ss { --c: #ff8a3d; } .ph-wr { --c: #e7b341; } .ph-ws { --c: #5fd4ff; } .ph-hire { --c: #e7b341; }
-.ph-game .ph-go { background: linear-gradient(90deg, #064bf9, #83449c 50%, #f9064b); border: 0; color: #fff; }
+.ph-game .ph-go { background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); border: 0; color: #1a1405; }
 .ph-hire { border-color: rgba(231,179,65,.35); background: linear-gradient(180deg, rgba(231,179,65,.1), rgba(231,179,65,.03)); }
 .ph-hire .ph-go { background: #e7b341; border-color: #e7b341; color: #1b1205; }
 
@@ -35,7 +35,7 @@
 .ph-band { display: grid; gap: 18px; margin: clamp(28px, 4vw, 48px) 0; }
 .ph-head { display: grid; gap: 6px; max-width: 720px; }
 .ph-head .eye { font: 700 11px var(--font-m, monospace); letter-spacing: .16em; text-transform: uppercase; color: #8e86a3; }
-.ph-head .eye.g { background: linear-gradient(90deg, #064bf9, #83449c 50%, #f9064b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ph-head .eye.g { background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ph-head h2 { margin: 0; font: 800 clamp(26px, 3vw, 38px)/1.05 var(--font-d, system-ui); letter-spacing: -.03em; color: #f3eff8; }
 .ph-head p { margin: 0; color: #b9b0c9; font-size: 15px; }
 .ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }

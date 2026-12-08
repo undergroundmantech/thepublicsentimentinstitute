@@ -100,9 +100,22 @@ export default function AverageStudio({ daily, polls, seriesA, seriesB, marginLa
   const lead = last ? (last.net >= 0 ? seriesA : seriesB) : seriesA;
 
   return (
-    <div className="stu" ref={wrap}>
+    <div className="stu op-avg" ref={wrap}>
+      {/* the new average card top: the margin today in the display face, then each side's number on its own rule */}
+      <div className="op-avg__top">
+        <div className="op-stack" style={{ gap: 6 }}>
+          <span className="op-eye op-eye--gold">On Point average · {polls.length.toLocaleString("en-US")} polls</span>
+          {title ? <h3 className="op-card__t">{title}</h3> : null}
+          {last ? <div className="op-avg__lead"><b style={{ color: colOf(last.net) }}>{fm(last.net)}</b><span>{marginLabel.toUpperCase()} TODAY</span></div> : null}
+        </div>
+        {last ? (
+          <div className="op-avg__vals">
+            <div className="op-avg__val" style={{ borderLeftColor: seriesA.color }}><small>{seriesA.label}</small><b>{last.a.toFixed(1)}</b></div>
+            <div className="op-avg__val" style={{ borderLeftColor: seriesB.color }}><small>{seriesB.label}</small><b>{last.b.toFixed(1)}</b></div>
+          </div>
+        ) : null}
+      </div>
       <div className="stu-bar">
-        {title ? <span className="stu-t">{title}</span> : null}
         <div className="stu-seg" role="group" aria-label="Chart view">
           <button className={view === "margin" ? "on" : ""} aria-pressed={view === "margin"} onClick={() => setView("margin")}>{marginLabel}</button>
           <button className={view === "share" ? "on" : ""} aria-pressed={view === "share"} onClick={() => setView("share")}>{isRace ? "Each candidate" : "Each side"}</button>

@@ -7,7 +7,7 @@
 .emk-head h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .emk-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line2); border-radius: 999px; }
 .emk-tabs button { font: 800 14px var(--font-b); color: var(--mute); background: none; border: 0; border-radius: 999px; padding: 9px 20px; cursor: pointer; }
-.emk-tabs button.on { color: #fff; background: linear-gradient(135deg, rgba(91,61,240,.9), rgba(180,80,220,.75)); }
+.emk-tabs button.on { color: #1a1405; background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); }
 .emk-tabs button:focus-visible, .emk-pal button:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
 
 .emk-chart { display: grid; grid-template-columns: 120px minmax(0, 1fr) 120px; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--glass); margin-bottom: 14px; }
@@ -67,7 +67,7 @@
 .emk-bar2 button:hover:not(:disabled) { color: var(--hi); border-color: var(--hi); }
 .emk-bar2 button:disabled { opacity: .4; cursor: default; }
 .emk-bar2 button[aria-pressed="true"] { color: var(--hi); background: rgba(130, 90, 255, .22); border-color: rgba(160, 130, 255, .6); }
-.emk-bar2 button.hot { color: #fff; background: linear-gradient(135deg, #ff3b5c, #9b5cff); border-color: transparent; }
+.emk-bar2 button.hot { color: #1a1405; background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); border-color: transparent; }
 .emk-bar2 button.gold { color: var(--on-accent); background: var(--gold-fill); border-color: transparent; }
 .emk-bar2 .sep { width: 1px; height: 22px; background: var(--line2); margin: 0 2px; }
 .emk-titles { display: grid; gap: 5px; }
@@ -147,7 +147,7 @@ html.emk-studio .opp-top, html.emk-studio .ticker-bar, html.emk-studio .opp-tabs
 .emk-dock .row button, .emk-dock .row select { font: 700 12px var(--font-b); color: #e9e4f6; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 9px; padding: 7px 10px; cursor: pointer; }
 .emk-dock .row button:disabled { opacity: .4; }
 .emk-dock .row button[aria-pressed="true"] { background: rgba(130, 90, 255, .3); border-color: rgba(160, 130, 255, .7); }
-.emk-dock .row button.hot { background: linear-gradient(135deg, #ff3b5c, #9b5cff); border-color: transparent; }
+.emk-dock .row button.hot { background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); border-color: transparent; }
 .emk-dock .row button.gold { margin-left: auto; color: var(--on-accent); background: var(--gold-fill); border-color: transparent; }
 .emk-dock p { margin: 0; font-size: 11.5px; color: #a49cbc; }
 .emk-dock-show { position: fixed; z-index: 6100; right: 14px; bottom: 14px; font: 700 12px var(--font-b); color: #fff; background: rgba(10, 6, 18, .85); border: 1px solid rgba(255, 255, 255, .2); border-radius: 9px; padding: 7px 10px; cursor: pointer; opacity: .5; }

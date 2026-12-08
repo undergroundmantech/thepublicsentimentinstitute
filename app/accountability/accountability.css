@@ -146,7 +146,7 @@
 /* ===== Accountability Index, Oct 22 v2: a data room for every member of Congress ===== */
 .opp-main > .opp-page:has(.ax-x) { max-width: 1900px; }
 .ax-x { --pl: #f2b14e; --pp: #4cc9e6; --pt: #9ad36a; --pa: #f07fc7; position: relative; }
-.ax-x::before { content: ""; position: absolute; inset: -40px -24px auto; height: 680px; z-index: -1; pointer-events: none; background: radial-gradient(60% 70% at 15% 10%, rgba(46, 196, 160, .14), transparent 60%), radial-gradient(50% 60% at 90% 0%, rgba(240, 127, 199, .1), transparent 60%), repeating-linear-gradient(90deg, rgba(var(--line-rgb), .05) 0 1px, transparent 1px 64px), repeating-linear-gradient(0deg, rgba(var(--line-rgb), .05) 0 1px, transparent 1px 64px); mask-image: linear-gradient(#000 40%, transparent); }
+.ax-x::before { content: ""; position: absolute; inset: -40px -24px auto; height: 680px; z-index: -1; pointer-events: none; background: radial-gradient(60% 70% at 15% 10%, rgba(46, 196, 160, .14), transparent 60%), none, repeating-linear-gradient(90deg, rgba(var(--line-rgb), .05) 0 1px, transparent 1px 64px), repeating-linear-gradient(0deg, rgba(var(--line-rgb), .05) 0 1px, transparent 1px 64px); mask-image: linear-gradient(#000 40%, transparent); }
 .ax .eye .live { display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: var(--gA); box-shadow: 0 0 0 4px rgba(46, 196, 160, .2); vertical-align: 1px; }
 .ax .p-lobby { --pc: var(--pl); } .ax .p-pac { --pc: var(--pp); } .ax .p-trading { --pc: var(--pt); } .ax .p-aff { --pc: var(--pa); }
 

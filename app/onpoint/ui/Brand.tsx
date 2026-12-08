@@ -15,12 +15,13 @@ export function Mark({ size = 30, fill = "currentColor", className, style }: { s
   );
 }
 
-/** Mark beside ON POINT in display caps. tag adds the gold outlined label, for example MAP MAKER or POLLING. */
-export function Lockup({ tag, size = 30 }: { tag?: string; size?: number }) {
+/** The lockup: the mark, ON POINT in display caps, and the house under it. The house is always written out:
+ *  Politics on the site, Polling on the On Point Polling pages. tag adds a gold outlined label such as MAP MAKER. */
+export function Lockup({ tag, size = 30, house = "Politics" }: { tag?: string; size?: number; house?: "Politics" | "Polling" }) {
   return (
     <span className="op-lock notranslate" translate="no">
       <Mark size={size} fill="currentColor" />
-      <b>On Point</b>
+      <span className="op-lock__w"><b>On Point</b><i>{house}</i></span>
       {tag ? <small>{tag}</small> : null}
     </span>
   );

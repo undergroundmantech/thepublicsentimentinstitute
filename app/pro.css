@@ -9,7 +9,7 @@
   --sk-ink:#f3eff8; --sk-ink-2:#cfc8dc; --sk-ink-3:#8e86a3; --sk-black:#050308;
   --sk-grid:rgba(243,239,248,.05);
   --sk-purple:#c08ad9; --sk-purple-2:#b78cff; --sk-purple-ink:#c08ad9;
-  --sk-grad:linear-gradient(90deg,#064bf9 0%,#83449c 50%,#f9064b 100%);
+  --sk-grad:linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c);
   --sk-d:#3d7bff; --sk-d-soft:#7fa6ff; --sk-r:#ff3b5c; --sk-r-soft:#ff8399; --sk-toss:#b78cff;
   --sk-d-safe:#1c3fc4; --sk-d-likely:#3d7bff; --sk-d-lean:#7fa6ff;
   --sk-r-safe:#b0163a; --sk-r-likely:#ff3b5c; --sk-r-lean:#ff8399; --sk-tilt:#b78cff;
@@ -30,7 +30,7 @@ html[data-ui="pro"] .sk-seg button:hover{ color:#f3eff8; }
 html[data-ui="pro"] .sk-seg button:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){ background:#83449c; color:#fff; box-shadow:0 6px 18px rgba(131,68,156,.4); }
 html[data-ui="pro"] .sk-tabsline :is(a,button){ color:#8e86a3; }
 html[data-ui="pro"] .sk-tabsline :is(.on,[aria-current="page"],[aria-selected="true"]){ color:#f3eff8; }
-html[data-ui="pro"] .sk-tabsline :is(.on,[aria-current="page"],[aria-selected="true"])::after{ height:2px; bottom:-2px; left:0; right:0; border-radius:2px; background:linear-gradient(90deg,#064bf9,#83449c 50%,#f9064b); transform:none; }
+html[data-ui="pro"] .sk-tabsline :is(.on,[aria-current="page"],[aria-selected="true"])::after{ height:2px; bottom:-2px; left:0; right:0; border-radius:2px; background:linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); transform:none; }
 
 /* tags and race cards */
 html[data-ui="pro"] .sk-tag{ border:1px solid rgba(243,239,248,.16); background:rgba(243,239,248,.06); color:#f3eff8; transform:none; border-radius:999px; }

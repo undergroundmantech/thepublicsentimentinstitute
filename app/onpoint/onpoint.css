@@ -1349,3 +1349,164 @@ html body :is(.sn-kpis,.sl-kpis,.bm-strip,.dn-kpis,.g28-show-k,.sb.arm)>*+*{bord
 }
 html body .nat-score small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 html body .pf .pf-h b,html body .opp-page h2 b:not([style]):not([class]){background:var(--op-gold-metal);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* 24 · THE AVERAGE CARD on every polling chart: the margin in the display face, each side on its own rule,
+   gold controls, a plain navy plot. No purple. */
+html body .stu.op-avg{display:grid;gap:14px}
+html body .stu .stu-bar{margin:0;padding-top:12px;border-top:1px solid var(--op-line)}
+html body .stu-seg{background:var(--op-board);border:1px solid var(--op-line)}
+html body .stu-seg button{font:700 12px var(--op-font-b);color:var(--op-mute)}
+html body .stu-seg button:hover{color:var(--op-ink)}
+html body .stu-seg button.on{color:var(--op-gold-ink,#1a1405);background:linear-gradient(180deg,#f8e3a0 0,#e8c66a 49%,#cfa94a 50%,#e0bd5e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 #7a5a14}
+html body .stu-seg button:focus-visible,html body .stu svg:focus-visible{outline:2px solid var(--op-gold);outline-offset:2px}
+html body .stu-tg{color:var(--op-mute)} html body .stu-tg input{accent-color:var(--op-gold)}
+html body .stu-plot{background:var(--op-board);border:1px solid var(--op-line);border-radius:var(--op-r-lg)}
+html body .stu .stu-endl{font:900 18px var(--op-font-d)}
+html body .stu .stu-endl .stu-ax{font:700 10.5px var(--op-font-m);letter-spacing:.06em}
+html body .stu-read,html body .stu-dtip{background:var(--op-panel);border-color:var(--op-line2);color:var(--op-body)}
+
+/* 25 · THE LOCKUP ALWAYS NAMES THE HOUSE: On Point over Politics, or over Polling on the polling pages. Every size. */
+.op-lock__w{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1}
+.op-lock__w b{font:900 21px/.86 var(--op-font-d);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.op-lock__w i{font:700 8.5px/1 var(--op-font-m);font-style:normal;letter-spacing:.44em;text-transform:uppercase;color:var(--op-gold);white-space:nowrap;padding-left:1px}
+.op-lock svg{width:34px;height:34px}
+.op-foot .op-lock__w b{font-size:26px}.op-foot .op-lock__w i{font-size:10px}
+@media (max-width:900px){.op-lock__w b{font-size:19px}.op-lock__w i{font-size:8px;letter-spacing:.4em}}
+
+/* 26 · THE MENU OPENS OVER THE TICKER, never under it, and it is solid. */
+html body .op-mast__in{position:relative;z-index:3}
+html body .op-mast .op-ticker{position:relative;z-index:1}
+html body .op-panelmenu{z-index:20;background:var(--op-panel);box-shadow:0 2px 0 #03040a,0 30px 60px -20px #000}
+
+/* 27 · THE GROUNDS LINE UP. The Capitol and the ring are framed to the right, so their left edge fades out
+   instead of ending in a hard seam beside the headline. */
+html body .ws-capitol{--ws-mask:linear-gradient(90deg,transparent 0,transparent 15%,#000 52%),linear-gradient(180deg,#000 0,#000 46%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+html body .ws{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+/* 28 · THE CLOSEST RACES TAPE is one row, drawn by its own rules, so it can never stack up over the numbers. */
+html body .hh-tape{overflow:hidden;backdrop-filter:none;background:#05060c}
+html body .hh-marq{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:0!important;overflow:hidden;height:100%;align-items:center}
+html body .hh-marq>div{display:flex!important;flex:none!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:0!important;align-items:center;animation:hh-marq var(--duration,60s) linear infinite}
+html body .hh-tape:hover .hh-marq>div{animation-play-state:paused}
+@keyframes hh-marq{to{transform:translateX(-100%)}}
+html body .hh-odds{bottom:58px}
+html body .hh-odds .op-statstrip small{white-space:nowrap;overflow:visible}
+@media (prefers-reduced-motion:reduce){html body .hh-marq>div{animation:none!important}html body .hh-marq>div+div{display:none!important}html body .hh-marq{overflow-x:auto}}
+
+/* 29 · THE OPENING FILM IS CENTERED. Pointy stands whole under the wordmark at every window shape: on wide
+   windows the whole frame shows with its sides fading out, on tall ones it fills the screen from the center. */
+html body .so-poster,html body .so-film{inset:auto 0 0 0;top:auto;width:100%;height:calc(100% - clamp(84px,15vh,170px));object-fit:cover;object-position:50% 50%;transform:translateX(1.4%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(180deg,transparent 0,#000 14%)}
+@media (min-aspect-ratio:4/3){
+  html body .so-poster,html body .so-film{inset:auto auto 0 50%;width:auto;aspect-ratio:16/9;max-width:none;object-fit:cover;transform:translateX(-48.6%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-composite:intersect}
+}
+html body .so-word b.g{background:var(--op-gold-metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 30 · CLEAN GROUND UNDER THE BOARDS. The forecast, results and maps pages sit on the plain navy grid, with no
+   film behind their panels. Where a film stays behind a page header it is drawn plainly, never blended through
+   the page, and every panel on top of it is solid. */
+html body .ws{mix-blend-mode:normal}
+html body .opp :is(.card,.glass,.panel,.s28-card,.op-card,.op-statstrip,.fcx-tile,.fcx-card,.nat-card,.acc-race,.sk-race,.h28-board){background-color:var(--op-panel)}
+
+/* 31 · NAVY AND GOLD ONLY. The old blue to purple to pink brand gradient and every purple accent token now read
+   as gold. Party colors on data are untouched: blue, red and the independent lavender keep their own tokens. */
+html:root,html:root[data-ui],html:root[data-mode],html:root[data-theme]{
+  --op-grad:linear-gradient(90deg,#a8842f 0,#e8c66a 30%,#f8e7ab 50%,#e8c66a 70%,#a8842f 100%);
+  --op-grad-text:var(--op-gold-metal);
+  --grad:var(--op-grad); --brand-grad:var(--op-grad); --accent-grad:var(--op-grad);
+  --b2:var(--op-gold); --purple:var(--op-gold); --purple2:#f3d98c; --violet:var(--op-gold); --accent-2:var(--op-gold);
+}
+html body .op-progress{background:var(--op-grad)}
+html body .op-grid>.op-card--edge:nth-child(n){border-top-color:var(--op-gold)}
+html body .op-foot__proof a:nth-child(n){border-top-color:var(--op-gold)}
+html body .op-stackcard{background:linear-gradient(180deg,var(--op-panel),var(--op-board))}
+html body :is(.emk-tabs,.emk-seg,.evc-seg,.nat-tabs,.mon-tabs,.seg,.tabs) :is(button,a)[aria-pressed="true"],html body :is(.emk-tabs,.emk-seg,.evc-seg,.nat-tabs,.seg) :is(button,a).on{background:linear-gradient(180deg,#f8e3a0 0,#e8c66a 49%,#cfa94a 50%,#e0bd5e 100%);color:#1a1405;border-color:#c9a54a}
+@media (max-width:760px){
+  html body .sb.arm{grid-template-columns:minmax(0,1fr)!important}
+  html body .sb.arm>*{min-width:0;border-left:0!important}
+  html body .sb.arm>*+*{border-top:1px solid var(--op-line)!important}
+}
+
+/* 32 · A SECTION THAT STAYS DARK IN LIGHT MODE keeps the dark palette for everything inside it, so its headline,
+   numbers and panels never go dark on dark. */
+:root[data-theme="light"] :is(.fx-dark,.hh,.so,.op-film,.ws-keep){--op-bg:#06080f;--op-board:#0a0d17;--op-panel:#0e1220;--op-raise:#141a2b;--op-raise2:#1a2136;--op-line:rgba(226,232,255,.10);--op-line2:rgba(226,232,255,.20);--op-grid:rgba(138,175,255,.05);--op-ink:#f3f5fc;--op-body:#c5cbe0;--op-mute:#8d96b3;--op-gold:#e8c66a;--op-gold-ink:#0a0c14;--op-nodata:#2a3044;--op-shadow:0 14px 30px rgba(0,0,0,.55);--op-chrome:linear-gradient(180deg,#ffffff 0%,#d9dde8 28%,#8a90a3 52%,#f4f6fb 70%,#6f7588 100%);color:var(--op-ink)}
+:root[data-theme="light"] body :is(.fx-dark,.hh,.so,.op-film,.ws-keep) :is(.op-card,.op-statstrip,.op-statbox,.op-objcard,.op-projcard,.op-stackcard,.op-query,.op-cta3,.op-band,.card,.glass,.panel,.tile,.callout,.kpi,.s28-card,.h28-board){
+  background-image:linear-gradient(180deg,rgba(255,255,255,.085) 0,rgba(255,255,255,.022) 34%,rgba(255,255,255,0) 58%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.4),0 4px 0 #03040a,0 26px 34px -18px rgba(0,0,0,.85)}
+
+/* 33 · NO STRAY BARS. A seat bar label can never run wider than its bar, and an ad slot that did not fill takes no room. */
+html body .mon-mb{max-width:100%;overflow-x:clip}
+html body .mon-mb .lab{box-sizing:border-box;max-width:100%;overflow:hidden}
+html body ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+
+/* 34 · SESSION 02, THE FORECAST HUB. One opener, then open bands: the seat count is one strip, the six layers are
+   a tab row, the readout numbers sit on hairlines and the link cards are a plain list. */
+html body .fcx-seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--op-line);border-radius:var(--op-r-lg);overflow:hidden;background:linear-gradient(180deg,var(--op-panel),var(--op-board))}
+html body .fcx-seats .fcx-seat{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin:0}
+html body .fcx-seats .fcx-seat+.fcx-seat{border-left:1px solid var(--op-line)!important}
+html body .fcx-seats .fcx-seat.on{background:rgba(232,198,106,.06)!important;box-shadow:inset 0 3px 0 var(--op-gold)!important}
+html body .fcx-tiles{display:flex!important;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid var(--op-line);margin-block:18px 20px}
+html body .fcx-tiles .fcx-tile{flex:1 1 150px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:12px 14px 14px;border-bottom:3px solid transparent!important;text-align:left}
+html body .fcx-tiles .fcx-tile.on{border-bottom-color:var(--op-gold)!important;background:rgba(232,198,106,.05)!important}
+html body .fcx-tiles .fcx-tile::before,html body .fcx-tiles .fcx-tile::after{display:none}
+html body .fcx-stats{display:grid;gap:0;border-top:1px solid var(--op-line);border-bottom:1px solid var(--op-line)}
+html body .fcx-stats>div{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:10px 12px}
+html body .fcx-stats>div+div{border-left:1px solid var(--op-line)!important}
+html body .fcx-links{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0;border-top:1px solid var(--op-line)}
+html body .fcx-links>*{border:0!important;border-bottom:1px solid var(--op-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:16px 4px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+html body .fcx-links>*:hover{background:rgba(232,198,106,.05)!important}
+@media (max-width:760px){html body .fcx-seats{grid-template-columns:minmax(0,1fr)} html body .fcx-seats .fcx-seat+.fcx-seat{border-left:0!important;border-top:1px solid var(--op-line)!important} html body .fcx-tiles .fcx-tile{flex:1 1 44%}}
+
+/* 35 · THE OPENER ON THE REMAINING PAGE FAMILIES: gold kicker with a line, the big condensed chrome headline with
+   its key words in gold, one lede. These headers keep their own side pieces. */
+html body .opp-page :is(header.wif-head,header.bm-head,header.dn-hero,header.nat-head,header.evc-head,header.emk-head,header.oph-hero,header.oph-ph,header.ax-hero,header.nvi-hero,header.pc28-head) :is(.eye,p.eye){display:flex;align-items:center;gap:12px;padding:0;border:0;border-radius:0;background:none;font:700 11px var(--op-font-m);letter-spacing:.22em;text-transform:uppercase;color:var(--op-gold);-webkit-text-fill-color:currentColor}
+html body .opp-page :is(header.wif-head,header.bm-head,header.dn-hero,header.nat-head,header.evc-head,header.emk-head,header.oph-hero,header.oph-ph,header.ax-hero,header.nvi-hero,header.pc28-head) :is(.eye,p.eye)::before{content:"";width:34px;height:2px;background:var(--op-gold);transform:none;flex:none;border-radius:0}
+html body .opp-page :is(header.wif-head,header.bm-head,header.dn-hero,header.nat-head,header.evc-head,header.emk-head,header.oph-hero,header.oph-ph,header.ax-hero,header.nvi-hero,header.pc28-head) h1{margin:12px 0 0;font:900 clamp(44px,6.4vw,104px)/.88 var(--op-font-d);letter-spacing:-.004em;text-transform:uppercase;text-wrap:balance}
+html body .opp-page :is(header.wif-head,header.bm-head,header.dn-hero,header.nat-head,header.evc-head,header.oph-hero,header.oph-ph,header.ax-hero,header.nvi-hero,header.pc28-head) :is(.lede,p.lede){margin:14px 0 0;max-width:66ch;font:500 clamp(16px,1.3vw,19px)/1.5 var(--op-font-b);color:var(--op-body)}
+html body .opp-page :is(header.wif-head,header.bm-head,header.dn-hero,header.nat-head,header.evc-head,header.emk-head,header.oph-hero,header.oph-ph,header.ax-hero,header.nvi-hero,header.pc28-head){padding-top:clamp(18px,3vw,40px)}
+
+/* 36 · SESSIONS 03 TO 06, THE RACE OPENER. One header for every race, statewide office, ballot measure and
+   chamber page: the call as the headline with the names in party color, the two candidates on a hairline, the
+   forecast map on its pedestal, one strip of numbers, then the hundred simulated nights as a plain row. */
+html body .op-race .op-race__h{font-size:clamp(32px,4.4vw,70px);line-height:.94;text-transform:none;text-wrap:balance}
+html body .op-race .op-race__h .ph-w{background:var(--op-gold-metal);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html body .op-race .op-race__h .nm{-webkit-text-fill-color:currentColor;background:none}
+.op-race__cands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:18px;border-top:1px solid var(--op-line);border-bottom:1px solid var(--op-line)}
+.op-race__cand{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 12px 14px 0;min-width:0}
+.op-race__cand+.op-race__cand{border-left:1px solid var(--op-line);padding-left:14px}
+.op-race__cand .av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:900 17px var(--op-font-d);color:#fff;background:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #03040a}
+.op-race__cand .who{display:grid;gap:3px;min-width:0}
+.op-race__cand .who b{font:900 clamp(18px,1.7vw,24px)/1 var(--op-font-d);text-transform:uppercase;color:var(--op-ink);overflow-wrap:anywhere}
+.op-race__cand .who small{font:700 10px var(--op-font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--op-mute)}
+.op-race__cand .pc{display:grid;justify-items:end;font:900 clamp(24px,2.4vw,36px)/1 var(--op-font-d);color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
+.op-race__cand .pc small{font:600 10.5px var(--op-font-b);color:var(--op-mute);white-space:normal;text-align:right}
+.op-racemap{padding:2% 4% 12%}
+.op-racemap .op-cmap{width:100%;height:auto;max-height:min(52svh,460px);display:block;overflow:visible;transition:opacity .3s}
+.op-race .op-ph__stats{display:grid;gap:16px}
+.op-race .op-statstrip b .pill{background:none;border:0;padding:0;font:inherit;color:inherit;box-shadow:none}
+.op-race__odds{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 18px;padding:14px 0;border-top:1px solid var(--op-line);border-bottom:1px solid var(--op-line)}
+.op-race__odds .side{display:grid;gap:2px}
+.op-race__odds .side.r{justify-items:end;text-align:right}
+.op-race__odds .side b{font:900 clamp(26px,2.8vw,40px)/1 var(--op-font-d);font-variant-numeric:tabular-nums}
+.op-race__odds .side span{font:700 10.5px var(--op-font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--op-mute)}
+.op-race__odds .grid{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:3px}
+.op-race__odds .grid i{aspect-ratio:1;border-radius:2px;display:block}
+.op-race__odds .cap{grid-column:1/-1;margin:0;font:500 14px/1.45 var(--op-font-b);color:var(--op-body)}
+.op-race__odds .cap b{color:var(--op-ink)}
+.op-race__links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0;font:600 13px var(--op-font-b);color:var(--op-mute)}
+.op-race__links a{color:var(--op-gold);text-decoration:none;border-bottom:1px solid currentColor}
+.op-race__links b{color:var(--op-ink)}
+@media (max-width:760px){
+  .op-race__cands{grid-template-columns:minmax(0,1fr)}
+  .op-race__cand+.op-race__cand{border-left:0;border-top:1px solid var(--op-line);padding-left:0}
+  .op-race__odds .grid{grid-template-columns:repeat(25,minmax(0,1fr))}
+}
+html body .op-ph.op-race{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+html body .op-ph.op-race>.op-ph__art{align-self:center}
+@media (max-width:860px){html body .op-ph.op-race{grid-template-columns:minmax(0,1fr)} html body .op-ph.op-race>.op-ph__art{grid-column:1;grid-row:auto}}
+/* race, office, measure and chamber bodies: open bands on the grid with a hairline over each, not a wall of boxes */
+html body .opp :is(.st-sec,.fx-sec)>.card,html body .opp :is(.st-sec,.fx-sec)>div>.card{background:none!important;background-image:none!important;border:0!important;border-top:1px solid var(--op-line)!important;border-radius:0!important;box-shadow:none!important;padding-inline:0}
+html body .opp :is(.st-sec,.fx-sec) .card>.card-h{padding-inline:0;border-bottom:0}
+html body .opp :is(.st-sec,.fx-sec) .card>.card-h h3{font:900 20px/1 var(--op-font-d);letter-spacing:.04em;text-transform:uppercase;color:var(--op-ink)}
+html body .opp :is(.st-sec,.fx-sec) .card>.card-b{padding-inline:0}

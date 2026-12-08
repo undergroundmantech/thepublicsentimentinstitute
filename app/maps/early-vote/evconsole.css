@@ -290,7 +290,7 @@ html[data-theme="light"] .tn-bar .num.in { color: #fff; }
 .evh { --evh-bg: #0b0716; --evh-panel: rgba(255,255,255,.035); --evh-line: rgba(255,255,255,.10); --evh-beam: rgba(255,236,196,.16); --evh-ped: #17112a; --evh-ped2: #0f0a1d;
   --evh-even: #ece7f4; --evh-track: rgba(255,255,255,.08);
   position: relative; margin: 8px 0 18px; border-radius: 26px; border: 1px solid var(--evh-line); overflow: hidden; isolation: isolate; scroll-margin-top: 90px;
-  background: radial-gradient(70% 60% at 38% 18%, rgba(120,90,200,.16), transparent 70%), linear-gradient(180deg, #120b22, var(--evh-bg) 60%); color: #f3eff8; }
+  background: none, linear-gradient(180deg, #120b22, var(--evh-bg) 60%); color: #f3eff8; }
 .evh::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .45;
   background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.4px); background-size: 16px 16px;
   -webkit-mask-image: radial-gradient(80% 70% at 40% 60%, #000, transparent); mask-image: radial-gradient(80% 70% at 40% 60%, #000, transparent); }
@@ -557,7 +557,7 @@ html[data-theme="light"] .evh .evc-map text { fill: #110019; stroke: rgba(255,25
 html[data-theme="light"] .evh .evc-map text.off { fill: rgba(17,0,25,.3); }
 html[data-theme="light"] .evh .evc-load { background: rgba(17,0,25,.04); }
 html[data-theme="light"] .evh-ped .glow { background: radial-gradient(50% 50% at 50% 50%, rgba(var(--accent-rgb), .28), transparent 70%); }
-html[data-theme="light"] .evh-ped .rim { background: linear-gradient(180deg, #e6e0f0, #cfc7e2); box-shadow: 0 24px 30px -18px rgba(40,20,80,.35); }
+html[data-theme="light"] .evh-ped .rim { background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); box-shadow: 0 24px 30px -18px rgba(40,20,80,.35); }
 html[data-theme="light"] .evh-ped .lid { background: radial-gradient(60% 80% at 50% 30%, #ffffff, #f1edf8); box-shadow: 0 0 0 1.5px var(--accent), 0 0 18px -4px rgba(var(--accent-rgb), .6), inset 0 -10px 20px -12px rgba(40,20,80,.25); }
 html[data-theme="light"] .evh-plate b { color: var(--accent); text-shadow: none; }
 html[data-theme="light"] .evh-plate span { color: #8a6a28; }

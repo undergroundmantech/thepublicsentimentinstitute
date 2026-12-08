@@ -20,9 +20,9 @@
 /* Theme: the brand turned up, on the same layout and data. */
 :root[data-mode="themed"] .opp .top {
   border-bottom: 1px solid transparent;
-  border-image: linear-gradient(90deg, rgba(6,75,249,.75), rgba(131,68,156,.75) 50%, rgba(249,6,75,.75)) 1;
+  border-image: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c) 1;
 }
 :root[data-mode="themed"] .opp .card,
 :root[data-mode="themed"] .psi-card { box-shadow: var(--card-glow); }
-:root[data-mode="themed"] .opp .foot { border-top: 1px solid transparent; border-image: linear-gradient(90deg, rgba(6,75,249,.5), rgba(131,68,156,.5) 50%, rgba(249,6,75,.5)) 1; }
+:root[data-mode="themed"] .opp .foot { border-top: 1px solid transparent; border-image: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c) 1; }
 :root[data-mode="themed"] ::selection { background: rgba(131,68,156,.6); }

@@ -1,8 +1,8 @@
 {
   "note": "The generated films for the site, each at 1920 by 1080 for desktops and at 1280 by 720 for phones: the home hero planet loop, eight world loops, the scroll flight and the opening film. H.264, CRF 20, no audio, faststart. One plain tar, unpacked into public/media by scripts/fetch-media.mjs before each build.",
   "bundle": {
-    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J6gYhbnpimm2NyOyNQ6UyZr0Af/a4c57037-7e79-439b-9e63-f4d778c34805.tar",
-    "bytes": 27648000
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J6gYhbnpimm2NyOyNQ6UyZr0Af/14bcf86f-aabe-457f-a956-c467d9b99649.tar",
+    "bytes": 27238400
   },
   "files": [
     "public/media/world/capitol.mp4",

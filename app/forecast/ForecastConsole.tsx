@@ -5,9 +5,9 @@
 // with the odds, a pixel line of every seat and the closest races, then a searchable table of every race in it.
 // Clicking a state or district opens its full race page.
 import React, { useEffect, useMemo, useState } from "react";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
 import Link from "@/app/components/Link";
 import PollTrail from "@/app/components/opp/PollTrail";
-import { Pointy } from "@/app/components/home/Mascot";
 import { useRouter } from "next/navigation";
 import { RATE, RATING_LABEL, rating, ratingPill, STATE_NAME, type Rating } from "@/app/lib/opp";
 import USLegisMap, { type USChamber } from "@/app/components/opp/USLegisMap";
@@ -245,21 +245,16 @@ export default function ForecastConsole({ data, initial, initialOffice }: { data
 
   return (
     <section className="fcx" aria-labelledby="fcx-h">
-      <header className="fcx-head">
-          <Pointy key={layer} className="fcx-pty pty-side" pose={layer === "measures" ? "think" : "point"} prop="none" size={92} look={-1} flip cap
-            say={closest[0] ? <>Closest {layer === "legis" ? "chamber" : layer === "measures" ? "measure" : "race"}: <b>{closest[0].name}</b>, <span className={closest[0].cls === "r" || closest[0].cls === "no" ? "r" : "d"}>{closest[0].val}</span></> : undefined} />
-        <div>
-          <div className="eye g">2026 midterm forecast · final, November 3</div>
-          <h1 id="fcx-h">Every 2026 race, <em>in one place.</em></h1>
-          <p className="lede">Pick a layer to see its map, its odds and its closest races. Click any state or district to open the full forecast for that race.</p>
-        </div>
-        <dl className="fcx-meta">
-          <div><dt>Updated</dt><dd>{new Date(data.updated + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}</dd></div>
-          <div><dt>Simulations</dt><dd>{data.sims.toLocaleString()}</dd></div>
-          {data.generic != null ? <div><dt>Generic ballot</dt><dd className={data.generic < 0 ? "d" : "r"}>{data.generic < 0 ? "D" : "R"} +{Math.abs(data.generic).toFixed(1)}</dd></div> : null}
-          {data.ev ? <div><dt>Early ballots</dt><dd><Link href="/maps/early-vote">{(data.ev.ballots / 1e6).toFixed(1)}M</Link></dd></div> : null}
-        </dl>
-      </header>
+      <CrHero id="fcx-h"
+        eyebrow="2026 midterm forecast · final, November 3"
+        title={<>Every 2026 race, <Hi>in one place.</Hi></>}
+        lede={<>Pick a layer to see its map, its odds and its closest races. Click any state or district to open the full forecast for that race.{closest[0] ? <> Closest {layer === "legis" ? "chamber" : layer === "measures" ? "measure" : "race"} right now: <b>{closest[0].name}</b>, {closest[0].val}.</> : null}</>}
+        stats={[
+          { k: "Updated", v: new Date(data.updated + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) },
+          { k: "Simulations", v: data.sims.toLocaleString() },
+          ...(data.generic != null ? [{ k: "Generic ballot", v: `${data.generic < 0 ? "D" : "R"} +${Math.abs(data.generic).toFixed(1)}`, tone: (data.generic < 0 ? "d" : "r") as "d" | "r" }] : []),
+          ...(data.ev ? [{ k: "Early ballots", v: `${(data.ev.ballots / 1e6).toFixed(1)}M`, href: "/maps/early-vote" }] : []),
+        ]} />
 
       <SeatBars ch={ch} data={data} onPick={choose} active={layer} />
 

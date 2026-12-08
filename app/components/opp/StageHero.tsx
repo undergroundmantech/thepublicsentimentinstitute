@@ -4,10 +4,10 @@
 // Pro Dark and Pro Light get ProHero instead, built here from the same props; CSS on <html data-mode> shows exactly
 // one of the two. Both read the odds from `odds`, explicit outcomes with the model's own probabilities.
 import React from "react";
-import PixelStage, { type StageLabel } from "./PixelStage";
-import ProHero, { PRO_HERO_CSS, type ProCand, type ProFact } from "./ProHero";
+import type { StageLabel } from "./PixelStage";
+import RaceMap from "@/app/onpoint/ui/RaceMap";
+import type { ProCand, ProFact } from "./ProHero";
 import { fmtChance, isDistribution, leaders, squares, verdictFor, type Outcome } from "./heroOdds";
-import { Pointy } from "@/app/components/home/Mascot";
 
 export type StageCand = ProCand;
 
@@ -145,38 +145,40 @@ export default function StageHero({ eyebrow, title, lede, pills, facts, cands, o
   const fill = order.flatMap((o, k) => Array.from({ length: sq[k] }, () => o));
   const n = sq[0] ?? 0, nTie = L?.tie ? sq[1] : 0;
   const verdict = L ? verdictFor(L.lead) : "";
+  // One opener for every race, office, measure and chamber page: the kicker, the call as the headline, one lede,
+  // the candidates on a hairline, the forecast map on its pedestal, then one strip of numbers and the hundred nights.
   return (
-    <>
-    <style>{PRO_HERO_CSS}</style>
-    <ProHero eyebrow={eyebrow} title={title} lede={lede} facts={facts} cands={cands} others={others} odds={dist} probLabel={probLabel} links={links} note={note} />
-    <header className="sg" aria-label="Race overview">
-      <style>{STAGE_CSS}</style>
-      <Pointy className="cam-sg" pose="wave" prop="clipboard" size={96} look={-1} flip />
-      <div className="sg-top">
-        <span className="sg-marq"><span className="sg-bulbs" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} />)}</span>{eyebrow}<span className="sg-bulbs" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} />)}</span></span>
-        <h1>{title}</h1>
-        <p className="lede">{lede}</p>
-        <div className="sg-pills">{pills}</div>
-      </div>
-      <div className="sg-stage">
-        <span className="sg-lamp" aria-hidden="true" />
-        {paths.length ? <PixelStage paths={paths} fills={fills} labels={labels} label={mapLabel} beam="#dcd0ff" focus={focus} /> : null}
-        <div className="sg-wings">
-          {cands[0] ? <Wing c={cands[0]} side="a" /> : null}
-          {cands[1] ? <Wing c={cands[1]} side="b" /> : null}
-        </div>
-      </div>
-      {L ? (
-        <div className="sg-odds" aria-label={`${L.lead.name} wins ${n} of 100 simulated elections${nTie ? `, ${nTie} end tied` : ""}`}>
-          <div className="side"><b style={{ color: L.lead.color }}>{fmtChance(L.lead.p)}</b><span>{L.lead.name}</span></div>
-          <div className="sg-grid" aria-hidden="true">
-            {fill.map((o, i) => <i key={i} style={{ "--c": o.color, animationDelay: `${0.9 + (i % 25) * 0.025 + Math.floor(i / 25) * 0.05}s`, opacity: o === L.lead ? 1 : o.tie ? 0.4 : 0.55 } as React.CSSProperties} />)}
+    <header className="op-ph op-race" aria-label="Race overview">
+      <p className="op-kicker op-ph__k">{eyebrow}</p>
+      <h1 className="op-ph__h op-race__h">{title}</h1>
+      <p className="op-ph__lede">{lede}</p>
+      <div className="op-race__cands">
+        {cands.slice(0, 2).map((c) => (
+          <div key={c.name} className="op-race__cand" style={{ "--c": c.color } as React.CSSProperties}>
+            <span className="av" aria-hidden="true">{initials(c.name)}</span>
+            <span className="who"><b>{c.name}</b><small>{c.label}</small></span>
+            <span className="pc">{c.pct == null ? "No projection" : `${c.pct.toFixed(1)}%`}<small>{c.pct == null ? "" : c.votes ? `${c.votes.toLocaleString("en-US")} projected votes` : c.share === "seat" ? "projected seat share" : "projected vote share"}</small></span>
           </div>
-          {L.rival ? <div className="side r"><b style={{ color: L.rival.color }}>{fmtChance(L.rival.p)}</b><span>{L.rival.name}</span></div> : <div />}
-          <div className="cap"><b>{verdict}</b>Each square is one simulated election night, {L.lead.name} wins about {n} of 100{L.tie ? `, ${nTie} end in a tie (${fmtChance(L.tie.p)})` : ""}</div>
+        ))}
+      </div>
+      {others?.length ? <p className="op-note">Also on the ballot: {others.map((o) => `${o.name}${o.pct != null ? ` ${o.pct.toFixed(1)}%` : ""}`).join(", ")}</p> : null}
+      {paths.length ? <div className="op-ph__art"><RaceMap paths={paths} fills={fills} labels={labels} label={mapLabel} focus={focus} /></div> : null}
+      <div className="op-ph__stats">
+        <div className="op-statstrip op-statstrip--n" style={{ "--n": Math.min(4, facts.length) } as React.CSSProperties}>
+          {facts.slice(0, 4).map((f) => <div key={f.k}><b>{f.v}</b><span>{f.k}</span></div>)}
         </div>
-      ) : note ? <p className="sg-note">{note}</p> : null}
+        {L ? (
+          <div className="op-race__odds" aria-label={`${L.lead.name} wins ${n} of 100 simulated elections${nTie ? `, ${nTie} end tied` : ""}`}>
+            <div className="side"><b style={{ color: L.lead.color }}>{fmtChance(L.lead.p)}</b><span>{L.lead.name}</span></div>
+            <div className="grid" aria-hidden="true">
+              {fill.map((o, i) => <i key={i} style={{ background: o.color, opacity: o === L.lead ? 1 : o.tie ? 0.4 : 0.55 }} />)}
+            </div>
+            {L.rival ? <div className="side r"><b style={{ color: L.rival.color }}>{fmtChance(L.rival.p)}</b><span>{L.rival.name}</span></div> : <div />}
+            <p className="cap"><b>{verdict}</b> Each square is one simulated election night. {L.lead.name} wins about {n} of 100{L.tie ? `, and ${nTie} end in a tie` : ""}.</p>
+          </div>
+        ) : note ? <p className="op-note">{note}</p> : null}
+        <p className="op-race__links">{pills}{links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</p>
+      </div>
     </header>
-    </>
   );
 }

@@ -205,14 +205,6 @@ export default async function Page({ params }: { params: Promise<{ state: string
         focus={r.office === "house" ? r.id : undefined} />
 
       <style>{FX_CSS}</style>
-      <div className="fx-kpis">
-        <div className="card fx-k"><span>Rating</span><b style={{ color: sideCls === "i" ? "var(--ind)" : sideCls === "d" ? "var(--dem2)" : "var(--gop2)" }}>{RATING_LABEL[rt]}</b><small>{probFraction(leadWin)} chance for {lastName(lead)}</small></div>
-        <div className="card fx-k"><span>Model margin</span><b className="mono">{Math.abs(m) >= 99 ? "Uncontested" : fmtM(m, ind)}</b><small>{r.pollAvg != null ? `Polls ${fmtM(r.pollAvg)}` : "No polls in the race"}</small></div>
-        <div className="card fx-k"><span>80 percent range</span><b className="mono">{fmtMS(r.est.p10, ind)} to {fmtMS(r.est.p90, ind)}</b><small>{model.meta.sims.toLocaleString()} simulations</small></div>
-        <div className="card fx-k"><span>Projected votes</span><b className="mono">{rv.votes ? rv.votes.total.toLocaleString("en-US") : "n/a"}</b><small>{rv.votes && rv.votes.total ? `${lastName(lead)} ${(Math.max(rv.votes.dem, rv.votes.rep) / rv.votes.total * 100).toFixed(1)}%` : ""}</small></div>
-      </div>
-
-
       <div className="fx-body">
         <SectionNav items={navItems} />
         <div style={{ display: "grid", gap: 56, minWidth: 0 }}>

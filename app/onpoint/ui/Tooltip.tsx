@@ -1,18 +1,23 @@
 "use client";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
-/** The map maker tooltip: a name bar, then label and value rows. Follows the pointer and stays on screen. */
+/** The map maker tooltip: a name bar, then label and value rows. It is drawn on the body, outside every tilted,
+ *  filtered or transformed map, so it always sits at the pointer. It flips to stay on screen. */
 export function Tip({ x, y, title, children }: { x: number; y: number; title: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => { setOn(true); }, []);
   useLayoutEffect(() => {
     const el = ref.current; if (!el) return;
     const w = el.offsetWidth, h = el.offsetHeight;
-    let L = x + 16, T = y + 18;
-    if (L + w > innerWidth - 8) L = x - w - 14;
-    if (T + h > innerHeight - 8) T = y - h - 14;
+    let L = x + 14, T = y + 16;
+    if (L + w > innerWidth - 8) L = x - w - 12;
+    if (T + h > innerHeight - 8) T = y - h - 12;
     el.style.left = `${Math.max(8, L)}px`; el.style.top = `${Math.max(8, T)}px`;
   });
-  return <div ref={ref} className="op-tip" role="tooltip"><b>{title}</b>{children}</div>;
+  if (!on) return null;
+  return createPortal(<div ref={ref} className="op-tip" role="tooltip"><b>{title}</b>{children}</div>, document.body);
 }
 export const TipRow = ({ k, v }: { k: string; v: ReactNode }) => <span className="tr"><i style={{ fontStyle: "normal" }}>{k}</i><em>{v}</em></span>;
 

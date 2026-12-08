@@ -29,13 +29,14 @@ export default function Masthead({ ticker = true }: { ticker?: boolean }) {
 
   const enter = (k: string) => { if (shut.current) clearTimeout(shut.current); setOpen(k); };
   const leave = () => { shut.current = setTimeout(() => setOpen(null), 140); };
+  const polling = path.startsWith("/on-point-polling");
   const current = (href: string) => (href !== "/" && path.startsWith(href.split("#")[0]) ? "page" : undefined);
 
   return (
     <>
       <header className="op-mast">
         <div className="op-wrap op-mast__in">
-          <Link href="/" aria-label="On Point Politics home" className="op-lock"><Lockup /></Link>
+          <Link href={polling ? "/on-point-polling" : "/"} aria-label={polling ? "On Point Polling" : "On Point Politics home"} className="op-lock"><Lockup house={polling ? "Polling" : "Politics"} /></Link>
           <nav className="op-nav" aria-label="Main">
             {MENU.map((g) => (
               <div key={g.key} className="op-nav__item" data-open={open === g.key} onMouseEnter={() => enter(g.key)} onMouseLeave={leave}>
@@ -79,7 +80,7 @@ export default function Masthead({ ticker = true }: { ticker?: boolean }) {
 
       <div className="op-drawer" data-open={drawer} role="dialog" aria-modal="true" aria-label="Site menu">
         <div className="op-drawer__top">
-          <Link href="/" className="op-lock" aria-label="On Point Politics home"><Lockup /></Link>
+          <Link href="/" className="op-lock" aria-label="On Point Politics home"><Lockup house={polling ? "Polling" : "Politics"} /></Link>
           <button type="button" className="op-btn op-btn--icon" aria-label="Close the menu" onClick={() => setDrawer(false)}>✕</button>
         </div>
         <Link href="/search" className="op-btn" style={{ width: "100%", justifyContent: "flex-start" }}><Search />Search the site</Link>

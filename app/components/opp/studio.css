@@ -5,10 +5,10 @@
 .stu-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
 .stu-seg button { appearance: none; border: 0; background: none; color: var(--mute, #a79fbd); font: 700 12px var(--font-b); padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
 .stu-seg button:hover { color: #fff; }
-.stu-seg button.on { color: #fff; background: linear-gradient(135deg, rgba(91,61,240,.95), rgba(180,80,220,.8)); }
+.stu-seg button.on { color: #1a1405; background: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c); }
 .stu-seg button:focus-visible, .stu svg:focus-visible { outline: 2px solid #c9b6ff; outline-offset: 2px; }
 .stu-tg { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--font-b); color: var(--mute, #a79fbd); cursor: pointer; }
-.stu-tg input { accent-color: #9b5cff; }
+.stu-tg input { accent-color: #e8c66a; }
 .stu-plot { position: relative; border-radius: 16px; background: radial-gradient(120% 90% at 100% 0, rgba(130,90,255,.08), transparent 60%), rgba(255,255,255,.015); border: 1px solid rgba(255,255,255,.06); overflow: hidden; }
 .stu-plot svg { display: block; cursor: crosshair; touch-action: pan-y; }
 .stu .stu-grid { stroke: rgba(255,255,255,.06); }

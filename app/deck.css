@@ -13,7 +13,7 @@
   --ink: #f3f5fc; --ink2: #c5cbe0; --mute: #8d96b3; --mute2: #5d6684; --hi: #ffffff;
   --glass: rgba(14, 18, 32, .72); --glass2: rgba(226, 232, 255, .06);
   --line: rgba(226, 232, 255, .11); --line2: rgba(226, 232, 255, .2);
-  --grad: linear-gradient(90deg, #5c8dff 0%, #9b5cff 55%, #ff3b5c 100%);
+  --grad: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c);
   --accent: #e8c66a; --accent2: #c9a443; --accent-fill: #e8c66a; --accent-rgb: 232, 198, 106; --on-accent: #0a0c14;
   --focus: #e8c66a;
   --surface-masthead: rgba(6, 8, 15, .86); --surface-overlay: rgba(11, 15, 28, .98); --surface-tooltip: rgba(11, 15, 28, .96);
@@ -32,7 +32,7 @@
   --canvas-rgb: 243, 245, 250; --bg2-rgb: 255, 255, 255; --line-rgb: 12, 18, 38; --ink-rgb: 12, 18, 38;
   --ink: #0c1226; --ink2: #36405e; --mute: #5f6884; --mute2: #8a92ab; --hi: #06080f; --logo: #06080f;
   --line: rgba(12, 18, 38, .11); --line2: rgba(12, 18, 38, .2);
-  --grad: linear-gradient(90deg, #2f6bf0 0%, #7c3aed 55%, #e8264b 100%);
+  --grad: linear-gradient(90deg,#c9a54a,#e8c66a 55%,#f3d98c);
   --accent: #8a6a12; --accent2: #6f550c; --accent-fill: #e8c66a; --accent-rgb: 138, 106, 18; --on-accent: #0a0c14;
   --focus: #8a6a12;
   --card-bg: #ffffff; --card-border: rgba(12, 18, 38, .12);
