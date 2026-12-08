@@ -7,7 +7,13 @@ export type Pick = "S" | "V";
 export type Tier = "stated" | "reported" | "high" | "med" | "low";
 export type Senator = { name: string; last: string; st: string; pick: Pick; tier: Tier; note: string; ifSeated?: boolean };
 
-export const UPDATED = "2026-11-19";
+export const UPDATED = "2026-12-01";
+/** The day our last projection was set, before the vote. */
+export const PROJECTED_ON = "2026-11-19";
+/** The caucus vote. Set once the result is in; the page switches from live to final. The ballot is secret, so only the totals are known. */
+export const RESULT: { S: number; V: number; date: string; src: string; href: string } | null = {
+  S: 38, V: 12, date: "2026-12-01", src: "The Hill", href: "https://thehill.com/homenews/senate/6251171-schumer-wins-senate-democrat-leader-van-hollen/",
+};
 export const VOTE_DATE = "2026-12-01";
 export const CAND: Record<Pick, { name: string; full: string; st: string }> = {
   S: { name: "Schumer", full: "Chuck Schumer", st: "NY" },
@@ -87,6 +93,7 @@ export const SENATORS: Senator[] = [
 
 /** The latest in the race, newest first: date, what happened, the source and its link. */
 export const NEWS: [string, string, string, string][] = [
+  ["2026-12-01", "Senate Democrats reelect Chuck Schumer as leader on a secret ballot, 38 votes to Chris Van Hollen's 12. Our final count had Schumer at 39, one vote off.", "The Hill", "https://thehill.com/homenews/senate/6251171-schumer-wins-senate-democrat-leader-van-hollen/"],
   ["2026-11-19", "Elissa Slotkin endorses Chris Van Hollen for majority leader over Schumer, the first moderate to back the challenge publicly.", "Politics & Poll Tracker on X", "https://x.com/PollTracker2024"],
   ["2026-11-18", "Prediction market traders put Schumer at 91 percent to be the next majority leader and Van Hollen at 8.", "Kalshi News", "https://news.kalshi.com/p/senate-majority-leader-odds-schumer-91-van-hollen"],
   ["2026-11-17", "The AP calls Alaska for Mary Peltola, 50.1 to 45.8, without a ranked choice count. Democrats hold 56 seats, so the winner needs 29 votes on Dec 1.", "ICT, citing the AP", "https://ictnews.org/politics/election-2026/peltola-declared-winner-in-alaska-becomes-second-native-woman-elected-to-senate/"],
