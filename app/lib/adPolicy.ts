@@ -1,9 +1,11 @@
-// Nov 30 2026: the ad diet, set to Medium. One place decides where ads may run and how many a page may hold, so no
+// Dec 7 2026: the ad diet, set to Light. One place decides where ads may run and how many a page may hold, so no
 // page has to be edited to turn its ads up or down. Every AdUnit on the site asks here before it renders.
 //
-//   No ads      the game, the private desks, embeds, the live monitor and the contact and search pages.
-//   One ad      the home page, the 2028 and 2027 desks, the polling firm's own pages and the accuracy record.
-//   Two ads     everything else: every forecast, poll average, results page, analysis piece and news story.
+//   No ads      the home page, the 2028 and 2027 desks, the polling firm's own pages and the accuracy record, plus
+//               the game, the private desks, embeds, the live monitor and the contact and search pages.
+//   One ad      everything else: every forecast, poll average, results page, analysis piece and news story.
+//
+// Auto ads are switched off in the AdSense dashboard, so these hand placed units are the only ads on the site.
 //
 // The AdSense script itself only loads on a page that places an ad (see loadAdsense below), so the ad free pages never
 // load Google's ad code at all, and Auto ads, anchors and vignettes have nothing to run on there.
@@ -13,12 +15,13 @@ const FREE = [
   /^\/admin(\/|$)/, /^\/results\/monitor(\/|$)/, /^\/results\/tonight(\/|$)/, /^\/maps\/electoral(\/|$)/, /^\/brasil(\/|$)/,
   /^\/swingometer\/studio(\/|$)/, /^\/on-point-polling\/portal(\/|$)/, /^\/nvidia-inception(\/|$)/,
 ];
-const ONE = [/^\/$/, /^\/2028(\/|$)/, /^\/2027(\/|$)/, /^\/on-point-polling(\/|$)/, /^\/accuracy(\/|$)/, /^\/most-accurate-pollster(\/|$)/];
+// Dec 7 2026: the showcase pages run ad free; they sell the firm and carry the forecast's front door
+const SHOWCASE = [/^\/$/, /^\/2028(\/|$)/, /^\/2027(\/|$)/, /^\/on-point-polling(\/|$)/, /^\/accuracy(\/|$)/, /^\/most-accurate-pollster(\/|$)/];
 
-/** How many ads this page may show: 0, 1 or 2. */
+/** How many ads this page may show: 0 or 1. */
 export function adCap(path: string): number {
-  if (!path || FREE.some((r) => r.test(path))) return 0;
-  return ONE.some((r) => r.test(path)) ? 1 : 2;
+  if (!path || FREE.some((r) => r.test(path)) || SHOWCASE.some((r) => r.test(path))) return 0;
+  return 1;
 }
 
 // the ads a page has already placed; the count starts over on every page change
