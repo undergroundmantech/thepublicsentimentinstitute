@@ -60,6 +60,8 @@ const nextConfig: NextConfig = {
       { source: "/results/:path(.*\\.json)", headers: data },
       { source: "/:file(earlyvote.*\\.json)", headers: data },
       { source: "/polls/:path(.*\\.json)", headers: data },
+      // Nov 24 2026: the compressed data folders, cached the same way
+      { source: "/forecast/:path(.*\\.json\\.gz)", headers: data },
     ];
   },
 };

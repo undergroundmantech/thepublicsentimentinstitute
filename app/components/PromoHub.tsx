@@ -32,7 +32,7 @@ function Card({ x, size }: { x: Item; size: "s" | "l" }) {
     <span className="ph-t"><em>{x.eye}</em><b>{x.t}</b>{size === "l" || x.k === "hire" || x.k === "game" ? <span>{x.s}</span> : null}</span>
     <span className="ph-go">{x.cta}</span>
   </>;
-  const cls = `ph-card ph-${x.k} ph-${size}`;
+  const cls = `phb-card ph-${x.k} ph-${size}`;
   return x.ext ? <a className={cls} href={x.href} target="_blank" rel="noopener noreferrer" data-ev="Promo" data-ev-d={JSON.stringify({ to: x.k })}>{inner}</a>
     : <Link className={cls} href={x.href} data-ev="Promo" data-ev-d={JSON.stringify({ to: x.k })}>{inner}</Link>;
 }

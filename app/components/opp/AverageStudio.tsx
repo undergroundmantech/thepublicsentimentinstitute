@@ -3,7 +3,7 @@
 // page. One line, the average itself: a robust local trend fit (LOWESS) on polls weighted by recency, sample,
 // screen and pollster grade. Scrub the line for any day's average, hover a poll for its weight in today's average,
 // switch between the margin and each side's share, and zoom from the last 30 days to the whole cycle.
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import "./studio.css";
 import { pctFraction } from "@/app/lib/fmtPct";
 
@@ -76,7 +76,8 @@ export default function AverageStudio({ daily, polls, seriesA, seriesB, marginLa
   const area = D.length ? `${netPath}L${x(D[D.length - 1].t).toFixed(1)},${y0}L${x(D[0].t).toFixed(1)},${y0}Z` : "";
   const shareArea = D.length ? `${aPath}L${[...D].reverse().map((d) => `${x(d.t).toFixed(1)},${y(d.b).toFixed(1)}`).join("L")}Z` : "";
   const last = D[D.length - 1];
-  const uid = useMemo(() => "s" + Math.random().toString(36).slice(2, 8), []);
+  // stable across server and client, so the chart hydrates without a mismatch
+  const uid = "s" + useId().replace(/[^a-zA-Z0-9]/g, "");
 
   // scrub
   const hv = hover ? D.reduce((best, d) => (Math.abs(d.t - hover.t) < Math.abs(best.t - hover.t) ? d : best), D[0]) : null;

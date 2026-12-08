@@ -65,8 +65,8 @@ export function rowRating(r: MapRow): Rating {
 }
 
 // dry erase marker inks
-export const INK: Record<string, string> = { D: "#1f57c8", R: "#d3243c", I: "#7b3fd0", "": "#2a2d33" };
-const NOTE: string[] = ["#fff3a6", "#ffd9e4", "#d7f0ff", "#dff7cf"];
+export const INK: Record<string, string> = { D: "var(--dem)", R: "var(--gop)", I: "var(--ind)", "": "var(--ink)" };
+const NOTE: string[] = ["n0", "n1", "n2", "n3"];
 const LEGEND: Rating[] = ["safeD", "likelyD", "leanD", "toss", "leanR", "likelyR", "safeR", "ind"];
 
 function scribble(cx: number, cy: number, rx: number, ry: number, seed: number) {
@@ -143,7 +143,7 @@ export default function StateRaceMap({ rows, activeId, onPick, office, notes = t
     if (!notes) return [];
     const pool = rows.filter((r) => r.polls >= 2 && anchors[r.abbr]).sort((x, y) => x.margin - y.margin).slice(0, 4);
     pool.sort((x, y) => anchors[x.abbr][0] - anchors[y.abbr][0]);
-    return pool.map((r, i) => ({ r, x: 16 + i * (NOTE_W + 14), rot: [-2.4, 1.6, -1.2, 2.2][i % 4], col: NOTE[i % 4] }));
+    return pool.map((r, i) => ({ r, x: 16 + i * (NOTE_W + 14), rot: 0, col: NOTE[i % 4] }));
   }, [rows, anchors, notes]);
 
   const boardH = compact || !notes ? 458 : 560;
@@ -159,12 +159,13 @@ export default function StateRaceMap({ rows, activeId, onPick, office, notes = t
   }
   const activeAnchor = active ? anchors[active.abbr] : undefined;
   const activeSmall = !!active && CHIP_ORDER.includes(active.abbr);
-  const F = (k: string) => `url(#${uid}-${k})`;
+  // Dec 8 2026: the hand drawn wobble filters are retired with the whiteboard; every filter hook now resolves to none.
+  const F = (_k: string): string | undefined => undefined;
 
   return (
     <div className="wbm">
       <style>{CSS}</style>
-      <svg viewBox={`0 0 ${BW} ${boardH}`} className="wbm-svg" role="img" aria-label={`${office} polling by state, drawn on a whiteboard`}>
+      <svg viewBox={`0 0 ${BW} ${boardH}`} className="wbm-svg" role="img" aria-label={`${office} polling by state`}>
         <defs>
           <filter id={`${uid}-hand`} x="-3%" y="-3%" width="106%" height="106%">
             <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" result="n" />
@@ -179,7 +180,7 @@ export default function StateRaceMap({ rows, activeId, onPick, office, notes = t
             <feDropShadow dx="1" dy="4" stdDeviation="2.6" floodColor="#1a1c22" floodOpacity=".22" />
           </filter>
           <marker id={`${uid}-arrow`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M1 1 L9 5 L1 9" fill="none" stroke="#d3243c" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M1 1 L9 5 L1 9" fill="none" stroke="#e8c66a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </marker>
         </defs>
 
@@ -269,8 +270,8 @@ export default function StateRaceMap({ rows, activeId, onPick, office, notes = t
             <g key={`c-${r.abbr}`} className={`wbm-card${on ? " is-on" : ""}`} tabIndex={0} role="button" aria-label={`Close race: ${r.title}, ${r.marginText}`}
               style={{ animationDelay: `${1100 + i * 120}ms` }} onClick={() => onPick(r.id)} onKeyDown={keyPick(r.id)} {...hover(r.abbr)}>
               <g transform={`rotate(${rot} ${x + NOTE_W / 2} ${NOTE_Y + NOTE_H / 2})`}>
-                <path d={`M${x},${NOTE_Y} h${NOTE_W} v${NOTE_H - 10} q-3,8 -14,10 h-${NOTE_W - 14} z`} fill={col} className="wbm-notep" filter={F("note")} />
-                <rect x={x} y={NOTE_Y} width={NOTE_W} height="12" fill="rgba(0,0,0,.05)" />
+                <path d={`M${x},${NOTE_Y} h${NOTE_W} v${NOTE_H - 10} q-3,8 -14,10 h-${NOTE_W - 14} z`} className={`wbm-notep ${col}`} filter={F("note")} />
+                <rect x={x} y={NOTE_Y} width={NOTE_W} height="4" className={`wbm-notetop ${col}`} />
                 <text x={x + 10} y={NOTE_Y + 28} className="wbm-card-t">{shortTitle(r.title)}</text>
                 <text x={x + 10} y={NOTE_Y + 56} className="wbm-card-m" style={{ fill: INK[p] }}>{r.marginText}</text>
                 <text x={x + 10} y={NOTE_Y + 74} className="wbm-card-n">{r.polls} polls · {RATING_LABEL[rowRating(r)]}</text>
@@ -299,7 +300,7 @@ export default function StateRaceMap({ rows, activeId, onPick, office, notes = t
       {compact && cards.length > 0 && (
         <div className="wbm-mcards">
           {cards.map(({ r, col }) => (
-            <button type="button" key={r.abbr} className={`wbm-mcard${r.id === activeId ? " is-on" : ""}`} style={{ background: col }} onClick={() => onPick(r.id)}>
+            <button type="button" key={r.abbr} className={`wbm-mcard ${col}${r.id === activeId ? " is-on" : ""}`} onClick={() => onPick(r.id)}>
               <b>{shortTitle(r.title)}</b>
               <span style={{ color: INK[partyOf(r)] }}>{r.marginText}</span>
               <small>{r.polls} polls</small>
@@ -325,56 +326,58 @@ export default function StateRaceMap({ rows, activeId, onPick, office, notes = t
 }
 
 const TIP_CSS = `
-.wbm-tip { position: fixed; z-index: 9999; pointer-events: none; background: #fde27a; color: #3a3015; border-radius: 2px; padding: 12px 14px 10px; font: 500 12.5px var(--font-b, system-ui); box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); min-width: 210px; max-width: 280px; }
-.wbm-tip b { display: block; font: 700 18px/1.1 "Kalam", "Segoe Print", "Comic Sans MS", cursive; margin-bottom: 6px; color: #2a2208; }
+.wbm-tip { position: fixed; z-index: 9999; pointer-events: none; background: var(--surface-tooltip, #0b0f1c); color: var(--ink2, #c5cbe0); border: 1px solid var(--line2); border-top: 3px solid var(--accent, #e8c66a); border-radius: 8px; padding: 12px 14px 10px; font: 500 13.5px var(--font-b, system-ui); box-shadow: 0 18px 40px -14px rgba(0,0,0,.8); min-width: 210px; max-width: 280px; }
+.wbm-tip b { display: block; font: 900 20px/1.05 var(--font-d, sans-serif); text-transform: uppercase; letter-spacing: .01em; margin-bottom: 6px; color: var(--ink, #f3f5fc); }
 .wbm-tip .row { display: flex; justify-content: space-between; gap: 12px; }
 .wbm-tip .row span:last-child { font-family: var(--font-m, monospace); font-weight: 700; font-variant-numeric: tabular-nums; }
 .wbm-tip .hint { margin-top: 6px; font: 600 10px var(--font-m, monospace); letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
 `;
 
 const CSS = `
+/* Dec 8 2026: the board map in the On Point broadcast look, on the site's own tokens in both themes. */
 .wbm { position: relative; }
 .wbm-svg { display: block; width: 100%; height: auto; max-height: var(--wbm-max, none); margin: 0 auto; }
 .wbm-fill { fill-opacity: .55; opacity: 0; animation: wb-fade .7s ease forwards; }
-.wbm-line { fill: none; stroke: rgba(42,45,51,.28); stroke-width: .9; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wb-draw 1s ease-out forwards; }
-.wbm-line.live { stroke: rgba(30,33,40,.78); stroke-width: 1.25; }
+.wbm-line { fill: none; stroke: rgba(var(--line-rgb), .22); stroke-width: .8; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wb-draw 1s ease-out forwards; }
+.wbm-line.live { stroke: rgba(var(--line-rgb), .6); stroke-width: 1.1; }
 .wbm .srm-state { fill: transparent; stroke: none; outline: none; }
 .wbm .srm-state.is-live { cursor: pointer; }
-.wbm .srm-state.is-live:hover, .wbm .srm-state.is-live:focus-visible { fill: rgba(255,214,80,.22); stroke: #1b1d22; stroke-width: 1.6; }
-.wbm .srm-state.is-on { fill: rgba(27,158,90,.10); }
-.wbm-lab { font: 700 8.5px var(--font-m); fill: rgba(28,30,36,.85); text-anchor: middle; letter-spacing: .04em; paint-order: stroke; stroke: rgba(247,247,243,.8); stroke-width: 2.2px; }
-.wbm-lab.bare { fill: rgba(28,30,36,.3); stroke: none; pointer-events: none; }
-.wbm-mg { font: 700 13.5px var(--font-hand); text-anchor: middle; paint-order: stroke; stroke: rgba(247,247,243,.85); stroke-width: 3px; }
+.wbm .srm-state.is-live:hover, .wbm .srm-state.is-live:focus-visible { fill: rgba(var(--accent-rgb), .18); stroke: var(--accent); stroke-width: 1.6; }
+.wbm .srm-state.is-on { fill: rgba(34, 196, 122, .12); }
+.wbm-lab { font: 700 8.5px var(--font-m); fill: var(--ink); text-anchor: middle; letter-spacing: .04em; paint-order: stroke; stroke: rgba(var(--canvas-rgb), .85); stroke-width: 2.4px; }
+.wbm-lab.bare { fill: rgba(var(--line-rgb), .32); stroke: none; pointer-events: none; }
+.wbm-mg { font: 900 14px var(--font-d); text-anchor: middle; letter-spacing: .02em; paint-order: stroke; stroke: rgba(var(--canvas-rgb), .9); stroke-width: 3px; }
 .wbm-labs { opacity: 0; animation: wb-fade .5s .9s ease forwards; }
-.wbm-note { font: 400 17px var(--font-mark); fill: #2a2d33; }
-.wbm-load { font: 400 22px var(--font-mark); fill: #2a2d33; }
-.wbm-link { fill: none; stroke: rgba(211,36,60,.6); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wb-draw .9s ease-in-out forwards; }
-.wbm-link.is-on { stroke: #d3243c; stroke-width: 2.6; }
-.wbm-row, .wbm-card { cursor: pointer; outline: none; opacity: 0; animation: wb-drop .5s cubic-bezier(.2,1.2,.4,1) forwards; }
+.wbm-note { font: 700 11px var(--font-m); letter-spacing: .2em; text-transform: uppercase; fill: var(--accent); }
+.wbm-load { font: 900 22px var(--font-d); fill: var(--ink2); }
+.wbm-link { fill: none; stroke: rgba(var(--accent-rgb), .55); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wb-draw .9s ease-in-out forwards; }
+.wbm-link.is-on { stroke: var(--accent); stroke-width: 2.2; }
+.wbm-row, .wbm-card { cursor: pointer; outline: none; opacity: 0; animation: wb-drop .5s cubic-bezier(.2,1,.3,1) forwards; }
 .wbm-rowhit { fill: transparent; }
-.wbm-row:hover .wbm-rowhit, .wbm-row:focus-visible .wbm-rowhit { fill: rgba(255,214,80,.22); }
-.wbm-row.is-on .wbm-rowhit { fill: rgba(27,158,90,.12); }
-.wbm-row-ab { font: 800 10px var(--font-m); fill: #3a3d44; }
-.wbm-row-v { font: 700 14px var(--font-hand); }
-.wbm-key-t { font: 600 9.5px var(--font-m); fill: #3a3d44; }
-.wbm-card:hover .wbm-notep, .wbm-card:focus-visible .wbm-notep { filter: brightness(1.04); }
-.wbm-card.is-on .wbm-notep { stroke: #1b9e5a; stroke-width: 2.2; }
-.wbm-card-t { font: 700 16px var(--font-hand); fill: #23252b; }
-.wbm-card-m { font: 700 22px var(--font-hand); }
-.wbm-card-n { font: 600 8.5px var(--font-m); fill: #5f5a48; letter-spacing: .04em; text-transform: uppercase; }
+.wbm-row:hover .wbm-rowhit, .wbm-row:focus-visible .wbm-rowhit { fill: rgba(var(--accent-rgb), .1); }
+.wbm-row.is-on .wbm-rowhit { fill: rgba(34, 196, 122, .12); }
+.wbm-row-ab { font: 800 10px var(--font-m); fill: var(--ink2); }
+.wbm-row-v { font: 900 15px var(--font-d); letter-spacing: .02em; }
+.wbm-key-t { font: 600 9.5px var(--font-m); fill: var(--mute); }
+.wbm-notep { fill: var(--card-bg); stroke: var(--line); stroke-width: 1; }
+.wbm-notetop.n0 { fill: var(--dk-blue, #3d7bff); } .wbm-notetop.n1 { fill: var(--dk-violet, #9b5cff); } .wbm-notetop.n2 { fill: var(--dk-red, #ff3b5c); } .wbm-notetop.n3 { fill: var(--dk-gold, #e8c66a); }
+.wbm-card:hover .wbm-notep, .wbm-card:focus-visible .wbm-notep { stroke: var(--line2); }
+.wbm-card.is-on .wbm-notep { stroke: var(--accent); stroke-width: 2; }
+.wbm-card-t { font: 700 12.5px var(--font-b); letter-spacing: .05em; text-transform: uppercase; fill: var(--mute); }
+.wbm-card-m { font: 900 24px var(--font-d); letter-spacing: .01em; }
+.wbm-card-n { font: 600 8.5px var(--font-m); fill: var(--mute); letter-spacing: .06em; text-transform: uppercase; }
 .wbm-sp { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.wbm-sp0 { stroke: rgba(0,0,0,.2); stroke-dasharray: 2 2; }
-.wbm-ring path { fill: none; stroke: #1b9e5a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wb-draw .6s ease-out forwards; }
+.wbm-sp0 { stroke: rgba(var(--line-rgb), .25); stroke-dasharray: 2 2; }
+.wbm-ring path { fill: none; stroke: #22c47a; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wb-draw .6s ease-out forwards; }
 .wbm-mcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.wbm-mcard { appearance: none; text-align: left; display: grid; gap: 2px; padding: 10px 12px; border: 0; color: #23252b; cursor: pointer; box-shadow: 0 4px 10px -6px rgba(0,0,0,.5); font: inherit; }
-.wbm-mcard.is-on { outline: 2px solid #1b9e5a; }
-.wbm-mcard b { font: 700 16px var(--font-hand); } .wbm-mcard span { font: 700 20px var(--font-hand); } .wbm-mcard small { font: 600 10px var(--font-m); color: #5f5a48; text-transform: uppercase; }
+.wbm-mcard { --c: var(--dk-blue, #3d7bff); appearance: none; text-align: left; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; background: var(--card-bg); color: var(--ink2); cursor: pointer; font: inherit; }
+.wbm-mcard.n1 { --c: var(--dk-violet, #9b5cff); } .wbm-mcard.n2 { --c: var(--dk-red, #ff3b5c); } .wbm-mcard.n3 { --c: var(--dk-gold, #e8c66a); }
+.wbm-mcard.is-on { outline: 2px solid var(--accent); }
+.wbm-mcard b { font: 700 12.5px var(--font-b); letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
+.wbm-mcard span { font: 900 22px var(--font-d); }
+.wbm-mcard small { font: 600 10px var(--font-m); color: var(--mute); text-transform: uppercase; }
 @keyframes wb-draw { to { stroke-dashoffset: 0; } }
 @keyframes wb-fade { to { opacity: 1; } }
-@keyframes wb-drop { 0% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes wb-drop { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
 @media (max-width: 700px) { .wbm-mg { font-size: 16px; } .wbm-lab { font-size: 10px; } }
-@media (prefers-reduced-motion: reduce) {
-  .wbm-fill, .wbm-labs, .wbm-row, .wbm-card { animation: none !important; opacity: 1 !important; }
-  .wbm-line, .wbm-link, .wbm-ring path { animation: none !important; stroke-dashoffset: 0 !important; }
-}
 `;

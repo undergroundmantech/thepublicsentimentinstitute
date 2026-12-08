@@ -191,3 +191,6 @@ html:not(#dk)[data-ui] body { font-family: var(--font-b); font-size: 16.5px; }
 
 /* condensed display faces need open tracking: undo the tight negative tracking older layers set on headings */
 .opp :is(h1, h2, h3):not(#dk) { letter-spacing: .006em; }
+
+/* an average's hero sits inside the poll board's panel, so it must not reach for the viewport edges there */
+.wbr-below .pa2 .pa-hero, .wbr-below .pa-hero { margin-left: 0; margin-right: 0; padding-inline: 0; }

@@ -7,6 +7,7 @@ import { getBench, getPolling } from "@/app/accuracy/bench";
 import AccFX from "@/app/accuracy/fx/AccFX";
 import { Chapter, PollRace, Stats } from "@/app/accuracy/fx/Story";
 import PolledMap from "./home/PolledMap";
+import PollFilm from "@/app/components/film/PollFilm";
 import Needle from "./home/Needle";
 import Clip from "./home/Clip";
 import { ENGAGE, GROUPS, MEDIA, PARTNERS, SERVICES, CONTACT, mailto, quoteHref, svcHref } from "./home/services";
@@ -81,6 +82,9 @@ export default function OnPointPolling() {
         vid(MEDIA.desk, "On Point County Desk with the scenario assistant"), vid(MEDIA.weight, "On Point Weighting Dashboard"), vid(MEDIA.states, "On Point County Desk across states"),
       ] }} />
       <AccFX />
+
+      {/* Dec 8 2026: the scroll film fronts the page. The life of a poll runs first; the catalog and the proof follow. */}
+      <PollFilm />
 
       <header className="oph-hero">
         <div className="oph-hero-grid">
