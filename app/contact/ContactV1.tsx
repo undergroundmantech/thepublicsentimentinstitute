@@ -3,7 +3,7 @@
 
 import React, { useMemo, useState } from "react";
 
-const CONTACT_EMAIL = "onpointpoliticscontact@gmail.com";
+const CONTACT_EMAIL = "pollster@onpointpolitics.us";
 
 type FormState = {
   name: string;

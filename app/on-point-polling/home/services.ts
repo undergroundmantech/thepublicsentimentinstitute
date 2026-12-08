@@ -13,7 +13,7 @@ export type Service = {
 };
 export type Media = { src: string; poster: string; w: number; h: number; label: string; alt: string };
 
-export const CONTACT = "onpointpoliticscontact@gmail.com";
+export const CONTACT = "pollster@onpointpolitics.us";
 export const mailto = (subject: string) => `mailto:${CONTACT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Organization:\nService:\nRace or topic:\nGeography:\nSample size or budget:\nTimeline:\n")}`;
 const M = "/on-point-polling/media";
 export const MEDIA = {

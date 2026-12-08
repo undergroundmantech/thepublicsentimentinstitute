@@ -63,7 +63,7 @@ function useTween(v: number) {
   return n;
 }
 
-export default function Chamber({ rows }: { rows: Senator[] }) {
+export default function Chamber({ rows, who = "Trump", swingNames }: { rows: Senator[]; who?: string; swingNames?: string[] }) {
   const [mode, setMode] = useState<Mode>("proj");
   const [focus, setFocus] = useState<Set<Tier | "swing" | "R">>(new Set());
   const [sel, setSel] = useState<Senator | null>(null);
@@ -87,7 +87,7 @@ export default function Chamber({ rows }: { rows: Senator[] }) {
   const nC = useTween(plan.C), nA = useTween(plan.A);
   const won = plan.C >= NEED;
   const m = MODES.find((x) => x.k === mode)!;
-  const swing = new Set(SWING);
+  const swing = new Set(swingNames ?? SWING);
   const lit = (x: Senator) => !focus.size || focus.has(x.tier) || (focus.has("swing") && swing.has(x.name)) || (focus.has("R") && x.party === "R");
   const toggle = (k: Tier | "swing" | "R") => setFocus((f) => { const n = new Set(f); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   const show = sel;
@@ -141,7 +141,7 @@ export default function Chamber({ rows }: { rows: Senator[] }) {
             })}
             <g className="mt-read" transform={`translate(${CX} ${CY - 22})`}>
               <text className="big" textAnchor="middle" y="-34"><tspan className="S">{nC}</tspan><tspan className="dot" dx="14">·</tspan><tspan className="V" dx="14">{nA}</tspan></text>
-              <text className="sub" textAnchor="middle" y="4">{won ? "Trump is removed" : `${NEED - plan.C} short of removal`}{skip ? ` · ${skip} sit out` : ""}</text>
+              <text className="sub" textAnchor="middle" y="4">{won ? `${who} is removed` : `${NEED - plan.C} short of removal`}{skip ? ` · ${skip} sit out` : ""}</text>
             </g>
           </svg>
         </div>

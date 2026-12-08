@@ -13,7 +13,7 @@ export default function Intake() {
   const go = async (e: React.FormEvent) => {
     e.preventDefault(); setErr(""); setBusy(true);
     try { const j = await (await fetch("/api/community/intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) })).json();
-      if (j.ok) { setDone(true); ev("Consulting intake", { need: f.need }); } else setErr(j.error); } catch { setErr("That didn't go through. Try again, or email info@publicsentimentinstitute.com."); } finally { setBusy(false); }
+      if (j.ok) { setDone(true); ev("Consulting intake", { need: f.need }); } else setErr(j.error); } catch { setErr("That didn't go through. Try again, or email pollster@onpointpolitics.us."); } finally { setBusy(false); }
   };
   if (done) return <div className="cm-card" role="status"><h3>Thanks, {f.name.split(" ")[0]}.</h3><p className="cm-mute" style={{ fontSize: 14 }}>We read every request and reply within one business day with times for a call.</p></div>;
   return (

@@ -123,7 +123,7 @@ export const MENU: NavGroup[] = [
         { href: "/on-point-polling/services", label: "Services", note: "Polls, testing, modeling, fieldwork" },
         { href: "/on-point-polling/for", label: "Who we work with", note: "Candidates, parties, PACs and more" },
         { href: "/contact#brief", label: "Request a proposal", note: "A written quote the same day" },
-        { href: "/work-with-on-point", label: "Consulting and strategy calls", note: "Forecasts, readouts, retainers" },
+        { href: "/on-point-polling/services", label: "Services and pricing", note: "Polls, tests, models, programs" },
         { href: "/workshops", label: "Polling workshops", note: "Learn how polls really work" },
       ] },
       { h: "By client", links: [
@@ -171,6 +171,7 @@ export const MENU: NavGroup[] = [
       { h: "Senate Trackers", href: "/impeachment-tracker", links: [
         { href: "/majority-tracker", label: "Senate leader race", note: "Schumer won, 38 to 12" },
         { href: "/impeachment-tracker", label: "Impeachment Tracker", note: "Would the Senate convict Trump?", badge: "New" },
+        { href: "/impeachment-tracker/cabinet", label: "Cabinet Tracker", note: "Hegseth, RFK Jr. and every official", badge: "New" },
       ] },
       { h: "Community", href: "/community", links: [
         { href: "/community", label: "Reader poll and contest", badge: "New" },

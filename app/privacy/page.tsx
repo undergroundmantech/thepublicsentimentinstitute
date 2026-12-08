@@ -9,7 +9,7 @@ export const metadata = seo({
 });
 
 const UPDATED = "November 10, 2026";
-const EMAIL = "onpointpoliticscontact@gmail.com";
+const EMAIL = "pollster@onpointpolitics.us";
 
 export default function Page() {
   return (

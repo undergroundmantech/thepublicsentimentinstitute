@@ -87,7 +87,7 @@ export default function SmsOptInPage() {
                 </div>
               ))}
             </div>
-            <div className="sms-foot">The Public Sentiment Institute (TPSI), doing business as On Point Polling · United States · info@publicsentimentinstitute.com · Msg &amp; data rates may apply · Reply HELP for help, STOP to opt out</div>
+            <div className="sms-foot">The Public Sentiment Institute (TPSI), doing business as On Point Polling · United States · pollster@onpointpolitics.us · Msg &amp; data rates may apply · Reply HELP for help, STOP to opt out</div>
           </div>
           <div className="grid3">
             {[

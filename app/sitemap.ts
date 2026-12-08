@@ -102,7 +102,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u("/community", today, "weekly", 0.6),
     u("/alerts", today, "monthly", 0.5),
     u("/workshops", today, "weekly", 0.5),
-    u("/work-with-on-point", today, "monthly", 0.6),
     u("/2028/map-maker", today, "weekly", 0.7),
     u("/what-moved", today, "weekly", 0.6),
     u("/play/leaderboard", today, "daily", 0.6),

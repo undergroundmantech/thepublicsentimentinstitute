@@ -12,6 +12,7 @@ import "@/app/majority-tracker/tracker.css";
 import "./impeach.css";
 import AdUnit from "@/app/components/AdUnit";
 import StayConnected from "@/app/components/StayConnected";
+import HireBand from "@/app/components/HireBand";
 
 // Dec 7 2026: the Impeachment Tracker. Rebuilt every hour so the countdown stays current between updates.
 export const revalidate = 3600;
@@ -77,6 +78,7 @@ export default function ImpeachmentTrackerPage() {
         <h1 className="mt-title">Impeachment <em>Tracker</em></h1>
         <p className="mt-sub">Would a Democratic House impeach President Trump a third time, and would the Senate remove him? Every one of the 435 House members and 100 senators who sit in January, and how we project each would vote.</p>
         <p className="it-hchip"><span>House</span><b className="mt-c-S">{HY}</b> to impeach · <b className="mt-c-V">{435 - HY}</b> against · {H_NEED} needed<span>Senate</span>{T.C} to convict · {NEED} needed</p>
+        <p className="it-hchip"><span>New</span><Link href="/impeachment-tracker/cabinet">The Cabinet Tracker: Hegseth, RFK Jr. and every other official →</Link></p>
         <div className="mt-ring">
           {(["C", "A"] as const).map((k) => (
             <div key={k} className={`mt-fighter p-${k === "C" ? "S" : "V"}${k === "A" && T.C < NEED ? " lead" : ""}${k === "C" && T.C >= NEED ? " lead" : ""}`}>
@@ -177,7 +179,9 @@ export default function ImpeachmentTrackerPage() {
         {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
       </section>
 
-      <p className="mt-foot">No articles of impeachment have passed the House in Trump&apos;s second term, so no senator has cast a vote. Stated positions come from senators&apos; public statements. Every other call is On Point Politics&apos; estimate from each senator&apos;s record, including the 2021 trial, their statements and their state, and is labeled with our confidence. Seats are the Senate that sits in January 2027, including the senators elect and the two appointees who will fill the seats of governors elect Amy Klobuchar and Marsha Blackburn. The portraits are cartoons drawn for this page. See also the <Link href="/majority-tracker">Majority Tracker</Link>, the <Link href="/polls/approval">Trump approval average</Link> and the <Link href="/forecast/2028">2028 forecast</Link>.</p>
+      <HireBand title="Put the desk behind this tracker on your race" stats={[["476 of 506", "2026 races called"], ["1 vote", "off on the Schumer count"], ["D +13.1", "final national poll, result D +14.0"], ["48 to 72 hrs", "to field a custom poll"]]} />
+
+      <p className="mt-foot">No articles of impeachment have passed the House in Trump&apos;s second term, so no senator has cast a vote. Stated positions come from senators&apos; public statements. Every other call is On Point Politics&apos; estimate from each senator&apos;s record, including the 2021 trial, their statements and their state, and is labeled with our confidence. Seats are the Senate that sits in January 2027, including the senators elect and the two appointees who will fill the seats of governors elect Amy Klobuchar and Marsha Blackburn. The portraits are cartoons drawn for this page. See also the <Link href="/impeachment-tracker/cabinet">Cabinet Tracker</Link>, the <Link href="/majority-tracker">Majority Tracker</Link>, the <Link href="/polls/approval">Trump approval average</Link> and the <Link href="/forecast/2028">2028 forecast</Link>.</p>
     </div>
   );
 }

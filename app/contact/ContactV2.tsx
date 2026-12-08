@@ -5,7 +5,7 @@ import Link from "@/app/components/Link";
 import { SERVICES } from "@/app/on-point-polling/home/services";
 import { AUDIENCES } from "@/app/on-point-polling/home/audiences";
 
-const CONTACT_EMAIL = "onpointpoliticscontact@gmail.com";
+const CONTACT_EMAIL = "pollster@onpointpolitics.us";
 
 type FormState = {
   name: string;

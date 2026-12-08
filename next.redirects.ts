@@ -22,6 +22,10 @@ export const redirects: Redirect[] = [
   p("/results/live", "/results/2026"),
   p("/results/live/:path*", "/results/2026"),
   p("/tpsi/situation-room", "/results/2026"),
+  // Dec 8 2026: one sales funnel: the old consulting page folds into the services catalog
+  p("/work-with-on-point", "/on-point-polling/services"),
+  p("/services", "/on-point-polling/services"),
+  p("/hire", "/on-point-polling/services"),
   // Dec 8 2026: short addresses for the Impeachment Tracker
   p("/impeachment", "/impeachment-tracker"),
   p("/trump-impeachment", "/impeachment-tracker"),

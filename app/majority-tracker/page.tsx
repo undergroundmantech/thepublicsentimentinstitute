@@ -9,6 +9,7 @@ import Toon from "./Toon";
 import "./tracker.css";
 import AdUnit from "@/app/components/AdUnit";
 import StayConnected from "@/app/components/StayConnected";
+import HireBand from "@/app/components/HireBand";
 
 // rebuilt every hour, so the countdown and the tally stay current between updates
 export const revalidate = 3600;
@@ -143,6 +144,8 @@ export default function MajorityTrackerPage() {
         <div className="mt-sec-h"><p className="eye">The race in brief</p><h2 id="mt-faq-h">Schumer vs Van Hollen, explained</h2></div>
         {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
       </section>
+
+      <HireBand title="Hire the desk that called this race" stats={[["39 and 38", "our Schumer projection, and his vote"], ["476 of 506", "2026 races called"], ["Same day", "written quote"], ["48 to 72 hrs", "to field a custom poll"]]} />
 
       <p className="mt-foot">The leader election is a secret ballot, so individual votes may never be public. Stated and reported positions come from senators&apos; public statements and news reports. Every other pick is On Point Politics&apos; estimate from each senator&apos;s record, statements and ties to the candidates, and is labeled with our confidence. The portraits are cartoons drawn for this page. See also the <Link href="/impeachment-tracker">Impeachment Tracker</Link>, our count of every senator and House member on removing Trump, the <Link href="/polls/approval">Trump approval average</Link>, the <Link href="/polls/generic-ballot">generic ballot</Link> and the <Link href="/forecast/2028">2028 forecast</Link>.</p>
     </div>

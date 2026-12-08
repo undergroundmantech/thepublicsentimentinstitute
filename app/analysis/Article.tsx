@@ -33,7 +33,7 @@ export default function Article({ a, children, sources }: { a: ArticleMeta; chil
         {sources?.length ? (
           <aside className="an-src"><h2>Data behind this piece</h2><ul>{sources.map((s) => <li key={s.href}><Link href={s.href}>{s.label}</Link></li>)}</ul></aside>
         ) : null}
-        <p className="an-note">On Point Politics is nonpartisan and is published by On Point Polling. We correct errors in the open: if you spot one, write to <a href="mailto:onpointpoliticscontact@gmail.com">onpointpoliticscontact@gmail.com</a> and the fix is noted on the page. Read our <Link href="/about#standards">editorial standards</Link>.</p>
+        <p className="an-note">On Point Politics is nonpartisan and is published by On Point Polling. We correct errors in the open: if you spot one, write to <a href="mailto:pollster@onpointpolitics.us">pollster@onpointpolitics.us</a> and the fix is noted on the page. Read our <Link href="/about#standards">editorial standards</Link>.</p>
       </article>
       <section className="an-more" aria-label="More analysis">
         <h2>More analysis</h2>

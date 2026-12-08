@@ -71,7 +71,7 @@ export default function Page() {
           <h2 id="corrections">Corrections</h2>
           <p>
             When we get a fact wrong we fix it and say so on the page, with the date of the correction. Model changes are logged in the <Link href="/forecast/changelog">forecast changelog</Link>.
-            To report an error, email <a href="mailto:onpointpoliticscontact@gmail.com">onpointpoliticscontact@gmail.com</a>.
+            To report an error, email <a href="mailto:pollster@onpointpolitics.us">pollster@onpointpolitics.us</a>.
           </p>
 
           <h2>How we are funded</h2>
@@ -83,7 +83,7 @@ export default function Page() {
 
           <h2>Contact</h2>
           <p>
-            For questions, corrections, press requests or to commission a poll, use the <Link href="/contact">contact page</Link> or email <a href="mailto:onpointpoliticscontact@gmail.com">onpointpoliticscontact@gmail.com</a>.
+            For questions, corrections, press requests or to commission a poll, use the <Link href="/contact">contact page</Link> or email <a href="mailto:pollster@onpointpolitics.us">pollster@onpointpolitics.us</a>.
             Poll quotes are on the <Link href="/on-point-polling">On Point Polling</Link> page.
           </p>
         </div>

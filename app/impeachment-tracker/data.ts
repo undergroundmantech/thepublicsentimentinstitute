@@ -155,6 +155,7 @@ export const HOUSE: [string, string, string, string][] = [
 
 /** The latest, newest first: date, what happened, the source and its link. */
 export const NEWS: [string, string, string, string][] = [
+  ["2026-12-03", "Al Green gives notice of a fourth privileged impeachment resolution against Trump, built on the Iran war and quoting Hegseth and Rubio. It would force another floor vote in the lame duck Republican House.", "Congressional Record", "https://www.govinfo.gov/content/pkg/CREC-2026-12-03/html/CREC-2026-12-03-pt1-PgH6530.htm"],
   ["2026-12-01", "Senate Democrats reelect Chuck Schumer as leader, 38 to 12. The caucus that would sit as jurors holds 56 seats.", "The Hill", "https://thehill.com/homenews/senate/6251171-schumer-wins-senate-democrat-leader-van-hollen/"],
   ["2026-11-23", "Trump says he convinced Nvidia's board to reinstate Jensen Huang. Republican senators John Curtis, Pete Ricketts and Kevin Cramer publicly question the move.", "ABC News", "https://abcnews.com/Politics/republicans-condemn-jensen-huangs-reinstatement-nvidia-after-trump/story?id=138384161"],
   ["2026-11-30", "Top Democrats say impeaching Trump is not the move right now. The call will likely fall to Hakeem Jeffries as speaker.", "The New Republic", "https://newrepublic.com/post/218419/top-democrats-impeaching-trump-not-priority"],

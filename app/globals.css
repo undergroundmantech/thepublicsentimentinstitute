@@ -337,6 +337,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
+/* Dec 8 2026: the broadcast ground from the On Point deck look, dark theme only: a faint drafting grid and a navy
+   cast falling from the top right, behind every page. Light theme keeps its plain ground. */
+:root:not([data-theme="light"]) body {
+  background:
+    linear-gradient(rgba(138, 175, 255, .04) 1px, transparent 1px) 0 0 / 100% 56px,
+    linear-gradient(90deg, rgba(138, 175, 255, .04) 1px, transparent 1px) 0 0 / 56px 100%,
+    radial-gradient(75% 60% at 72% 0%, #10182e, var(--bg) 70%);
+}
+
 ::selection { background: rgba(131,68,156,.45); color: #fff; }
 a { color: inherit; text-decoration: none; }
 img, svg, video, canvas { display: block; max-width: 100%; }
