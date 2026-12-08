@@ -37,6 +37,8 @@ import { FLAG_VALUES, flagJson } from "./lib/flagValues";
 import { KEYWORDS, SITE, graph, orgLd } from "./lib/seo";
 import AdSlot from "./components/AdSlot";
 import SiteSignup from "./components/SiteSignup";
+import SiteOpen from "./components/SiteOpen";
+import { OPEN_INIT } from "./lib/openInit";
 
 // Dec 8 2026: the On Point broadcast type system, sitewide. Big Shoulders for display, Barlow Semi Condensed for
 // body, JetBrains Mono for data. globals.css maps --font-display, --font-body and --font-numeric to --font-d, --font-b, --font-m.
@@ -83,6 +85,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Nov 23 2026: the sketchbook look is retired. The site runs the On Point UI, dark first, glass surfaces. */}
         <script dangerouslySetInnerHTML={{ __html: SK_INIT }} />
         <script dangerouslySetInnerHTML={{ __html: LITE_INIT_SCRIPT }} />
+        {/* Dec 8 2026: decides before first paint whether this visit gets the opening animation */}
+        <script dangerouslySetInnerHTML={{ __html: OPEN_INIT }} />
         {/* Google AdSense: the account tag that verifies onpointpolitics.us. public/ads.txt carries the same publisher id.
             Nov 30 2026: the AdSense loader no longer sits in the head of every page. app/lib/adPolicy.ts loads it only
             when a page that is allowed ads places one, so ad free pages never run Auto ads, anchors or vignettes. */}
@@ -91,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={graph(orgLd())} />
       </head>
       <body suppressHydrationWarning>
+        <SiteOpen />
         <RolloutGate />
         <div className="sx-progress" aria-hidden="true" />
         <Ambient />

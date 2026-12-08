@@ -681,7 +681,6 @@ function HQ({ r, s, commit, geo, onNight, onDebate, quit, immersive, toggleFull,
                     <ul>{x.intel.slice(0, 3).map((it, i) => <li key={i}>{it.l ? <b>{it.l}. </b> : null}{it.t} {it.u ? <a href={it.u} target="_blank" rel="noopener noreferrer">Source</a> : null}</li>)}</ul></div>
                 ))}
                 {(r.research?.ads ?? []).length ? <div className="px-intel"><span className="px-k">Real ads in this race</span><ul>{r.research!.ads.slice(0, 6).map((a, i) => <li key={i}><b>{a.by}</b>: {a.theme}</li>)}</ul></div> : null}
-                <Link className="px-note" href={`/watchdog/war-room/${r.id}`}>This race in the War Room</Link>
               </div>
             ) : null}
             {tab === "show" ? <ShowPane cfg={show} setCfg={setShow} canSpin={canSpin} spin={() => spin(false)} /> : null}

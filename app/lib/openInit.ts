@@ -1,0 +1,4 @@
+// Runs in the head before first paint. Decides whether this visit gets the opening animation: the home page,
+// once per browser session, never for readers who asked for reduced motion and never for crawlers. `?intro=1`
+// forces it for review and `?nointro=1` suppresses it. SiteOpen holds the markup and siteopen.css the film.
+export const OPEN_INIT = `(function(){try{var d=document.documentElement,q=location.search;if(q.indexOf("nointro")>-1)return;var f=q.indexOf("intro=1")>-1;if(!f){if(location.pathname!=="/")return;if(sessionStorage.getItem("op-open"))return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(/bot|crawl|spider|slurp|lighthouse|headless|pagespeed/i.test(navigator.userAgent))return;}d.setAttribute("data-open","1");sessionStorage.setItem("op-open","1");}catch(e){}})();`;

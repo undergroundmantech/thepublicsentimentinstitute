@@ -1,0 +1,19 @@
+{
+  "note": "The generated films for the site: nine world loops, the scroll flight and the opening film. One plain tar, unpacked into public/media by scripts/fetch-media.mjs before each build.",
+  "bundle": {
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J6gYhbnpimm2NyOyNQ6UyZr0Af/68d15fc9-1294-4da0-b377-ce49728e36fe.tar",
+    "bytes": 3911680
+  },
+  "files": [
+    "public/media/world/capitol.mp4",
+    "public/media/world/county.mp4",
+    "public/media/world/desk.mp4",
+    "public/media/world/earth.mp4",
+    "public/media/world/flight.mp4",
+    "public/media/world/globe.mp4",
+    "public/media/world/ribbon.mp4",
+    "public/media/world/ring.mp4",
+    "public/media/world/signal.mp4",
+    "public/media/open.mp4"
+  ]
+}

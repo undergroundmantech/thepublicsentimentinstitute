@@ -9,6 +9,7 @@ import { US_STATE_PATHS } from "@/app/_polling/lib/usStatePaths";
 import FieldConsole from "./FieldConsole";
 import Scoreboard from "./Scoreboard";
 import "./svc.css";
+import WorldStage from "@/app/components/world/WorldStage";
 
 // Dec 8 2026: the services page rebuilt in the On Point broadcast look, with the whole sale process on the page:
 // what to send, the same day quote, fielding and delivery. One funnel: every button lands on /contact#brief or
@@ -57,6 +58,7 @@ export default function Services() {
       ] }} />
 
       <header className="svx-hero split">
+        <WorldStage world="desk" className="svx-world ws-keep" eager />
         <div>
         <p className="svx-eye">On Point Polling · Services and pricing</p>
         <h1 className="svx-kin"><span><i>Research for people</i></span><span><i>who need to <b>be right</b></i></span></h1>
@@ -66,7 +68,7 @@ export default function Services() {
           <a className="svx-btn" href={`mailto:${CONTACT}?subject=${encodeURIComponent("Polling proposal request")}`}>Email the pollster</a>
           <span className="mono">{CONTACT}</span>
         </div>
-        <nav className="svx-jump" aria-label="Practice areas">{GROUPS.map((g) => <a key={g.id} href={`#${g.id}`}>{g.name}</a>)}<a href="#engage">Ways to buy</a><a href="#process">How it works</a></nav>
+        <nav className="svx-jump" aria-label="Practice areas">{GROUPS.map((g) => <a key={g.id} href={`#${g.id}`}>{g.name}</a>)}<a href="#engage">Ways to buy</a><a href="#process">How it works</a><a href="/story">The film</a></nav>
         </div>
         <FieldConsole pts={PTS}>
           <svg viewBox="0 0 760 440"><g className="fc-states">{Object.entries(US_STATE_PATHS).map(([k, v]) => <path key={k} d={v.d} data-st={k} />)}</g></svg>

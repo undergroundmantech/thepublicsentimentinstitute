@@ -22,6 +22,9 @@ export const redirects: Redirect[] = [
   p("/results/live", "/results/2026"),
   p("/results/live/:path*", "/results/2026"),
   p("/tpsi/situation-room", "/results/2026"),
+  // Dec 8 2026: Watchdog is parked while it is rebuilt; its addresses go home for now (temporary, so they can come back)
+  p("/watchdog", "/", false),
+  p("/watchdog/:path*", "/", false),
   // Dec 8 2026: one sales funnel: the old consulting page folds into the services catalog
   p("/work-with-on-point", "/on-point-polling/services"),
   p("/services", "/on-point-polling/services"),

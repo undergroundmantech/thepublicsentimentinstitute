@@ -124,6 +124,7 @@ export const MENU: NavGroup[] = [
         { href: "/on-point-polling/for", label: "Who we work with", note: "Candidates, parties, PACs and more" },
         { href: "/contact#brief", label: "Request a proposal", note: "A written quote the same day" },
         { href: "/on-point-polling/services", label: "Services and pricing", note: "Polls, tests, models, programs" },
+        { href: "/story", label: "The life of a poll", note: "A scroll film: question to call", badge: "New" },
         { href: "/workshops", label: "Polling workshops", note: "Learn how polls really work" },
       ] },
       { h: "By client", links: [
@@ -157,11 +158,6 @@ export const MENU: NavGroup[] = [
         { href: "/maps/electoral", label: "Electoral map" },
         { href: "/maps/ballot-measures", label: "Ballot measures" },
         { href: "/maps/party-registration", label: "Party registration" },
-      ] },
-      { h: "Watchdog", href: "/watchdog", links: [
-        { href: "/watchdog/war-room", label: "War Room" },
-        { href: "/watchdog/money", label: "Money flow" },
-        { href: "/watchdog/people", label: "People files" },
       ] },
       { h: "Accuracy", href: "/accuracy", links: [
         { href: "/accuracy", label: "The 2026 accuracy report" },

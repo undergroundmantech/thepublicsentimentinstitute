@@ -1,5 +1,5 @@
 """County outlines in longitude and latitude for the results monitor globe, tagged with FIPS codes.
-Reads public/geo/us-counties.geojson (county_id like OH-CUYAHOGA) and public/watchdog/counties.json (names and FIPS),
+Reads public/geo/us-counties.geojson (county_id like OH-CUYAHOGA) and public/geo/county_names.json (names and FIPS),
 simplifies each outline and writes public/results/2026/counties_ll.json as {fips: [[ring], ...]} with 3 decimals.
 Usage: python3 build_globe_counties.py SITE_DIR"""
 import json, os, re, sys, unicodedata
@@ -7,7 +7,7 @@ from shapely.geometry import shape, mapping
 from shapely.geometry.polygon import orient
 SITE = sys.argv[1]
 g = json.load(open(os.path.join(SITE, "public/geo/us-counties.geojson")))
-co = json.load(open(os.path.join(SITE, "public/watchdog/counties.json")))
+co = json.load(open(os.path.join(SITE, "public/geo/county_names.json")))
 k = lambda st, n: st + "-" + re.sub(r"[^A-Z0-9]", "", unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().upper())
 names = {k(v["st"], v["n"]): f for f, v in co.items()}
 out, miss = {}, []

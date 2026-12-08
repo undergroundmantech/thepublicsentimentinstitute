@@ -98,7 +98,7 @@ export default function RegConsole({ page, initial }: { page: "voter" | "party";
   }, []);
   useEffect(() => {
     if (nat !== "counties") return;
-    if (!usc) fetch("/watchdog/us_counties.json").then((r) => r.json()).then(setUsc).catch(() => {});
+    if (!usc) fetch("/geo/us_counties.json").then((r) => r.json()).then(setUsc).catch(() => {});
     if (!cp) fetch("/voterreg/county_party.json").then((r) => r.json()).then(setCp).catch(() => setCp({}));
   }, [nat, usc, cp]);
   useEffect(() => {

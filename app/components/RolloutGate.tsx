@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import SiteIntro from "./SiteIntro";
 
 // Client-side rollout bootstrap — fetches the deploy's flag config, applies
 // local overrides, and mounts what the evaluation enables. The console API
@@ -84,6 +83,7 @@ export default function RolloutGate() {
   }, [remote, overrides]);
 
   const flags = evaluate(remote, overrides);
-  if (!flags["site-v2-announcement"]?.enabled) return null;
-  return <SiteIntro />;
+  // Dec 8 2026: the welcome dialog is retired. The opening animation, SiteOpen in the root layout, greets a new visit.
+  void flags;
+  return null;
 }

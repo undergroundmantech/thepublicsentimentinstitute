@@ -1,0 +1,54 @@
+/* The worlds. Generated grounds under live code: poster first, loop second, blend mode screen on the navy ground. */
+.ws { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; mix-blend-mode: screen; opacity: var(--ws-o, .8);
+  -webkit-mask-image: var(--ws-mask, linear-gradient(180deg, #000 0, #000 58%, transparent 100%)); mask-image: var(--ws-mask, linear-gradient(180deg, #000 0, #000 58%, transparent 100%)); }
+.ws-poster, .ws-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ws-pos, 50% 50%); transform: var(--ws-tf, none); }
+.ws-video { opacity: 0; transition: opacity .6s ease; }
+.ws-live .ws-video { opacity: 1; }
+.ws-poster { animation: ws-in .9s ease both; }
+@keyframes ws-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* family grounds: full bleed behind the top of the page, under everything in main */
+.wg { position: relative; }
+.wg > .wg-stage { top: -28px; bottom: auto; left: 50%; right: auto; width: 100vw; margin-left: -50vw; height: min(88vh, 780px); z-index: -1; }
+@media (max-width: 600px) { .wg > .wg-stage { top: -20px; height: 560px; } }
+
+/* each world's framing */
+.ws-capitol { --ws-o: .56; --ws-pos: 50% 18%; --ws-tf: translateX(21%) scale(1.12);
+  --ws-mask: linear-gradient(180deg, #000 0, #000 46%, transparent 100%); }
+.ws-earth { --ws-o: .9; --ws-pos: 50% 62%; --ws-mask: linear-gradient(180deg, #000 0, #000 64%, transparent 100%); }
+.ws-desk { --ws-o: .42; --ws-pos: 50% 100%; --ws-mask: linear-gradient(180deg, transparent 0, #000 34%, #000 62%, transparent 100%); }
+.wg > .wg-stage.ws-desk { height: min(64vh, 560px); }
+.ws-county { --ws-o: .78; --ws-pos: 50% 78%; --ws-mask: linear-gradient(180deg, transparent 0, #000 30%, #000 66%, transparent 100%); }
+.ws-ring { --ws-o: .5; --ws-pos: 50% 40%; --ws-tf: translateX(24%) scale(1.05);
+  --ws-mask: linear-gradient(90deg, transparent 0, transparent 36%, #000 66%), linear-gradient(180deg, #000 0, #000 38%, transparent 80%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.ws-ribbon { --ws-o: .55; --ws-pos: 50% 60%; --ws-mask: linear-gradient(180deg, transparent 0, #000 24%, #000 70%, transparent 100%); }
+.ws-signal { --ws-o: .5; --ws-pos: 50% 50%; --ws-mask: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
+
+/* the polling hub's second layer: chart ribbons under the first boards */
+.wg-capitol > .wg-ribbon { top: 300px; height: 620px; z-index: -1; left: 50%; width: 100vw; margin-left: -50vw; right: auto; bottom: auto; --ws-o: .28; }
+
+/* services hero: the desk sits low behind the headline and the field console */
+.svx-hero { position: relative; isolation: isolate; }
+.svx-hero > .svx-world { inset: auto calc(50% - 50vw) -10px; height: min(70%, 420px); z-index: -1; --ws-o: .46;
+  --ws-mask: linear-gradient(180deg, transparent 0, #000 42%, #000 70%, transparent 100%); }
+
+/* footer call to action */
+.dkf-cta > .ws { inset: 0 calc(50% - 50vw); z-index: 0; }
+.dkf-cta > :not(.ws) { position: relative; z-index: 1; }
+
+/* the Polling Desk rail */
+.wr-rail { position: relative; display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 8px 0 10px; border-bottom: 1px solid var(--line); }
+.wr-k { flex: none; font: 700 11px var(--font-m); letter-spacing: .18em; text-transform: uppercase; color: var(--gold, #e8c66a); display: inline-flex; align-items: center; gap: 8px; }
+.wr-k::before { content: ""; width: 8px; height: 8px; background: var(--gold, #e8c66a); transform: rotate(45deg); }
+.wr-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px; mask-image: linear-gradient(90deg, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); }
+.wr-chips::-webkit-scrollbar { display: none; }
+.wr-chip { flex: none; font: 700 11px var(--font-m); letter-spacing: .1em; text-transform: uppercase; padding: 7px 11px; border-radius: 4px; border: 1px solid var(--line2, rgba(226,232,255,.2)); color: var(--ink2, #c5cbe0); text-decoration: none; white-space: nowrap; transition: border-color .16s ease, color .16s ease, background .16s ease; }
+.wr-chip:hover { border-color: var(--gold, #e8c66a); color: var(--ink, #f3f5fc); }
+.wr-chip.on { background: var(--gold, #e8c66a); border-color: var(--gold, #e8c66a); color: #0a0c14; }
+.wr-chip:focus-visible { outline: 2px solid var(--gold, #e8c66a); outline-offset: 2px; }
+@media (max-width: 700px) { .wr-k { display: none; } }
+
+/* light theme: screen on a light ground shows nothing, so the grounds stand down unless a section keeps itself dark */
+:root[data-theme="light"] .ws:not(.ws-keep) { display: none; }
+@media (prefers-reduced-motion: reduce) { .ws-video { display: none; } .ws-poster { animation: none; } }
+@media print { .ws { display: none; } }

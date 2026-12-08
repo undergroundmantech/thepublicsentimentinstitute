@@ -16,6 +16,7 @@ import { Icon } from "@/app/components/opp/Logo";
 import { Pointy } from "@/app/components/home/Mascot";
 import { seo } from "@/app/lib/seo";
 import HomeDeck from "@/app/components/home/HomeDeck";
+import FlyThrough from "@/app/components/world/FlyThrough";
 import ResultsBand from "@/app/components/home/ResultsBand";
 import HomeNext from "@/app/components/home/HomeNext";
 import { featured } from "@/app/2028/data28";
@@ -98,6 +99,7 @@ export default function Home() {
           lede: "The 2028 presidential race and the three 2027 governor races on one globe. Spin it, hover a state for the odds, click it for the full forecast, county by county.",
           odds: [{ l: "White House 2028", v: pair.pD, href: "/2028" }, ...g27.map((S) => ({ l: S.name, v: 1 - S.pR, href: `/2027/${S.slug}` }))],
           cta: [{ label: "The 2028 forecast", href: "/2028" }, { label: "2027 governors", href: "/2027" }, { label: "Play Campaign 2028", href: "/play" }] }} />
+      <FlyThrough />
       <HomeNext />
       <HomeInception />
       <ResultsBand />

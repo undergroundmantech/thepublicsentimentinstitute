@@ -156,7 +156,7 @@ export default async function Page({ params }: { params: Promise<{ state: string
   let mediaHere: { who: string; what: string; src: string }[] = [];
   if (r.office === "senate" || r.office === "governor") {
     try {
-      const ed = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public", "watchdog", "endorsements.json"), "utf8"));
+      const ed = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public", "forecast", "endorsements.json"), "utf8"));
       endorse = ed.races.find((x: { key: string }) => x.key === `${r.st}-${r.office}`) ?? null;
       const word = r.office === "senate" ? "Senate" : "Gov";
       mediaHere = ed.media.flatMap((m: { items: { who: string; st: string; race: string; what: string; src: string }[] }) => m.items).filter((a: { st: string; race: string }) => a.st === r.st && a.race.includes(word));
@@ -392,7 +392,6 @@ export default async function Page({ params }: { params: Promise<{ state: string
                     {mediaHere.slice(0, 5).map((a, i) => <p key={i}><b>{a.who}:</b> {a.what} {a.src ? <a href={a.src} target="_blank" rel="noreferrer">source</a> : null}</p>)}
                   </div>
                 ) : null}
-                <Link href="/watchdog/endorsements" className="btn sm" style={{ justifySelf: "start" }}>Every endorsement on Watchdog</Link>
               </div>
             </section>
           ) : null}

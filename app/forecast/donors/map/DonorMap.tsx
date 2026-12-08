@@ -4,6 +4,7 @@
 // dollars between two cycles, for the whole map or a race against an earlier race.
 import React, { useEffect, useMemo, useState } from "react";
 import { pctFraction } from "@/app/lib/fmtPct";
+import { fetchJsonGz } from "@/app/lib/gzjson";
 
 type Cell = number[]; // [donations, donations under $200, D $ by band x4, R $ by band x4, all $]; -1 means unknown
 type RaceRow = [string, string, string, string, string | null, string, string, number, number, number, number, number];
@@ -142,16 +143,16 @@ export default function DonorMap({ idx }: { idx: DMIndex }) {
   const M = MET[m];
   const per1kOk = !inRace && (sz.k === "all" || sz.k === "u200" || sz.k === "200");
 
-  useEffect(() => { fetch("/watchdog/us_counties.json").then((r) => r.json()).then(setGeo).catch(() => setErr("The county map did not load.")); }, []);
+  useEffect(() => { fetch("/geo/us_counties.json").then((r) => r.json()).then(setGeo).catch(() => setErr("The county map did not load.")); }, []);
   useEffect(() => {
     const need = [cy, ...(b && !inRace ? [b] : [])].filter((c) => idx.cycles[c] && !files[c]);
-    need.forEach((c) => fetch(`/forecast/donormap/${c}.json`).then((r) => r.json()).then((d: CycFile) => setFiles((f) => ({ ...f, [c]: d }))).catch(() => setErr(`The ${c} donor file did not load.`)));
+    need.forEach((c) => fetchJsonGz<CycFile>(`/forecast/donormap/${c}.json`).then((d) => { if (d) setFiles((f) => ({ ...f, [c]: d })); else setErr(`The ${c} donor file did not load.`); }));
   }, [cy, b, inRace, files, idx.cycles]);
   useEffect(() => {
     const need: string[] = [];
     if (inRace && race) need.push(`${cy}/${race[0]}`);
     if (bRace && b) need.push(`${b}/${bRace[0]}`);
-    need.filter((k) => !races[k]).forEach((k) => fetch(`/forecast/donormap/races/${k}.json`).then((r) => r.json()).then((d: RaceFile) => setRaces((x) => ({ ...x, [k]: d }))).catch(() => setErr("That race file did not load.")));
+    need.filter((k) => !races[k]).forEach((k) => fetchJsonGz<RaceFile>(`/forecast/donormap/races/${k}.json`).then((d) => { if (d) setRaces((x) => ({ ...x, [k]: d })); else setErr("That race file did not load."); }));
   }, [inRace, race, bRace, b, cy, races]);
   useEffect(() => {
     try {

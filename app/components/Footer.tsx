@@ -1,4 +1,5 @@
 import Link from "@/app/components/Link";
+import WorldStage from "@/app/components/world/WorldStage";
 import { Lockup } from "./opp/Logo";
 import { MENU } from "./navMenu";
 import { Pointy } from "@/app/components/home/Mascot";
@@ -28,6 +29,7 @@ export default function Footer() {
       <div className="dkf-strip" aria-hidden="true" />
       <div className="wrap">
         <section className="dkf-cta" aria-labelledby="dkf-h">
+          <WorldStage world="signal" />
           <Pointy className="cam-foot" pose="sit" prop="flag" size={96} look={-1} />
           <div>
             <p className="eye">On Point Polling · Nonpartisan</p>

@@ -1,0 +1,47 @@
+/* The flight. Without script, or with reduced motion, the section is one screen: the orbit still and the three
+   beats in a row. With script it becomes a 340vh scroll with a sticky stage, and --p runs 0 to 1 across it. */
+.ft { position: relative; margin: 0 calc(50% - 50vw); background: #04060c; color: #f3f5fc; --p: 0; }
+.ft-stage { position: relative; min-height: 86vh; overflow: hidden; display: grid; align-items: end; isolation: isolate; }
+.ft-frames { position: absolute; inset: 0; z-index: -2; }
+.ft-f, .ft-video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.ft-f.f2, .ft-f.f3 { opacity: 0; }
+.ft-video { opacity: 0; transition: opacity .5s ease; }
+.ft-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 6, 12, .5) 0, transparent 22%, transparent 46%, rgba(4, 6, 12, .88) 100%), linear-gradient(90deg, rgba(4, 6, 12, .72) 0, transparent 58%); }
+.ft-copy { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding: 40px max(24px, calc(50vw - 660px)) 64px; }
+.ft-beat { max-width: 520px; }
+.ft-k { font: 700 12px var(--font-m); letter-spacing: .2em; text-transform: uppercase; color: var(--gold, #e8c66a); display: inline-flex; align-items: center; gap: 9px; }
+.ft-k::before { content: ""; width: 8px; height: 8px; background: var(--gold, #e8c66a); transform: rotate(45deg); }
+.ft .ft-beat h2 { margin: 12px 0 10px; font-family: var(--font-d); font-weight: 900; text-transform: uppercase; line-height: .94; letter-spacing: .006em; font-size: clamp(34px, 4.2vw, 60px); color: #f3f5fc; }
+.ft .ft-beat h2 span, .ft .ft-beat h2 em { display: block; font-style: normal; }
+.ft .ft-beat h2 em { background: linear-gradient(90deg, #5c8dff, #9b5cff 55%, #ff3b5c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ft-beat p { margin: 0 0 16px; color: #c5cbe0; font-size: 16px; line-height: 1.45; max-width: 44ch; }
+.ft-rail { display: none; }
+
+/* live: the scroll is the camera */
+.ft.ft-live { height: 340vh; }
+.ft-live .ft-stage { position: sticky; top: 0; height: 100vh; min-height: 0; align-items: center; }
+.ft-live .ft-f.f1 { opacity: calc(1 - clamp(0, (var(--p) - .3) / .14, 1)); transform: scale(calc(1 + var(--p) * .5)); }
+.ft-live .ft-f.f2 { opacity: calc(clamp(0, (var(--p) - .3) / .14, 1) - clamp(0, (var(--p) - .66) / .14, 1)); transform: scale(calc(1 + clamp(0, (var(--p) - .3) / .5, 1) * .35)); }
+.ft-live .ft-f.f3 { opacity: clamp(0, (var(--p) - .66) / .14, 1); transform: scale(calc(1.18 - clamp(0, (var(--p) - .66) / .34, 1) * .18)); }
+.ft-film .ft-video { opacity: 1; }
+.ft-live .ft-copy { display: block; position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); padding: 0 max(24px, calc(50vw - 660px)); }
+.ft-live .ft-beat { position: absolute; left: max(24px, calc(50vw - 660px)); top: 50%; opacity: 0; pointer-events: none; }
+.ft-live .ft-beat.b1 { --k: calc(1 - clamp(0, (var(--p) - .24) / .08, 1)); }
+.ft-live .ft-beat.b2 { --k: calc(clamp(0, (var(--p) - .36) / .08, 1) - clamp(0, (var(--p) - .6) / .08, 1)); }
+.ft-live .ft-beat.b3 { --k: clamp(0, (var(--p) - .72) / .08, 1); }
+.ft-live .ft-beat { opacity: var(--k); transform: translateY(calc(-50% + (1 - var(--k)) * 26px)); }
+.ft-live .ft-beat.b1 { pointer-events: auto; }
+.ft-live .ft-rail { display: flex; position: absolute; right: max(24px, calc(50vw - 660px)); bottom: 34px; gap: 22px; align-items: center; font: 700 11px var(--font-m); letter-spacing: .18em; text-transform: uppercase; color: #8d96b3; }
+.ft-live .ft-rail i { position: absolute; left: 0; right: 0; top: -10px; height: 2px; background: rgba(226, 232, 255, .16); }
+.ft-live .ft-rail i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #5c8dff, #9b5cff 55%, #ff3b5c); transform-origin: 0 50%; transform: scaleX(var(--p)); }
+
+@media (max-width: 900px) {
+  .ft-copy { grid-template-columns: 1fr; padding-bottom: 40px; }
+  .ft:not(.ft-live) .ft-stage { min-height: 0; padding-top: 34vh; }
+  .ft-shade { background: linear-gradient(180deg, rgba(4, 6, 12, .45) 0, transparent 20%, rgba(4, 6, 12, .9) 78%); }
+  .ft-live .ft-copy { top: auto; bottom: 0; transform: none; }
+  .ft-live .ft-beat { top: auto; bottom: 86px; right: 20px; transform: translateY(calc((1 - var(--k)) * 20px)); }
+  .ft-live .ft-rail { left: 24px; right: 24px; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) { .ft-video { display: none; } }
+@media print { .ft-video, .ft-rail { display: none; } }

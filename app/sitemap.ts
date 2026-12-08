@@ -2,7 +2,6 @@ import { getAx } from "./accountability/data";
 // Every public page on the site, built from the same data the pages are built from, so a new
 // race, chamber, measure or polling average is listed the moment it has a page.
 import type { MetadataRoute } from "next";
-const ledgerReady = () => { try { return fs.readdirSync(path.join(process.cwd(), "public/watchdog/ledger-data")).length > 0; } catch { return false; } };
 import { getModel } from "@/app/lib/forecastData";
 import { raceHref } from "@/app/lib/opp";
 import { SITE } from "@/app/lib/seo";
@@ -41,25 +40,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u("/accuracy", today, "daily", 1),
     u("/most-accurate-pollster", today, "weekly", 1),
     u("/on-point-polling", today, "weekly", 1),
+    u("/story", today, "monthly", 0.8),
     u("/nvidia-inception", "2026-11-30", "monthly", 0.7),
     u("/forecast/2026", "2026-11-03", "yearly", 0.9),
     u("/swingometer", fc, "daily", 0.9),
     u("/what-if", fc, "daily", 0.9),
     u("/play", fc, "daily", 0.9),
-    u("/watchdog/war-room", fc, "daily", 0.9),
-    u("/watchdog/people/web", fc, "weekly", 0.7),
-    u("/watchdog", fc, "daily", 0.8),
-    u("/watchdog/trail", fc, "daily", 0.8),
-    u("/watchdog/endorsements", fc, "daily", 0.8),
-    u("/watchdog/media", fc, "daily", 0.8),
-    u("/watchdog/money", fc, "daily", 0.8),
-    u("/watchdog/connections", fc, "daily", 0.8),
-    u("/watchdog/paid", fc, "daily", 0.8),
-    u("/watchdog/counties", fc, "daily", 0.8),
     u("/accountability", today, "weekly", 0.9),
     u("/accountability/methodology", today, "monthly", 0.5),
-    // the Ledger pages are listed only once a Ledger snapshot is exported into public/watchdog/ledger-data
-    ...(ledgerReady() ? ["", "/tape", "/races", "/candidates", "/committees", "/donors", "/vendors", "/groups", "/signals", "/scores", "/foreign", "/lobbying", "/ads", "/events", "/states", "/web"].map((x) => u(`/watchdog/ledger${x}`, fc, "daily", 0.6)) : []),
     u("/forecast/statewide", db.meta.updated, "daily", 0.8),
     u("/forecast/legislatures", sl.meta.updated, "daily", 0.9),
     u("/forecast/measures", ms.meta.updated, "daily", 0.9),

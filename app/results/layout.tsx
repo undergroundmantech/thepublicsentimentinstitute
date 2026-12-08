@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ReplayDock from "./2026/ReplayDock";
 import ResultsNotice from "./ResultsNotice";
+import WorldGround from "@/app/components/world/WorldGround";
 
 // No canonical here: each results page names its own, so none of them points at another.
 export const metadata: Metadata = {
@@ -11,5 +12,6 @@ export const metadata: Metadata = {
 };
 
 export default function ResultsLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}<ResultsNotice /><ReplayDock /></>;
+  // Dec 8 2026: the results hubs share the gold ring world behind their top; live race boards and the monitor stay bare
+  return <WorldGround world="ring" only={["/results/2026", "/results/archive"]}>{children}<ResultsNotice /><ReplayDock /></WorldGround>;
 }
