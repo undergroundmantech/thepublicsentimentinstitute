@@ -30,10 +30,6 @@
 .opp .crumbs .sep { opacity: .5; }
 
 /* section headers: each line arrives in turn on a new page */
-.sx-route .ph > * { animation: rfx-up .7s var(--ease-out) backwards; }
-.sx-route .ph > *:nth-child(2) { animation-delay: .06s; }
-.sx-route .ph > *:nth-child(3) { animation-delay: .12s; }
-.sx-route .ph > *:nth-child(n+4) { animation-delay: .18s; }
 @keyframes rfx-up { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 
 /* ---------- masthead: a capsule of tabs with a sliding lit pill ---------- */
@@ -96,31 +92,7 @@ html[data-lite][data-phone] .opp-tabs { background: rgb(var(--bg2-rgb)); }
 .opp-tabs .tb-blob::before { content: ""; position: absolute; inset: 7px 7px; border-radius: 16px; background: rgba(var(--line-rgb), .08); box-shadow: inset 0 1px 0 rgba(var(--line-rgb), .1); }
 .opp-tabs .tb-blob::after { content: ""; position: absolute; left: 34%; right: 34%; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--grad); box-shadow: 0 0 14px rgba(131, 68, 156, .9); }
 
-/* ---------- page to page ---------- */
-/* the sweep: a brand line that runs while the next page loads */
-.rfx-bar { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 96; pointer-events: none; overflow: hidden; }
-.rfx-bar i { display: block; height: 100%; background: var(--grad); transform: scaleX(0); transform-origin: 0 50%; box-shadow: 0 0 14px rgba(131, 68, 156, .9); opacity: 1; }
-.rfx-bar.go i { transform: scaleX(.9); transition: transform 7s cubic-bezier(.04, .72, .1, 1); }
-.rfx-bar.go.done i { transform: scaleX(1); opacity: 0; transition: transform .22s ease-out, opacity .3s ease .22s; }
-
-/* view transitions: the masthead and tab bar stay put while the page changes under them */
-header.opp.opp-top { view-transition-name: rfx-masthead; }
-html[data-phone] .opp-tabs { view-transition-name: rfx-tabbar; }
-::view-transition-group(rfx-masthead), ::view-transition-group(rfx-tabbar) { animation: none; }
-::view-transition-old(rfx-masthead), ::view-transition-old(rfx-tabbar) { display: none; }
-::view-transition-new(rfx-masthead), ::view-transition-new(rfx-tabbar) { animation: none; }
-/* within a section: a crossfade with a lift */
-html[data-fx="step"]::view-transition-old(root) { animation: rfx-out .32s cubic-bezier(.4, 0, 1, 1) both; }
-html[data-fx="step"]::view-transition-new(root) { animation: rfx-in .5s var(--ease-out) .06s both; }
-@keyframes rfx-out { to { opacity: 0; transform: translateY(-10px) scale(.992); filter: blur(3px); } }
-@keyframes rfx-in { from { opacity: 0; transform: translateY(18px) scale(.995); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-/* to another section: the new page opens as a circle from the click, the old one sinks back */
-html[data-fx="jump"]::view-transition-old(root) { animation: rfx-sink .75s cubic-bezier(.6, 0, .2, 1) both; }
-html[data-fx="jump"]::view-transition-new(root) { animation: rfx-iris .75s cubic-bezier(.7, 0, .2, 1) both; }
-@keyframes rfx-sink { to { transform: scale(.955); filter: brightness(.62) blur(2px); } }
-@keyframes rfx-iris { from { clip-path: circle(0px at var(--fx-x, 50%) var(--fx-y, 0)); } to { clip-path: circle(150vmax at var(--fx-x, 50%) var(--fx-y, 0)); } }
-/* the route template's own lift would play inside the snapshot, so it sits out during a transition */
-html[data-fx] .sx-route, html[data-fx] .sx-route .ph > * { animation: none; }
+/* ---------- page to page: removed Dec 8 2026 ---------- */
 
 /* ---------- calm modes ---------- */
 @media (prefers-reduced-motion: reduce) {

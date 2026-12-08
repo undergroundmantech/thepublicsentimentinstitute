@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Barlow_Semi_Condensed, Big_Shoulders, JetBrains_Mono } from "next/font/google";
 import Link from "@/app/components/Link";
 import JsonLd from "@/app/components/JsonLd";
-import Count from "@/app/components/opp/Count";
 import { SITE, seo } from "@/app/lib/seo";
 import { CONTACT, ENGAGE, GROUPS, SERVICES, quoteHref, svcHref } from "../home/services";
 import { AUDIENCES, audHref } from "../home/audiences";
+import { US_STATE_PATHS } from "@/app/_polling/lib/usStatePaths";
+import FieldConsole from "./FieldConsole";
+import Scoreboard from "./Scoreboard";
 import "./svc.css";
 
 // Dec 8 2026: the services page rebuilt in the On Point broadcast look, with the whole sale process on the page:
@@ -38,11 +40,14 @@ const STEPS: { n: string; b: string; p: string; i: string }[] = [
   { n: "04", b: "Delivery and briefing", p: "Leaned toplines, full crosstabs, the weighted data and a written memo, walked through live with your team.", i: "With a walkthrough call" },
 ];
 
+// electoral votes as a stand in for where completes come from in the console illustration
+const EV: Record<string, number> = { AL: 9, AK: 3, AZ: 11, AR: 6, CA: 54, CO: 10, CT: 7, DE: 3, DC: 3, FL: 30, GA: 16, HI: 4, ID: 4, IL: 19, IN: 11, IA: 6, KS: 6, KY: 8, LA: 8, ME: 4, MD: 10, MA: 11, MI: 15, MN: 10, MS: 6, MO: 10, MT: 4, NE: 5, NV: 6, NH: 4, NJ: 14, NM: 5, NY: 28, NC: 16, ND: 3, OH: 17, OK: 7, OR: 8, PA: 19, RI: 4, SC: 9, SD: 3, TN: 11, TX: 40, UT: 6, VT: 3, VA: 13, WA: 12, WV: 4, WI: 10, WY: 3 };
+const PTS = Object.entries(US_STATE_PATHS).filter(([k]) => EV[k]).map(([k, v]) => [k, Math.round(v.c[0] * 10) / 10, Math.round(v.c[1] * 10) / 10, Math.max(1, EV[k] - 2)] as [string, number, number, number]);
+
 export default function Services() {
   const url = `${SITE.url}/on-point-polling/services`;
   return (
     <div className={`opp svx ${disp.variable} ${text.variable} ${mono.variable}`}>
-      <div className="svx-strip" aria-hidden="true" />
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span><span>Services</span></nav>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [
         { "@type": "OfferCatalog", "@id": `${url}#catalog`, name: "On Point Polling services", url, itemListElement: GROUPS.map((g) => ({ "@type": "OfferCatalog", name: g.name, description: g.blurb,
@@ -51,9 +56,10 @@ export default function Services() {
         { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE.url }, { "@type": "ListItem", position: 2, name: "On Point Polling", item: `${SITE.url}/on-point-polling` }, { "@type": "ListItem", position: 3, name: "Services", item: url }] },
       ] }} />
 
-      <header className="svx-hero">
+      <header className="svx-hero split">
+        <div>
         <p className="svx-eye">On Point Polling · Services and pricing</p>
-        <h1>Research for people<br />who need to <b>be right</b></h1>
+        <h1 className="svx-kin"><span><i>Research for people</i></span><span><i>who need to <b>be right</b></i></span></h1>
         <p className="svx-lede"><b>{SERVICES.length} services in five practice areas</b>, from a single district poll to a full cycle program. Nonpartisan, fielded on the voter file, quoted in writing the same day you ask.</p>
         <div className="svx-row">
           <Link className="svx-btn gold" href={quoteHref()}>Request a proposal</Link>
@@ -61,19 +67,19 @@ export default function Services() {
           <span className="mono">{CONTACT}</span>
         </div>
         <nav className="svx-jump" aria-label="Practice areas">{GROUPS.map((g) => <a key={g.id} href={`#${g.id}`}>{g.name}</a>)}<a href="#engage">Ways to buy</a><a href="#process">How it works</a></nav>
+        </div>
+        <FieldConsole pts={PTS}>
+          <svg viewBox="0 0 760 440"><g className="fc-states">{Object.entries(US_STATE_PATHS).map(([k, v]) => <path key={k} d={v.d} data-st={k} />)}</g></svg>
+        </FieldConsole>
       </header>
 
-      <section className="svx-proof svx-stag" aria-label="Track record">
-        <Link href="/accuracy"><b><Count value={476} /> of 506</b><span>2026 federal and governor races called by our forecast</span><i>The accuracy report</i></Link>
-        <Link href="/accuracy"><b>D +<Count value={13.1} decimals={1} /></b><span>Our final national poll, against a D +14.0 result: second closest of 28</span><i>Scored in public</i></Link>
-        <Link href="/majority-tracker"><b><Count value={39} /> and 38</b><span>Our Schumer projection 12 days out, and the vote he won with</span><i>The leader race call</i></Link>
-        <Link href="/on-point-polling/methodology"><b>48 to 72</b><span>Hours to field most polls once the questionnaire is approved</span><i>How we work</i></Link>
-      </section>
+      <Scoreboard />
 
       <section id="process" className="svx-flow svx-rv" aria-labelledby="flow-h">
         <p className="svx-eye">The sale, start to finish</p>
         <h2 id="flow-h">From question to quote to crosstabs</h2>
         <div className="svx-flow-rail">
+          <span className="pkt" aria-hidden="true" />
           {STEPS.map((s) => (
             <div key={s.n} className="svx-step"><u>{s.n}</u><b>{s.b}</b><p>{s.p}</p><i>{s.i}</i></div>
           ))}

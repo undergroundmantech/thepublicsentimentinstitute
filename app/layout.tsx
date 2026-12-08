@@ -9,19 +9,20 @@ import "../onpoint-sketchbook/styles/sketchbook.css";
 import "../onpoint-sketchbook/styles/site-skin.css";
 import "./hybrid.css";
 import "./pro.css";
+import "./deck.css";
 
 import type { Metadata, Viewport } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
+import { Barlow_Semi_Condensed, Big_Shoulders, JetBrains_Mono } from "next/font/google";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Ambient from "./components/Ambient";
 import Spotlight from "./components/Spotlight";
+import DeckFx from "./components/DeckFx";
 import RolloutGate from "./components/RolloutGate";
 import { THEME_INIT_SCRIPT } from "./lib/theme";
 import { LITE_INIT_SCRIPT } from "./lib/lite";
 import LiteMotion from "./components/LiteMotion";
 import MobileTabs from "./components/MobileTabs";
-import RouteFx from "./components/RouteFx";
 import JsonLd from "./components/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
@@ -37,10 +38,10 @@ import { KEYWORDS, SITE, graph, orgLd } from "./lib/seo";
 import AdSlot from "./components/AdSlot";
 import SiteSignup from "./components/SiteSignup";
 
-// Same type system as the main site: Geist for display and body, JetBrains Mono for data.
-// globals.css maps --font-display, --font-body and --font-numeric to --font-d, --font-b, --font-m.
-const display = Geist({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = Geist({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// Dec 8 2026: the On Point broadcast type system, sitewide. Big Shoulders for display, Barlow Semi Condensed for
+// body, JetBrains Mono for data. globals.css maps --font-display, --font-body and --font-numeric to --font-d, --font-b, --font-m.
+const display = Big_Shoulders({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-display", display: "swap" });
+const body = Barlow_Semi_Condensed({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body", display: "swap" });
 const numeric = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-numeric", display: "swap" });
 
 const verification: NonNullable<Metadata["verification"]> = {
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
   verification,
 };
 
-export const viewport: Viewport = { themeColor: "#0a0711", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#06080f", colorScheme: "dark" };
 
 const SK_INIT = `(function(){var d=document.documentElement;d.removeAttribute("data-sk");d.setAttribute("data-ui","pro");})();`;
 
@@ -94,7 +95,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="sx-progress" aria-hidden="true" />
         <Ambient />
         <Spotlight />
-        <RouteFx />
+        <DeckFx />
+        <div className="dk-strip" aria-hidden="true" />
         <Navbar />
         <main className="opp-main">
           <div className="opp-page">{children}</div>
