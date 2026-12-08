@@ -4,7 +4,6 @@
 import React, { useMemo, useState } from "react";
 import Link from "@/app/components/Link";
 import { Pointy } from "@/app/components/home/Mascot";
-import Ambient from "@/app/components/opp/Ambient";
 import "@/app/_polling/genericballot/polls2.css";
 
 export type PTile = { id: string; label: string; href: string; value: string; cls: string; n: number; updated: string | null; spark: number[]; net: number | null; fresh: number; color: string };
@@ -37,11 +36,6 @@ export default function PollIndexView({ sections, national, title, lede, crumb, 
   const fresh = sections.reduce((a, s) => a + s.tiles.reduce((b, t) => b + t.fresh, 0), 0);
   return (
     <div className="opp pi2 fx-dark">
-      <Ambient />
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span>
-        {crumb ? <><Link href="/polls">Polls</Link><span className="sep">/</span><span>{crumb}</span></> : <span>Polls</span>}
-      </nav>
       <header className="pi2-hero">
         <Pointy className="cam-hero cam-pi pty-side l quip" pose="think" prop="magnifier" size={120} look={1} say={<>I read every new poll in every race, twice a day.</>} />
         <div>

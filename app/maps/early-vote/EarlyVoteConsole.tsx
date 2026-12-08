@@ -274,7 +274,6 @@ export default function EarlyVoteConsole({ data, initial, lede, faq }: { data: E
   return (
     <section className="evc" aria-labelledby="evc-h">
       <Ambient tint="#9fe3c8" />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/maps">Maps</Link><span className="sep">/</span>{scope === "US" ? <span>Early vote</span> : <><button className="evc-crumb" onClick={() => go("US")}>Early vote</button><span className="sep">/</span><span>{R.name}</span></>}</nav>
       <div className="evh" id="evc-stage">
         <div className="evh-body">
           <div className="evh-left">

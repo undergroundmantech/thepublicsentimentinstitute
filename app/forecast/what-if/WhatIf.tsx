@@ -241,7 +241,6 @@ export default function WhatIf() {
 
   return (
     <section className="wif" aria-labelledby="wif-h">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>What if</span></nav>
       <header className="wif-head">
         <Pointy className="cam-hero cam-top pty-side" size={96} pose={Object.keys(pins).length ? "cheer" : "think"} prop={Object.keys(pins).length ? "flag" : "ballot"} look={-1} flip say={Object.keys(pins).length ? <>Every other race just moved with your picks.</> : <>Pick a winner anywhere and watch the rest follow.</>} />
         <div>

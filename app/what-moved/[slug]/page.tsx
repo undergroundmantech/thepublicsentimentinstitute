@@ -16,7 +16,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const e = entry((await params).slug); if (!e) notFound();
   return (
     <div className="opp">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/what-moved">What moved</Link><span className="sep">/</span><span>{day(e.date)}</span></nav>
       <div style={{ maxWidth: 1000, margin: "16px auto 0" }}><Entry e={e} /></div>
       <StayConnected from="what-moved" title="Get what moved in your inbox every week" pick={["forecast", "videos"]} />
     </div>

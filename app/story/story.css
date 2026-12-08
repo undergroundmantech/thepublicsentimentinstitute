@@ -1,0 +1,20 @@
+/* Story page, December 2026: a film hero, a storyboard of the five scenes, and a spine that runs through them. */
+.st-prog { top: 0 !important; height: 3px !important; z-index: 60 !important; background: linear-gradient(90deg, #5c8dff, #9b5cff 55%, #ff3b5c) !important; }
+.st-board { list-style: none; margin: 0 0 30px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card-bg); }
+.st-board li { position: relative; min-width: 0; }
+.st-board li + li { border-left: 1px solid var(--line); }
+.st-board li + li::before { content: ""; position: absolute; left: -7px; top: 26px; width: 12px; height: 12px; background: var(--bg); border-top: 1px solid var(--line2); border-right: 1px solid var(--line2); transform: rotate(45deg); z-index: 1; }
+.st-board a { display: grid; gap: 4px; height: 100%; align-content: start; padding: 16px 16px 16px 20px; color: inherit; text-decoration: none; transition: background .18s; }
+.st-board a:hover { background: rgba(var(--accent-rgb), .08); }
+.st-board .n { font: 800 12px var(--font-m); letter-spacing: .14em; color: var(--accent); }
+.st-board b { font: 900 22px/1 var(--font-d); text-transform: uppercase; letter-spacing: .01em; color: var(--ink); }
+.st-board .d { font: 500 13.5px/1.35 var(--font-b); color: var(--ink2); }
+.st-board .k { margin-top: 6px; font: 700 11px var(--font-m); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+/* the spine: every scene carries its number on one line down the left edge of the film */
+.pf { counter-reset: pf; }
+.pf .pf-sc::before { content: ""; position: absolute; left: clamp(18px, 4vw, 60px); top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, rgba(232,198,106,.5), rgba(155,92,255,.35)); z-index: 1; }
+.pf .pf-sc:first-of-type::before { top: 12vh; }
+.pf .pf-k { align-items: center; justify-content: center; }
+.pf .pf-node { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 800 13px var(--font-m); font-style: normal; color: #0a0c14; background: #e8c66a; box-shadow: 0 0 0 5px rgba(232,198,106,.18); }
+.pf .pf-sc[id] { scroll-margin-top: 0; }
+@media (max-width: 900px) { .st-board { grid-template-columns: 1fr; } .st-board li + li { border-left: 0; border-top: 1px solid var(--line); } .st-board li + li::before { display: none; } .st-board a { grid-template-columns: auto 1fr; column-gap: 12px; } .st-board .n { grid-row: span 3; } .pf .pf-sc::before { left: 10px; } }

@@ -61,7 +61,6 @@ export default async function CandPage({ params }: { params: Promise<{ slug: str
         ...(ab.born && ab.born.length > 4 ? { birthDate: ab.born } : {}), ...(ab.place ? { birthPlace: ab.place } : {}),
         ...(c.party !== "I" ? { affiliation: { "@type": "Organization", name: c.party === "D" ? "Democratic Party" : "Republican Party" } } : {}) }} /> : null}
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/2028-presidential-candidates">2028 candidates</Link><span className="sep">/</span><span aria-current="page">{c.name}</span></nav>
       <header className="pc28-one">
         {party && (mn || hasLook(c.name)) ? <Toon name={mn ?? c.name} side={party} size={150} className="pc28-face" uid="c" /> : <span className="pc28-av pc28-big" aria-hidden="true">{c.name.split(" ").filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("")}</span>}
         <div>

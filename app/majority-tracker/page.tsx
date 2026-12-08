@@ -10,6 +10,8 @@ import "./tracker.css";
 import AdUnit from "@/app/components/AdUnit";
 import StayConnected from "@/app/components/StayConnected";
 import HireBand from "@/app/components/HireBand";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
+import CrRail from "@/app/components/cr/CrRail";
 
 // rebuilt every hour, so the countdown and the tally stay current between updates
 export const revalidate = 3600;
@@ -51,17 +53,26 @@ export default function MajorityTrackerPage() {
         pageLd({ name: "Majority Tracker: Senate Democratic leader election", description: DESC, path: "/majority-tracker", modified: isoDay(UPDATED), about: "Senate Democratic leader election" }),
       )} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/polls">Polls</Link><span className="sep">/</span><span aria-current="page">Majority Tracker</span></nav>
+      <CrHero world="capitol" pose="gavel" crumbs={[["Home", "/"], ["Trackers", "/trackers"], ["Majority Tracker"]]}
+        eyebrow={RESULT ? `Final result · voted ${day(RESULT.date, false)}` : days > 0 ? `Live whip count · ${days} ${days === 1 ? "day" : "days"} to the vote` : `Live whip count · vote day ${day(VOTE_DATE, false)}`}
+        title={<>Majority <Hi>Tracker</Hi></>}
+        lede={RESULT ? <>Schumer keeps the job, {RESULT.S} to {RESULT.V}. We tracked every member of the caucus for three weeks and projected {T.S} for Schumer, one vote off.</> : <>Who leads Senate Democrats? Every member of the incoming caucus, and where we project each one on {day(VOTE_DATE)}.</>}
+        meta={<><span>Updated <b>{day(UPDATED, false)}</b></span><span>Our last count <b>{day(PROJECTED_ON, false)}</b></span><span><b>{T.caucus}</b> senators, one call each</span></>}
+        stats={RESULT ? [
+          { k: "Schumer, actual", v: RESULT.S, sub: `we projected ${T.S}`, tone: "vio" },
+          { k: "Van Hollen, actual", v: RESULT.V, sub: `we projected ${T.V}`, tone: "gold" },
+          { k: "Needed to win", v: T.need, sub: `of ${T.caucus} in the caucus`, tone: "ink" },
+          { k: "Schumer call off by", v: Math.abs(T.S - RESULT.S), sub: "twelve days out", tone: "good" },
+        ] : [
+          { k: "Schumer, projected", v: T.S, sub: `${T.firmS} on record`, tone: "vio" },
+          { k: "Van Hollen, projected", v: T.V, sub: `${T.firmV} on record`, tone: "gold" },
+          { k: "Needed to win", v: T.need, sub: `of ${T.caucus} in the caucus`, tone: "ink" },
+        ]}
+        actions={[{ href: "#mt-ch-h", label: "Open the chamber", primary: true }, { href: "/impeachment-tracker", label: "Impeachment Tracker" }, { href: "/accuracy", label: "Our record" }]} />
+      <CrRail items={[...(RESULT ? [["#mt-result-h", "Result"] as [string, string]] : []), ["#mt-ch-h", "Chamber"], ["#mt-news-h", "Latest"], ...(RESULT ? [] : [["#mt-fence-h", "On the fence"] as [string, string]]), ["#mt-all", "Every senator"], ["#mt-faq-h", "Explained"]]} />
 
-      {/* the face off: two candidates, one aisle, a countdown */}
-      <header className="mt-show">
+      <section className="mt-show mt-duel" aria-label="The two candidates">
         <div className="mt-show-bg" aria-hidden="true" />
-        <div className="mt-show-top">
-          {RESULT ? <span className="mt-live final">Final result</span> : <span className="mt-live"><i />Live whip count</span>}
-          <span className="mt-when">{RESULT ? <>Voted · {day(RESULT.date, false)}</> : days > 0 ? <><b>{days}</b> {days === 1 ? "day" : "days"} to the vote · {day(VOTE_DATE, false)}</> : <>Vote day · {day(VOTE_DATE, false)}</>}</span>
-        </div>
-        <h1 className="mt-title">Majority <em>Tracker</em></h1>
-        <p className="mt-sub">{RESULT ? <>Schumer keeps the job, {RESULT.S} to {RESULT.V}. We tracked every member of the caucus for three weeks and projected {T.S} for Schumer, one vote off.</> : <>Who leads Senate Democrats? Every member of the incoming caucus, and where we project each one on {day(VOTE_DATE)}.</>}</p>
         <div className="mt-ring">
           {(["S", "V"] as const).map((k) => (
             <div key={k} className={`mt-fighter p-${k}${lead === k ? " lead" : ""}`}>
@@ -73,7 +84,7 @@ export default function MajorityTrackerPage() {
           ))}
           <div className="mt-vs" aria-hidden="true"><span>VS</span><em>{T.need} to win</em></div>
         </div>
-      </header>
+      </section>
 
       {RESULT ? (
         <section className="mt-result" aria-labelledby="mt-result-h">

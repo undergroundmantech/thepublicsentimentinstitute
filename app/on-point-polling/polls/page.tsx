@@ -38,7 +38,6 @@ function Thumb({ seed }: { seed: number }) {
 export default function Page() {
   return (
     <div className="opp fx-dark">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span><span>Polls</span></nav>
       <header className="ph" style={{ position: "relative" }}>
         <Pointy className="cam-hero cam-ev pty-side" pose="wave" prop="clipboard" size={118} look={-1} flip cap say={<>Twelve releases and counting. Every crosstab goes public.</>} />
         <div className="eye g">Fieldwork by On Point Polling</div>

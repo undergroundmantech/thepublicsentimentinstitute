@@ -49,7 +49,6 @@ export default function Services() {
   const url = `${SITE.url}/on-point-polling/services`;
   return (
     <div className={`opp svx ${disp.variable} ${text.variable} ${mono.variable}`}>
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span><span>Services</span></nav>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [
         { "@type": "OfferCatalog", "@id": `${url}#catalog`, name: "On Point Polling services", url, itemListElement: GROUPS.map((g) => ({ "@type": "OfferCatalog", name: g.name, description: g.blurb,
           itemListElement: SERVICES.filter((s) => s.group === g.id).map((s) => ({ "@type": "Offer", url: `${SITE.url}${svcHref(s)}`, itemOffered: { "@type": "Service", "@id": `${SITE.url}${svcHref(s)}#service`, name: s.name, description: s.short, provider: { "@id": `${SITE.url}/on-point-polling#service` } } })) })) },

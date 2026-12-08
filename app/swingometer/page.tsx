@@ -26,9 +26,6 @@ export default function Page() {
         pageLd({ name: "2026 election swingometer", description: desc, path: "/swingometer", modified: d.updated }),
         { "@type": "WebApplication", name: "On Point Politics swingometer", url: "https://onpointpolitics.us/swingometer", applicationCategory: "ReferenceApplication", operatingSystem: "Any", isAccessibleForFree: true, description: desc, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" } },
       )} />
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><span>Swingometer</span>
-      </nav>
       <script dangerouslySetInnerHTML={{ __html: MODE_BOOT }} />
       <ScenarioNav />
       <ScenarioModes tool="groups" base="/swingometer">

@@ -49,9 +49,6 @@ export default function StatewidePage() {
   const close = modeled.filter((r) => Math.abs(r.est.margin) < 6).length;
   return (
     <div className="opp">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span><span>Statewide offices</span>
-      </nav>
       <ForecastNav />
       <JsonLd data={statewideLd()} />
       <header className="ph">

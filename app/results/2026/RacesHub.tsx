@@ -54,7 +54,6 @@ export default function RacesHub({ embedded = false }: { embedded?: boolean }) {
         </header>
       ) : (
         <>
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/results">Results</Link><span className="sep">/</span><span>November 3, 2026</span></nav>
           <header className="rh-head">
             <div>
               <div className="eye">November 3, 2026 · {ix?.races.length ?? "…"} races</div>

@@ -109,10 +109,6 @@ export default function PrimaryAverage({ cfg }: { cfg: PrimaryConfig }) {
   return (
     <div className="opp pp">
       <style>{CSS}</style>
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/polls">Polls</Link><span className="sep">/</span>
-        <Link href="/polls">Primaries</Link><span className="sep">/</span><span>{cfg.crumb}</span>
-      </nav>
       <header className="ph">
         <div className="eye g">2026 {partyWord} primary</div>
         <h1>{state} {office === "Senate" ? "Senate" : "governor"} {partyWord} primary <em>average</em></h1>

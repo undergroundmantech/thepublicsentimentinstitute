@@ -5,14 +5,18 @@
 // Sketchbook look, Nov 19 2026: the state floats as a 3D paper slab in the hero, its rating stamps down on every
 // matchup, the counties flip in from the left under a pencil outline that traces itself, and a hovered county pops up.
 import { useMemo, useRef, useState, type CSSProperties } from "react";
-import { InkDefs, InkOutline, Lift, Slab3D, sweepDelays, useInView, usePxScale } from "@/onpoint-sketchbook/react/SketchMap";
-import { WASH_CUTS, WASH_D, WASH_R, WASH_T, washColor, washInk, washStep } from "./lib";
+import { useInView } from "@/onpoint-sketchbook/react/SketchMap";
+import { washColor, washInk } from "./lib";
 import Link from "@/app/components/Link";
 import Toon from "@/app/majority-tracker/Toon";
-import { fmtMg, fmtPct, last, shiftColor, tmAdd } from "./lib";
-import { CountyTip, Tip } from "./Tips28";
+import { fmtMg, fmtPct, last, tmAdd } from "./lib";
 import { RATE, rateOf } from "./rate28";
 import type { Pair, StateEvery } from "./data28";
+import CrHero from "@/app/components/cr/CrHero";
+import { CountyBoard } from "@/app/onpoint/ui/CountyMap";
+import { fmtInt, fmtMargin } from "@/app/onpoint/lib/ratings";
+
+// states with a county file in public/onpoint/maps/counties, so the opener can stand their planet in front of the name
 
 type Data = { tm?: { dims: Record<string, number[]>; coef: Record<string, number[]> } | null; st: string; name: string; ev: number; base: number; sig: number; m24: number | null; outline: string; box: [number, number, number, number];
   counties: { f: string; n: string; d: string; w: number; o: number; m: number; m24: number | null }[]; dists: { k: string; ev: number }[] };
@@ -54,8 +58,6 @@ export default function State28({ data, pairs, prim, distRes: dr0, every }: { da
   const big = useMemo(() => [...data.counties].sort((a, b) => b.w - a.w).slice(0, 8), [data]);
   const mapBox = useRef<HTMLElement>(null);
   const go = useInView(mapBox);
-  const cShapes = useMemo(() => data.counties.map((c) => [c.f, c.d] as [string, string]), [data]);
-  const cDel = useMemo(() => sweepDelays(cShapes, 1.1), [cShapes]);
 
   const [x, y, w, h] = data.box; const pad = Math.max(w, h) * 0.06;
   const vb = `${x - pad} ${y - pad} ${w + 2 * pad} ${h + 2 * pad}`;
@@ -64,27 +66,21 @@ export default function State28({ data, pairs, prim, distRes: dr0, every }: { da
   const lo = sv[0] - 1.2816 * data.sig, hi = sv[0] + 1.2816 * data.sig;
   const dSh = res.D / res.T, rSh = res.R / res.T;
   const nD = Math.round(sv[1] * 100);
-  const hc = hov ? res.cty.get(hov.f) : null, hn = hov ? data.counties.find((c) => c.f === hov.f) : null;
   const S = 25, pos = (m: number) => Math.max(0, Math.min(100, ((m + S) / (2 * S)) * 100));
-  const ctySvg = useRef<SVGSVGElement>(null);
-  const sc = usePxScale(ctySvg, vb);
-  const cFill = (f: string) => { const c = data.counties.find((q) => q.f === f); const r = res.cty.get(f); if (!c || !r) return "none"; return mode === "s" ? (c.m24 != null ? shiftColor(r.m - c.m24, 16) : "#d8d3c8") : washColor(r.m); };
   // counties per step of the wash, for the legend
-  const steps = useMemo(() => { const n = { d: [0, 0, 0, 0, 0], r: [0, 0, 0, 0, 0], t: 0 }; for (const c of data.counties) { const m = res.cty.get(c.f)?.m ?? 0; const k = washStep(m); if (k === 0) n.t++; else (m < 0 ? n.d : n.r)[k - 1]++; } return n; }, [data, res]);
-  const upC = hov?.f ?? lit;
 
   return (
     <div className="s28">
-      <header className="s28-hero">
-        <div className="s28-hero-t">
-          <p className="s28-eye"><Link href="/2028">The 2028 forecast</Link> · {data.ev} electoral votes</p>
-          <h1>{data.name}</h1>
-          <div className="s28-rate"><span key={p.id} className="s28-stamp" style={{ color: rt.text ?? rt.color }}>{rt.label}</span><b key={p.id + "m"} className="h28-slam">{fmtMg(sv[0])}</b><em>{W} carries it in {fmtPct(pW)} of simulations{data.m24 != null ? ` · ${fmtMg(data.m24)} in 2024` : ""}</em></div>
-        </div>
-        <div className="s28-slab-wrap">
-          <Slab3D d={data.outline} viewBox={vb} fill={rt.color} />
-        </div>
-      </header>
+      <CrHero
+        eyebrow={<>The 2028 forecast · {data.ev} electoral votes</>}
+        title={data.name}
+        lede={<>{last(p.d)} against {last(p.r)} in {data.name}: {W} carries it in {fmtPct(pW)} of simulations{data.m24 != null ? <>, after {fmtMg(data.m24)} in 2024</> : null}. Pick any other matchup and the state, its counties and its districts rerun.</>}
+        stats={[
+          { k: "Rating", v: rt.label, color: rt.text ?? rt.color, sub: <>{last(p.d)} against {last(p.r)}</> },
+          { k: "Projected margin", v: fmtMg(sv[0]), tone: dWin ? "d" : "r", sub: "leaned" },
+          { k: `${W} carries it`, v: fmtPct(pW), tone: dWin ? "d" : "r", sub: "of simulations" },
+          ...(data.m24 != null ? [{ k: "In 2024", v: fmtMg(data.m24), tone: (data.m24 <= 0 ? "d" : "r") as "d" | "r", sub: "the last result" }] : []),
+        ]} />
 
       <div className="s28-pick" role="group" aria-label="Pick any matchup">
         <label><span>Democrat</span><select value={pd} onChange={(e) => pick(e.target.value, every.rows[`${e.target.value}|${pr}`] ? pr : (every.R.find((r) => every.rows[`${e.target.value}|${r}`]) ?? pr))}>{every.D.map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
@@ -122,30 +118,10 @@ export default function State28({ data, pairs, prim, distRes: dr0, every }: { da
             </div>
             <span className="h28-closest">{data.counties.length} counties · hover any one for its vote</span>
           </div>
-          <div className="s28-paper">
-            <svg ref={ctySvg} viewBox={vb} role="img" aria-label={`${data.name} 2028 forecast by county`} className="sk-map-extrude" data-sk-nohatch="" data-sk-noring="">
-              <InkDefs id="st28" scale={sc} />
-              <g className="s28-cty sk-map-flip" key={`${mode}|${sel}`}>
-                {data.counties.map((c) => <path key={c.f} d={c.d} fill={cFill(c.f)} style={{ "--d": cDel[c.f] } as CSSProperties} className={hov?.f === c.f || lit === c.f ? "hov" : lit ? "fade" : undefined} onMouseMove={(e) => setHov({ f: c.f, x: e.clientX, y: e.clientY })} />)}
-              </g>
-              <path className="s28-tex" d={data.outline} fill="url(#st28-pen)" aria-hidden="true" />
-              <InkOutline id="st28" shapes={[["ol", data.outline]]} width={3.4} scale={sc} delays={{ ol: "0.15s" }} />
-              <Lift id="st28" d={upC ? data.counties.find((c) => c.f === upC)?.d ?? null : null} fill={upC ? cFill(upC) : "none"} scale={sc} />
-            </svg>
-          </div>
-          <Tip at={hov && hc && hn ? { x: hov.x, y: hov.y } : null}>
-            {hc && hn ? <CountyTip name={hn.n} st={data.st} D={hc.D} R={hc.R} O={hn.o} d={p.d} r={p.r} m={hc.m} m24={hn.m24} /> : null}
-          </Tip>
-          {mode === "m" ? (
-            <div className="s28-wash" aria-label="County margins">
-              <span className="end">{last(p.d)}</span>
-              {[4, 3, 2, 1, 0].map((i) => <span key={"d" + i} className="sw" style={{ background: WASH_D[i] }} title={`${last(p.d)} by ${WASH_CUTS[i]}${i < 4 ? ` to ${WASH_CUTS[i + 1]}` : " or more"}`}><b>{steps.d[i]}</b></span>)}
-              <span className="sw" style={{ background: WASH_T }} title="Within a point"><b>{steps.t}</b></span>
-              {[0, 1, 2, 3, 4].map((i) => <span key={"r" + i} className="sw" style={{ background: WASH_R[i] }} title={`${last(p.r)} by ${WASH_CUTS[i]}${i < 4 ? ` to ${WASH_CUTS[i + 1]}` : " or more"}`}><b>{steps.r[i]}</b></span>)}
-              <span className="end">{last(p.r)}</span>
-              <em>counties in each shade, pale for close and deep for safe</em>
-            </div>
-          ) : <div className="s28-key"><span>Bluer than 2024</span><i className="sh" /><span>Redder than 2024</span></div>}
+          <CountyBoard shapes={data.counties} viewBox={vb} shift={mode === "s"} animKey={`${mode}|${sel}`} lit={lit} focus={big[0]?.f} focusLabel={big[0] ? `${big[0].n}, the most votes` : undefined}
+            label={`${data.name} 2028 forecast by county`}
+            margin={(f) => { const r = res.cty.get(f); const c = data.counties.find((q) => q.f === f); if (!r || !c) return null; return mode === "s" ? (c.m24 != null ? r.m - c.m24 : null) : r.m; }}
+            tip={(f) => { const r = res.cty.get(f); const c = data.counties.find((q) => q.f === f); if (!r || !c) return null; return { title: `${c.n}, ${data.st}`, rows: [[last(p.d), `${fmtInt(r.D)} · ${((r.D / r.t) * 100).toFixed(1)}%`], [last(p.r), `${fmtInt(r.R)} · ${((r.R / r.t) * 100).toFixed(1)}%`], ["Margin", fmtMargin(r.m)], ...(c.m24 != null ? [["In 2024", fmtMargin(c.m24)] as [string, string], ["Change", `${r.m - c.m24 < 0 ? "D" : "R"} ${Math.abs(r.m - c.m24).toFixed(1)}`] as [string, string]] : []), ["Votes", fmtInt(r.t)]] }; }} />
           {data.dists.length ? (
             <div className="s28-dists">
               {data.dists.map((d) => { const v = distRes[p.id]?.[d.k]; if (!v) return null; const r = RATE[rateOf(v[0])]; return <div key={d.k}><b>{d.k}</b><span style={{ background: r.color, color: r.ink }}>{r.label}</span><em>{fmtMg(v[0])} · {d.ev} vote</em></div>; })}

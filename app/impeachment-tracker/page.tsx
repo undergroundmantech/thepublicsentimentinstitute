@@ -13,6 +13,8 @@ import "./impeach.css";
 import AdUnit from "@/app/components/AdUnit";
 import StayConnected from "@/app/components/StayConnected";
 import HireBand from "@/app/components/HireBand";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
+import CrRail from "@/app/components/cr/CrRail";
 
 // Dec 7 2026: the Impeachment Tracker. Rebuilt every hour so the countdown stays current between updates.
 export const revalidate = 3600;
@@ -67,18 +69,22 @@ export default function ImpeachmentTrackerPage() {
         datasetLd({ name: "On Point Politics Impeachment Tracker", description: `Projected vote of all 435 House members and 100 senators on impeaching and removing President Trump, with recorded votes, statements and confidence for each. House ${HY} to ${435 - HY}; Senate ${T.C} to ${T.A}.`, path: "/impeachment-tracker", modified: UPDATED, keywords: ["impeachment", "Senate", "House of Representatives", "whip count", "Donald Trump"], measured: ["Projected impeachment vote by member", "Projected conviction vote by senator", "Confidence tier", "Recorded votes on forced impeachment resolutions"] }),
       )} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/polls">Polls</Link><span className="sep">/</span><span aria-current="page">Impeachment Tracker</span></nav>
+      <CrHero world="capitol" pose="gavel" crumbs={[["Home", "/"], ["Trackers", "/trackers"], ["Impeachment Tracker"]]}
+        eyebrow={days > 0 ? `Projected impeachment · ${days} ${days === 1 ? "day" : "days"} until the new Congress` : `Projected impeachment · new Congress sworn in ${day(SWORN_IN, false)}`}
+        title={<>Impeachment <Hi>Tracker</Hi></>}
+        lede="Would a Democratic House impeach President Trump a third time, and would the Senate remove him? Every one of the 435 House members and 100 senators who sit in January, and how we project each would vote."
+        meta={<><span>Updated <b>{day(UPDATED, false)}</b></span><span>New Congress <b>{day(SWORN_IN, false)}</b></span><span><b>535</b> members, one call each</span></>}
+        stats={[
+          { k: "House to impeach", v: HY, sub: `${H_NEED} needed · ${435 - HY} against`, tone: "vio" },
+          { k: "Senate to convict", v: T.C, sub: `${NEED} needed · ${T.firmC} on record`, tone: "vio" },
+          { k: "Senate to acquit", v: T.A, sub: `${T.firmA} on record`, tone: "gold" },
+          { k: "Short of removal", v: T.short, sub: "votes on our count", tone: "ink" },
+        ]}
+        actions={[{ href: "#it-ch-h", label: "See the Senate, seat by seat", primary: true }, { href: "/impeachment-tracker/cabinet", label: "The Cabinet Tracker" }, { href: "/majority-tracker", label: "Majority Tracker" }]} />
+      <CrRail items={[["#it-ch-h", "Senate"], ["#it-house-h", "Process"], ["#it-hs-h", "House"], ["#it-news-h", "Latest"], ["#it-fence-h", "Swing votes"], ["#it-all", "Every senator"], ["#it-faq-h", "Explained"]]} />
 
-      <header className="mt-show">
+      <section className="mt-show mt-duel" aria-label="The projected Senate vote">
         <div className="mt-show-bg" aria-hidden="true" />
-        <div className="mt-show-top">
-          <span className="mt-live"><i />Projected impeachment</span>
-          <span className="mt-when">{days > 0 ? <><b>{days}</b> {days === 1 ? "day" : "days"} until the new Congress · {day(SWORN_IN, false)}</> : <>New Congress sworn in · {day(SWORN_IN, false)}</>}</span>
-        </div>
-        <h1 className="mt-title">Impeachment <em>Tracker</em></h1>
-        <p className="mt-sub">Would a Democratic House impeach President Trump a third time, and would the Senate remove him? Every one of the 435 House members and 100 senators who sit in January, and how we project each would vote.</p>
-        <p className="it-hchip"><span>House</span><b className="mt-c-S">{HY}</b> to impeach · <b className="mt-c-V">{435 - HY}</b> against · {H_NEED} needed<span>Senate</span>{T.C} to convict · {NEED} needed</p>
-        <p className="it-hchip"><span>New</span><Link href="/impeachment-tracker/cabinet">The Cabinet Tracker: Hegseth, RFK Jr. and every other official →</Link></p>
         <div className="mt-ring">
           {(["C", "A"] as const).map((k) => (
             <div key={k} className={`mt-fighter p-${k === "C" ? "S" : "V"}${k === "A" && T.C < NEED ? " lead" : ""}${k === "C" && T.C >= NEED ? " lead" : ""}`}>
@@ -90,7 +96,7 @@ export default function ImpeachmentTrackerPage() {
           ))}
           <div className="mt-vs" aria-hidden="true"><span>VS</span><em>{NEED} to convict</em></div>
         </div>
-      </header>
+      </section>
 
       <aside className="mt-note" role="note">
         <b>No articles have passed. This is our projection.</b>

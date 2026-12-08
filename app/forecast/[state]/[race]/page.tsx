@@ -18,7 +18,6 @@ import SectionNav from "@/app/components/opp/SectionNav";
 import { STORY_CSS, ShareBars, TrendChart, ModelPath, SecTitle, phraseFor } from "@/app/components/opp/RaceStory";
 import StageHero from "@/app/components/opp/StageHero";
 import { raceHero } from "@/app/components/opp/heroOdds";
-import Ambient from "@/app/components/opp/Ambient";
 import PollTrail from "@/app/components/opp/PollTrail";
 import { Pointy } from "@/app/components/home/Mascot";
 import { raceLd, raceMeta } from "../../seo";
@@ -175,14 +174,9 @@ export default async function Page({ params }: { params: Promise<{ state: string
   const evSlug = r.office !== "house" ? (STATE_NAME[r.st] ?? "").toLowerCase().replace(/[^a-z]+/g, "-") : "";
   return (
     <div className="opp fc-xl fx fx-dark">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span>
-        <Link href={`/forecast?office=${r.office}`}>{r.office === "senate" ? "Senate" : r.office === "governor" ? "Governor" : "House"}</Link><span className="sep">/</span><span>{STATE_NAME[r.st] ?? r.st}{r.office === "house" ? ` ${r.district}` : ""}</span>
-      </nav>
       <ForecastNav />
       <JsonLd data={raceLd(r)} />
       <style>{STORY_CSS}</style>
-      <Ambient />
       <StageHero
         eyebrow={`2026 forecast · ${officeTitle}`}
         title={Math.abs(m) >= 99

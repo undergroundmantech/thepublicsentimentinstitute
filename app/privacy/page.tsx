@@ -14,7 +14,6 @@ const EMAIL = "pollster@onpointpolitics.us";
 export default function Page() {
   return (
     <div className="opp an">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Privacy policy</span></nav>
       <article className="an-art">
         <header className="ph">
           <div className="eye g">Legal</div>

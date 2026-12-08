@@ -44,7 +44,9 @@ export default function AverageStudio({ daily, polls, seriesA, seriesB, marginLa
   const [W, setW] = useState(900);
   useEffect(() => { const el = wrap.current; if (!el) return; const ro = new ResizeObserver(() => setW(Math.max(320, el.clientWidth))); ro.observe(el); setW(Math.max(320, el.clientWidth)); return () => ro.disconnect(); }, []);
 
-  const H = height, L = 46, R = W < 560 ? 64 : 118, T = 16, B = 30;
+  // the right gutter holds the end label: the number, then the series name. It is sized from the longer name so no label is cut.
+  const endLen = Math.max(seriesA.label.length, seriesB.label.length);
+  const H = height, L = 46, R = W < 560 ? 64 : Math.max(118, Math.ceil(12 + 40 + 6 + endLen * 6.9 + 8)), T = 16, B = 30;
   const lastT = daily.length ? daily[daily.length - 1].t : Date.now();
   const rd = RANGES.find((r) => r.k === range)!.d;
   const minT = Math.max(daily.length ? daily[0].t : lastT - 30 * DAY, lastT - rd * DAY);
@@ -157,7 +159,7 @@ export default function AverageStudio({ daily, polls, seriesA, seriesB, marginLa
               {[["a", last.a, seriesA], ["b", last.b, seriesB]].map(([k, v, s]) => {
                 const yy = y(v as number), other = y((k === "a" ? last.b : last.a));
                 const dy = Math.abs(yy - other) < 18 ? (yy < other ? -8 : 10) : 0;
-                return <g key={k as string}><circle cx={x(last.t)} cy={yy} r="5" fill={(s as Side).color} /><text x={W - R + 12} y={yy + 5 + dy} className="stu-endl" fill={(s as Side).color}>{(v as number).toFixed(1)}<tspan className="stu-ax" dx="6">{(s as Side).label}</tspan></text></g>;
+                return <g key={k as string}><circle cx={x(last.t)} cy={yy} r="5" fill={(s as Side).color} /><text x={W - R + 12} y={yy + 5 + dy} className="stu-endl" fill={(s as Side).color}>{(v as number).toFixed(1)}{W < 560 ? null : <tspan className="stu-ax" dx="6">{(s as Side).label}</tspan>}</text></g>;
               })}
             </g>
           )) : null}

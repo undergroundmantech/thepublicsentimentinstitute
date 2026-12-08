@@ -806,10 +806,6 @@ export default function EarlyVoteDesk({ initialScope = "US", lede, after }: { in
       <style>{CSS + ELECTORATE_CSS + DASH_CSS + ADJ_CSS + PACE_CSS}</style>
 
       <div className="ev-shell">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link><span className="sep">/</span><Link href="/maps">Maps</Link><span className="sep">/</span>
-          {national ? <span>Early vote</span> : <><button className="ev-link ev-crumbstate" onClick={() => setScope("US")}>Early vote</button><span className="sep">/</span><span>{STATE_NAME[scope] ?? scope}</span></>}
-        </nav>
         <header className="ph ev-ph">
           <div className="eye g">{national ? "Nationwide early vote" : "Early vote by county"}</div>
           <h1>{national ? <>2026 early vote <em>tracker</em></> : <>{STATE_NAME[scope] ?? scope} early vote <em>tracker</em></>}</h1>

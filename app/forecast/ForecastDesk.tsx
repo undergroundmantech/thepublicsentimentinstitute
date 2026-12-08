@@ -153,9 +153,6 @@ function DeskHeader({ model, office, dbRows, embedded }: { model: Model | null; 
   }
   return (
     <>
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><span>Forecast</span>
-      </nav>
       <header className="ph">
         <div className="eye g">2026 forecast</div>
         <h1>{h1}</h1>

@@ -44,7 +44,6 @@ export default function BallotMeasuresMapPage() {
     <div className="opp">
       <JsonLd data={graph(pageLd({ name: "2026 Ballot Measures Map", description: desc, path: PATH, modified: d.meta.updated }),
         crumbsLd([["Home", "/"], ["Maps", "/maps"], ["Ballot measures", PATH]]))} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/maps">Maps</Link><span className="sep">/</span><span>Ballot measures</span></nav>
       <header className="ph">
         <div className="eye g">November 3, 2026</div>
         <h1>Ballot measures <em>map</em></h1>

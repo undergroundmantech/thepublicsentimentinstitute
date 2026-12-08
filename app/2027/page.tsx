@@ -10,6 +10,7 @@ import "@/onpoint-sketchbook/styles/sketchbook.css";
 import "@/app/2028/h28.css";
 import "./g27.css";
 import AdUnit from "@/app/components/AdUnit";
+import { SandwichHero, ScrollFilm } from "@/app/onpoint/ui/Scroll";
 
 export const metadata: Metadata = seo({
   title: "2027 governor forecast: Kentucky, Mississippi and Louisiana",
@@ -20,16 +21,16 @@ export const metadata: Metadata = seo({
 
 export default function Gov27() {
   const all = STATES.map((s) => stateModel(s.code));
+  const m27 = Object.fromEntries(all.map((S) => [S.code, S.pairs[0]?.margin ?? S.margin]));
   return (
     <main className="h28-page g27">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span><span aria-current="page">2027 governors</span></nav>
-      <header className="h28-board g27-board g27-hub">
-        <div className="h28-board-top"><p className="h28-count"><i />Three races · November 2, 2027 · Louisiana's runoff November 20</p></div>
-        <div className="g27-mid">
-          <h1 className="h28-h1">The <em>2027</em> governors</h1>
-          <p className="g27-inc">Kentucky's open seat after Andy Beshear, Mississippi's open seat after Tate Reeves, and Jeff Landry in Louisiana. The first races of the 2028 cycle, modeled from the primaries to the counties.</p>
-        </div>
-      </header>
+      <SandwichHero word="2027" kicker="On Point Politics · The 2027 governors" source="governor" modelLabel="On Point 2027 model" margins={m27}
+        lede="Kentucky's open seat after Andy Beshear, Mississippi's open seat after Tate Reeves, and Jeff Landry in Louisiana. The first races of the 2028 cycle, modeled from the primaries to the counties."
+        cta={{ href: `/2027/${all[0].slug}`, text: `Open ${all[0].name}` }} />
+      <ScrollFilm title="Three races. One model." kicker="The 2027 governors · November 2, 2027" label="The 2027 governor forecast map" source="governor" modelLabel="On Point 2027 model" margins={m27}
+        hrefs={Object.fromEntries(all.map((S) => [S.code, `/2027/${S.slug}`]))}
+        captions={["Start with every county and parish.", "Roll them up to three states.", "Run each one 20,000 times."]}
+        tally={{ D: all.filter((S) => S.pR < 0.5).length, R: all.filter((S) => S.pR >= 0.5).length, note: "races each party is favored in, of three" }} />
       <div className="g27-cards">
         {all.map((S) => { const top = S.pairs[0]; const g = stateData(S.code); const [x, y, w, h] = g.box as number[]; const pd = Math.max(w, h) * 0.06; const rt = RATE[rateOf(top?.margin ?? S.margin)]; return (
           <Link key={S.code} href={`/2027/${S.slug}`} className="s28-card g27-card">

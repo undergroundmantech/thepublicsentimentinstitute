@@ -104,7 +104,6 @@ export default function TermsPage() {
         @media (max-width: 600px) { .tc .tc-body { padding-left: 18px; } }
       `}</style>
 
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Privacy policy and terms</span></nav>
       <header className="ph">
         <div className="eye g">Legal</div>
         <h1>Privacy policy and <em>terms</em></h1>

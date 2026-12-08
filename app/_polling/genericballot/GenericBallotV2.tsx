@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "@/app/components/Link";
-import { Pointy } from "@/app/components/home/Mascot";
 import MultiCandidateChart from "@/app/components/MultiCandidateChart";
 import { pollHref } from "@/app/polls/registry";
 import {
@@ -14,6 +13,9 @@ import { type MapRow } from "@/app/_polling/lib/StateRaceMap";
 import PollRoom from "@/app/_polling/lib/PollRoom";
 import { BOARD_GROUPS, boardGroupOf, buildBoard, type BoardGroup } from "@/app/_polling/lib/boardData";
 import "@/app/_polling/lib/whiteboard.css";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
+import CrRail from "@/app/components/cr/CrRail";
+import { NumberTicker } from "@/app/components/magicui/number-ticker";
 import AverageStudio, { WeightBars } from "@/app/components/opp/AverageStudio";
 import { RECENCY_HALF_LIFE_DAYS } from "@/app/_polling/lib/buildDailyModel";
 import { R_LEAN_ESTIMATES } from "@/app/_polling/lib/aggregates";
@@ -414,19 +416,11 @@ export default function PollingAveragesPage({ initialId, forecast, initialBuilt 
     return (
       <div className="opp pa">
         <style>{CSS}</style>
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link><span className="sep">/</span><Link href="/polls">Polls</Link><span className="sep">/</span><span>Full board</span>
-        </nav>
-        <header className="ph">
-          <div className="eye g">Polling averages</div>
-          <h1>The full <em>board</em></h1>
-          <p className="lede">Every average On Point Politics tracks, with its latest reading and trend. Open any tile for the interactive chart, what moves it and every poll.</p>
-          <div className="pmeta">
-            <span><b>{CATALOG.length}</b> averages</span>
-            <span>Weighted by recency, sample size, voter screen and pollster grade</span>
-            <button type="button" className="btn sm" onClick={() => setView("focus")}>Back to {shortLabel(item)}</button>
-          </div>
-        </header>
+        <CrHero crumbs={[["Home", "/"], ["Polls", "/polls"], ["Full board"]]} eyebrow="Polling averages" title={<>The full <Hi>board</Hi></>} pose="clipboard"
+          lede="Every average On Point Politics tracks, with its latest reading and trend. Open any tile for the interactive chart, what moves it and every poll."
+          stats={[{ k: "Averages on the board", v: CATALOG.length, tone: "gold", sub: "weighted by recency, sample, voter screen and grade" }]}>
+          <div className="op-ph__acts"><button type="button" className="op-pillbtn op-pillbtn--line" onClick={() => setView("focus")}>Back to {shortLabel(item)}</button></div>
+        </CrHero>
         {GROUPS.map((g) => {
           const items = CATALOG.filter((c) => c.group === g);
           return (
@@ -471,18 +465,49 @@ export default function PollingAveragesPage({ initialId, forecast, initialBuilt 
   return (
     <div className="opp pa pa2 wbtheme">
       <style>{CSS}</style>
-      <nav className="crumbs wb-crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/polls">Polls</Link><span className="sep">/</span>
-        <Link href={GROUP_HREF[item.group] ?? "/polls"}>{GROUP_TITLE[item.group] ?? item.group}</Link><span className="sep">/</span><span>{words.crumb}</span>
-      </nav>
-      {/* the whiteboard room: the way into every average, with this average written below the line */}
-      <PollRoom groups={roomGroups} group={boardGroup} onGroup={(g) => setBoardGroup(g as BoardGroup)} items={board.items[boardGroup]} allItems={board.all}
-        activeId={id} onPick={(aid) => { const c = CATALOG.find((x) => x.id === aid); if (!c) return; if (c.group !== group) setGroup(c.group); pickAgg(aid); }}
-        mapRows={boardOffice ? board.maps[boardGroup as "senate" | "governor" | "house"] : []} office={boardOffice}
-        onMapPick={boardGroup === "house" ? () => {} : undefined} notes={boardGroup !== "house"}
-        listTitle={boardGroup === "house" ? "Every polled district" : boardGroup === "national" ? "National averages" : boardGroup === "archive" ? "Past races" : boardGroup === "2028" ? "2028 primaries and matchups" : "Every race"}
-        active={h2hDef && hLatest ? { title: shortLabel(item), value: h2hDef.fmtMargin(hLatest.net), color: leadColor, polls: totalPolls } : { title: shortLabel(item), value: "", color: "", polls: totalPolls }}
-        tray={<>
+      <CrHero crumbs={[["Home", "/"], ["Polls", "/polls"], [GROUP_TITLE[item.group] ?? item.group, GROUP_HREF[item.group] ?? "/polls"], [words.crumb]]}
+        eyebrow={words.eyebrow}
+        title={<>{words.h1} <Hi>average</Hi></>}
+        lede={lede}
+        meta={<>
+          {updated && <span>Updated <b>{fmtIso(updated)}</b></span>}
+          {sampleFilter !== "all" && <span className="pill pa-flt">{SAMPLE_OPTS.find((o) => o.val === sampleFilter)?.full} only</span>}
+          {fc ? <Link className="pa-fc" href={fc.href}>Forecast <b>{fmtM(fc.m, fc.ind)}</b> · open the race</Link> : null}
+          {h2hDef && <a className="pa-fc" href={`/api/polls/${h2hDef.id}`}>Public JSON</a>}
+        </>}
+        stats={h2hDef && hLatest ? [
+          { k: h2hDef.seriesA.label, v: hLatest.a, d: 1, suffix: h2hDef.unit === "%" ? "%" : undefined, color: h2hDef.seriesA.color, sub: h2hDef.seriesA.party },
+          { k: h2hDef.seriesB.label, v: hLatest.b, d: 1, suffix: h2hDef.unit === "%" ? "%" : undefined, color: h2hDef.seriesB.color, sub: h2hDef.seriesB.party },
+          { k: h2hDef.marginLabel, v: h2hDef.fmtMargin(hLatest.net), color: leadColor, sub: change30 != null ? `${signed(change30)} in 30 days` : undefined },
+          { k: "Polls in the average", v: totalPolls, tone: "ink", sub: `${pollsterCount} pollsters` },
+        ] : isMulti && multiDef && builtMulti?.latest ? [
+          ...multiDef.series.map((sr, i) => ({ sr, v: builtMulti.latest![i] })).filter((x) => Number.isFinite(x.v)).sort((x, y) => y.v - x.v).slice(0, 3).map((x) => ({ k: x.sr.label, v: x.v, d: 1, suffix: "%", color: x.sr.color })),
+          { k: "Polls in the average", v: totalPolls, tone: "ink" as const, sub: `${pollsterCount} pollsters` },
+        ] : [{ k: "Polls in the average", v: totalPolls, tone: "ink" as const, sub: `${pollsterCount} pollsters` }]}
+        pose={h2hDef && hLatest ? undefined : "clipboard"}
+        side={h2hDef && hLatest ? (
+          <div className="pa-hero-r">
+            <div className="pa-duel">
+              <div className="pa-side" style={{ "--c": h2hDef.seriesA.color } as React.CSSProperties}><span>{h2hDef.seriesA.label}</span><b><NumberTicker value={hLatest.a} decimalPlaces={1} /></b></div>
+              <div className="pa-mid"><span>{h2hDef.marginLabel}</span><b style={{ color: leadColor }}>{h2hDef.fmtMargin(hLatest.net)}</b></div>
+              <div className="pa-side r" style={{ "--c": h2hDef.seriesB.color } as React.CSSProperties}><span>{h2hDef.seriesB.label}</span><b><NumberTicker value={hLatest.b} decimalPlaces={1} /></b></div>
+            </div>
+            <div className="pa-tug" aria-hidden="true"><i style={{ width: `${(hLatest.a / Math.max(1, hLatest.a + hLatest.b)) * 100}%`, background: h2hDef.seriesA.color }} /><s style={{ background: h2hDef.seriesB.color }} /><em /></div>
+            <div className="pa-stream" aria-label="The newest polls, newest on the right">
+              <span className="eye">Newest {Math.min(30, h2hPolls.length)} polls</span>
+              <div className="pa-px">
+                {[...h2hPolls].sort((x, y) => x.t - y.t).slice(-30).map((q, k, arr) => (
+                  <i key={`${q.pollster}-${q.t}-${k}`} title={`${q.pollster}, ${fmtDay(q.t)}: ${h2hDef.fmtMargin(q.margin)}`}
+                    className={k === arr.length - 1 ? "new" : ""}
+                    style={{ background: q.margin >= 0 ? h2hDef.seriesA.color : h2hDef.seriesB.color, opacity: 0.35 + Math.min(1, Math.abs(q.margin) / 10) * 0.65, animationDelay: `${k * 0.03}s` }} />
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : undefined} />
+      <CrRail label="This average" items={[["#pa-chart", "The chart"], ["#pa-polls", "Every poll"], ["#pa-method", "Method"], ["#pa-board", "Find another average"]]} />
+      <div className="pa-filters" role="group" aria-label="Chart and table filters">
+
           <span className="eye">Voter sample</span>
           <div className="seg" role="group" aria-label="Filter polls by sample type">
             {SAMPLE_OPTS.map((o) => {
@@ -497,47 +522,11 @@ export default function PollingAveragesPage({ initialId, forecast, initialBuilt 
             })}
           </div>
           <button type="button" className="btn sm" onClick={() => setView("board")}>Every average at once</button>
-        </>}>
+      </div>
 
-      <header className="pa-hero">
-        <Pointy className="cam-pa" pose="point" prop="chart" size={104} look={-1} flip />
-        <div className="pa-hero-l">
-          <div className="eye g">{words.eyebrow}</div>
-          <h1>{words.h1} <em>average</em></h1>
-          <p className="lede">{lede}</p>
-          <div className="pa-hero-meta">
-            <span><b>{totalPolls}</b> polls</span><span><b>{pollsterCount}</b> pollsters</span>
-            {updated && <span>Updated <b>{fmtIso(updated)}</b></span>}
-            {change30 != null && <span>30 days <b style={{ color: change30 >= 0 ? h2hDef?.seriesA.color : h2hDef?.seriesB.color }}>{signed(change30)}</b></span>}
-            {sampleFilter !== "all" && <span className="pill pa-flt">{SAMPLE_OPTS.find((o) => o.val === sampleFilter)?.full} only</span>}
-            {fc ? <Link className="pa-fc" href={fc.href}>Forecast <b>{fmtM(fc.m, fc.ind)}</b> · open the race</Link> : null}
-            {h2hDef && <a className="btn sm" href={`/api/polls/${h2hDef.id}`}>Public JSON</a>}
-          </div>
-        </div>
-        {h2hDef && hLatest ? (
-          <div className="pa-hero-r">
-            <div className="pa-duel">
-              <div className="pa-side" style={{ "--c": h2hDef.seriesA.color } as React.CSSProperties}><span>{h2hDef.seriesA.label}</span><b>{hLatest.a.toFixed(1)}</b></div>
-              <div className="pa-mid"><span>{h2hDef.marginLabel}</span><b style={{ color: leadColor }}>{h2hDef.fmtMargin(hLatest.net)}</b></div>
-              <div className="pa-side r" style={{ "--c": h2hDef.seriesB.color } as React.CSSProperties}><span>{h2hDef.seriesB.label}</span><b>{hLatest.b.toFixed(1)}</b></div>
-            </div>
-            <div className="pa-tug" aria-hidden="true"><i style={{ width: `${(hLatest.a / Math.max(1, hLatest.a + hLatest.b)) * 100}%`, background: h2hDef.seriesA.color }} /><s style={{ background: h2hDef.seriesB.color }} /><em /></div>
-            <div className="pa-stream" aria-label="The newest polls, newest on the right">
-              <span className="eye">Newest {Math.min(30, h2hPolls.length)} polls</span>
-              <div className="pa-px">
-                {[...h2hPolls].sort((x, y) => x.t - y.t).slice(-30).map((q, k, arr) => (
-                  <i key={`${q.pollster}-${q.t}-${k}`} title={`${q.pollster}, ${fmtDay(q.t)}: ${h2hDef.fmtMargin(q.margin)}`}
-                    className={k === arr.length - 1 ? "new" : ""}
-                    style={{ background: q.margin >= 0 ? h2hDef.seriesA.color : h2hDef.seriesB.color, opacity: 0.35 + Math.min(1, Math.abs(q.margin) / 10) * 0.65, animationDelay: `${k * 0.03}s` }} />
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : null}
-      </header>
 
       {/* the studio: one interactive chart, the average itself */}
-      <section className="card pa-studio">
+      <section className="card pa-studio op-anchor" id="pa-chart">
         <div className="card-b">
           {loadingH2H ? (
             <div className="empty" role="status">Loading the average.</div>
@@ -564,7 +553,7 @@ export default function PollingAveragesPage({ initialId, forecast, initialBuilt 
             </section>
           ) : null}
 
-          <section className="card">
+          <section className="card op-anchor" id="pa-polls">
             <div className="card-h">
               <h3>All polls</h3><span className="eye">{visCount} of {totalPolls}</span>
               <div className="pa-tools">
@@ -677,11 +666,11 @@ export default function PollingAveragesPage({ initialId, forecast, initialBuilt 
               <>
                 <div className="stat">
                   <div className="k">{h2hDef.seriesA.label}{h2hDef.seriesA.party ? `, ${h2hDef.seriesA.party}` : ""}</div>
-                  <div className="v mono-n" style={{ color: h2hDef.seriesA.color }}>{hLatest.a.toFixed(1)}{h2hDef.unit === "%" ? "%" : ""}</div>
+                  <div className="v mono-n" style={{ color: h2hDef.seriesA.color }}><NumberTicker value={hLatest.a} decimalPlaces={1} />{h2hDef.unit === "%" ? "%" : ""}</div>
                 </div>
                 <div className="stat">
                   <div className="k">{h2hDef.seriesB.label}{h2hDef.seriesB.party ? `, ${h2hDef.seriesB.party}` : ""}</div>
-                  <div className="v mono-n" style={{ color: h2hDef.seriesB.color }}>{hLatest.b.toFixed(1)}{h2hDef.unit === "%" ? "%" : ""}</div>
+                  <div className="v mono-n" style={{ color: h2hDef.seriesB.color }}><NumberTicker value={hLatest.b} decimalPlaces={1} />{h2hDef.unit === "%" ? "%" : ""}</div>
                 </div>
                 <div className="stat">
                   <div className="k">{h2hDef.marginLabel}</div>
@@ -704,7 +693,7 @@ export default function PollingAveragesPage({ initialId, forecast, initialBuilt 
             )}
             <div className="stat">
               <div className="k">The numbers</div>
-              <div className="kv"><span>Polls in the average</span><span>{totalPolls}</span></div>
+              <div className="kv"><span>Polls in the average</span><span><NumberTicker value={totalPolls} /></span></div>
               <div className="kv"><span>Pollsters</span><span>{pollsterCount}</span></div>
               {newestT != null && <div className="kv"><span>Newest poll</span><span>{fmtDay(newestT)}</span></div>}
               {change30 != null && <div className="kv"><span>Change, 30 days</span><span>{signed(change30)}</span></div>}
@@ -722,13 +711,21 @@ export default function PollingAveragesPage({ initialId, forecast, initialBuilt 
             </div>
           )}
 
-          <div className="callout">
+          <div className="callout op-anchor" id="pa-method">
             <div className="eye">Methodology</div>
             The On Point average is a robust LOWESS fit through every public poll, rebuilt for every day: each poll is weighted by recency with a {RECENCY_HALF_LIFE_DAYS} day half life, sample size, voter screen and pollster grade, a local line is fit through time and read at the day itself, and three bisquare robustness passes weigh down polls far from the rest. Rasmussen Reports and ActiVote are left out, and the measured lean of Trafalgar and InsiderAdvantage, to the right, and Impact Research, to the left, is taken off their polls in the average while the tables show them as published. On Point Polling polls are fielded by On Point Polling. <Link href="/on-point-polling/methodology" style={{ textDecoration: "underline" }}>How the average works</Link>.
           </div>
         </aside>
       </div>
-      </PollRoom>
+      <section className="op-sec op-anchor" id="pa-board">
+        <div className="op-sec-h"><div><p className="op-kicker">The Polling Desk</p><h2 className="op-display">Find <em>another average</em></h2></div><p>Every average we keep, by office and by state. Pick one and this page redraws around it.</p></div>
+        <PollRoom groups={roomGroups} group={boardGroup} onGroup={(g) => setBoardGroup(g as BoardGroup)} items={board.items[boardGroup]} allItems={board.all}
+        activeId={id} onPick={(aid) => { const c = CATALOG.find((x) => x.id === aid); if (!c) return; if (c.group !== group) setGroup(c.group); pickAgg(aid); }}
+        mapRows={boardOffice ? board.maps[boardGroup as "senate" | "governor" | "house"] : []} office={boardOffice}
+        onMapPick={boardGroup === "house" ? () => {} : undefined} notes={boardGroup !== "house"}
+        listTitle={boardGroup === "house" ? "Every polled district" : boardGroup === "national" ? "National averages" : boardGroup === "archive" ? "Past races" : boardGroup === "2028" ? "2028 primaries and matchups" : "Every race"}
+        active={null} />
+      </section>
     </div>
   );
 }

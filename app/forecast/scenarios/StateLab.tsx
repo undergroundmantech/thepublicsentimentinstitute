@@ -63,7 +63,6 @@ export default function StateLab({ tool, base, crumbs = false, bootSearch }: { t
 
   const head = (
     <header className="sl-head">
-      {crumbs ? <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href={base}>{tool === "counties" ? "What if" : "Swingometer"}</Link><span className="sep">/</span><span>Within a state</span></nav> : null}
       <div className="eye g">{tool === "counties" ? "County what if" : "Swingometer inside a state"} · {idx ? `${idx.races.length} statewide races` : "Senate and governor"}</div>
       <h1>{tool === "counties" ? <>What if <em>these counties move?</em></> : <>Move the voters, <em>county by county</em></>}</h1>
       <p className="lede">{tool === "counties"

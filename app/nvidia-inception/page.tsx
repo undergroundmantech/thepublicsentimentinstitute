@@ -33,7 +33,6 @@ export default function NvidiaInception() {
           { "@type": "ListItem", position: 2, name: "On Point Polling", item: `${SITE.url}/on-point-polling` },
           { "@type": "ListItem", position: 3, name: "NVIDIA Inception Program", item: url }] },
       ] }} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span><span>NVIDIA Inception Program</span></nav>
 
       <header className="nvi-hero">
         <div>

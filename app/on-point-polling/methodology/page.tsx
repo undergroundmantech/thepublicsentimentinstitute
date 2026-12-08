@@ -25,7 +25,6 @@ const CRITERIA: [string, string, string[]][] = [
 export default function Page() {
   return (
     <div className="opp">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span><span>Methodology</span></nav>
       <header className="ph">
         <div className="eye g">Methodology</div>
         <h1>How the numbers are <em>weighted</em></h1>

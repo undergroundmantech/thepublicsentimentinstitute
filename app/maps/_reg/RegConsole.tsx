@@ -210,7 +210,6 @@ export default function RegConsole({ page, initial }: { page: "voter" | "party";
   return (
     <section className="evc rg" aria-labelledby="rg-h">
       <Ambient tint="#b9a4ff" />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/maps">Maps</Link><span className="sep">/</span>{scope === "US" ? <span>{page === "party" ? "Party registration" : "Voter registration"}</span> : <><button className="evc-crumb" onClick={() => go("US")}>{page === "party" ? "Party registration" : "Voter registration"}</button><span className="sep">/</span><span>{S?.name ?? scope}</span></>}</nav>
       <header className="evc-head">
         <Pointy className="cam-hero cam-ev pty-side" pose="idle" prop="clipboard" size={112} look={-1} flip say={<>{page === "party" ? "Blue rolls, red rolls, and a lot of voters who pick neither." : "Every registered voter, from each state's own rolls."}</>} />
         <div>

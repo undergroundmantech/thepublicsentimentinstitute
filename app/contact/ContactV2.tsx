@@ -100,7 +100,6 @@ export default function ContactPage() {
   return (
     <div className="opp ct">
       <style>{CSS}</style>
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Contact</span></nav>
       <header className="ph">
         <div className="eye g">On Point Polling</div>
         <h1>Request a <em>proposal</em></h1>

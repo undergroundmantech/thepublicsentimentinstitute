@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "@/app/components/Link";
 import { seo } from "@/app/lib/seo";
 import { STATES, bySlug, last, mg, pc, stateModel } from "../data27";
 import { Field, Matchups, Others } from "../Parts27";
@@ -39,7 +38,6 @@ export default async function State27({ params }: { params: Promise<{ st: string
     : { R: S.R.map((c) => ({ name: c.name, win: c.win, party: c.party })), D: S.D.map((c) => ({ name: c.name, win: c.win, party: c.party })) };
   return (
     <main className="h28-page g27">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span><Link href="/2027">2027 governors</Link><span className="sep">/</span><span aria-current="page">{s.name}</span></nav>
       <StateView name={s.name} code={s.code} general={S.meta.general} incumbent={S.meta.incumbent} outline={geo.outline} box={geo.box as [number, number, number, number]} counties={counties} pairs={pairs} spread={(S.p90 - S.p10) / 2} prim={prim} unit={unit} />
       <div className="g27-two one">
         <section className="s28-card g27-how">

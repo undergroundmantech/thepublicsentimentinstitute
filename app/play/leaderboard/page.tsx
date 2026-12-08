@@ -9,7 +9,6 @@ export const metadata: Metadata = seo({ title: "Campaign 2028 weekly leaderboard
 export default function Page() {
   return (
     <div className="opp lb-page">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/play">Campaign 2028</Link><span className="sep">/</span><span>Leaderboard</span></nav>
       <header className="ph"><div className="eye g">Campaign 2028</div><h1>This week&apos;s <em>leaderboard</em></h1><p className="lede">Win a race, then put your name on the board from the results screen. Every board starts fresh on Monday.</p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}><a className="btn g" href="/play">Play Campaign 2028</a><a className="btn" href="/play?daily=1">Today&apos;s daily challenge</a></div></header>
       <LeaderBoard />

@@ -37,7 +37,6 @@ export default function FinalForecastPage() {
 
   return (
     <div className="opp acc">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span><span>Final 2026 forecast</span></nav>
       <ForecastNav />
 
       <header className="acc-hero">

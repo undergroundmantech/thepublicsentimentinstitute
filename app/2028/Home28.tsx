@@ -149,7 +149,7 @@ export default function Home28({ pairs, nom, prim, ev, days, a24, names }: { pai
               <div><span className="h28-party">Democrat</span><b className="h28-nm">{p.d}</b><span className="h28-ev"><b key={p.id} className="h28-slam">{p.evMap}</b> electoral votes</span><span className="h28-sub">{fmtPct(p.pD)} to win · {Math.round(p.evD)} in the average simulation</span></div>
             </div>
             <div className="h28-mid">
-              <h1 className="h28-h1">The <em>2028</em> forecast</h1>
+              <h2 className="h28-h1">The <em>2028</em> forecast</h2>
               <div className="h28-kpis">
                 <span><em>Popular vote</em><b className={p.nat < 0 ? "d" : "r"}>{fmtMg(p.nat)}</b></span>
                 <span><em>Tipping point</em><b><Link href={slug(p.tip)}>{STATE_NAME[p.tip] ?? p.tip}</Link></b></span>
@@ -164,7 +164,7 @@ export default function Home28({ pairs, nom, prim, ev, days, a24, names }: { pai
         ) : (
           <div className="h28-face-off prim">
             <div className="h28-mid wide">
-              <h1 className="h28-h1">The <em>2028</em> {tab === "D" ? "Democratic" : "Republican"} primary</h1>
+              <h2 className="h28-h1">The <em>2028</em> {tab === "D" ? "Democratic" : "Republican"} primary</h2>
               <p>Chance of the nomination, with the whole field on every state&apos;s ballot and every county forecast</p>
             </div>
             <div className="h28-leaders">

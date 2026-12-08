@@ -1,15 +1,9 @@
-'use client';
-// <Pointy pose="idle" />  <Pointy pose="idle" run />  <Pointy pose="wave-hello" wave />
-// Poses shipped in /public/sketchbook/pointy: idle, think, point-pointer, sit-ballot, wave-hello
-import { useEffect, useRef } from 'react';
+// <Pointy pose="idle" />  The sketchbook Pointy now renders the 3D character, the same renders the rest of the
+// site uses (/media/pointy), so there is one Pointy everywhere. The old pose names still work.
+const MAP = { idle: 'idle', think: 'think', 'point-pointer': 'pointr', 'sit-ballot': 'sit', 'wave-hello': 'wave' } as const;
 
-export default function Pointy({ pose = 'idle', run = false, wave = false, size = 220, className = '' }:
-  { pose?: 'idle' | 'think' | 'point-pointer' | 'sit-ballot' | 'wave-hello'; run?: boolean; wave?: boolean; size?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    let alive = true;
-    import('../js/sketchbook.js').then(m => { if (alive && ref.current) { m.default.init({ base: '/sketchbook' }); m.default.pointy(ref.current, { pose, run, wave }); } });
-    return () => { alive = false; };
-  }, [pose, run, wave]);
-  return <div ref={ref} className={className} style={{ width: size, aspectRatio: '380 / 480' }} role="img" aria-label="Pointy, the On Point mascot" />;
+export default function Pointy({ pose = 'idle', size = 220, className = '' }:
+  { pose?: keyof typeof MAP; run?: boolean; wave?: boolean; size?: number; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/media/pointy/${MAP[pose]}.webp`} width={size} height={size} className={className} alt="Pointy, the On Point mascot" loading="lazy" decoding="async" />;
 }

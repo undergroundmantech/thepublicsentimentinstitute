@@ -12,7 +12,6 @@ import { useRouter } from "next/navigation";
 import { RATE, RATING_LABEL, rating, ratingPill, STATE_NAME, type Rating } from "@/app/lib/opp";
 import USLegisMap, { type USChamber } from "@/app/components/opp/USLegisMap";
 import SpendingTracker, { SPENDING_CSS } from "./Spending";
-import Ambient from "@/app/components/opp/Ambient";
 import SeatBars from "./SeatBars";
 import "./console.css";
 
@@ -246,8 +245,6 @@ export default function ForecastConsole({ data, initial, initialOffice }: { data
 
   return (
     <section className="fcx" aria-labelledby="fcx-h">
-      <Ambient />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Forecast</span></nav>
       <header className="fcx-head">
           <Pointy key={layer} className="fcx-pty pty-side" pose={layer === "measures" ? "think" : "point"} prop="none" size={92} look={-1} flip cap
             say={closest[0] ? <>Closest {layer === "legis" ? "chamber" : layer === "measures" ? "measure" : "race"}: <b>{closest[0].name}</b>, <span className={closest[0].cls === "r" || closest[0].cls === "no" ? "r" : "d"}>{closest[0].val}</span></> : undefined} />

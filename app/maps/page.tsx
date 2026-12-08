@@ -166,11 +166,6 @@ export default function Page() {
   return (
     <div className="opp mm">
       <style>{CSS}</style>
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span className="sep">/</span>
-        <span>Maps</span>
-      </nav>
 
       <header className="ph mm-head">
         <div>

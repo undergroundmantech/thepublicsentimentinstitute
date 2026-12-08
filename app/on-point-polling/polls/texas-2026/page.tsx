@@ -153,10 +153,6 @@ export default function Page() {
   return (
     <div className="opp txp">
       <JsonLd data={ld} />
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span>
-        <Link href="/on-point-polling/polls">Polls</Link><span className="sep">/</span><span>Texas 2026</span>
-      </nav>
       <header className="ph">
         <div className="eye g">On Point Polling · Texas poll</div>
         <h1>Texas poll: Talarico leads Paxton as Abbott <em>holds on</em></h1>

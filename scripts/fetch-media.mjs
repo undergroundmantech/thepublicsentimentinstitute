@@ -10,14 +10,14 @@ const done = (msg) => { console.log(`fetch-media: ${msg}`); process.exit(0); };
 
 let man;
 try { man = JSON.parse(readFileSync(join(root, "scripts/media-manifest.json"), "utf8")); } catch { done("no manifest, nothing to do"); }
-const want = (man.files ?? []).filter((f) => /^public\/media\/[\w./-]+\.mp4$/.test(f) && !f.includes(".."));
+const want = (man.files ?? []).filter((f) => /^public\/media\/[\w./-]+\.(mp4|webm)$/.test(f) && !f.includes(".."));
 const missing = want.filter((f) => { try { return !(existsSync(join(root, f)) && statSync(join(root, f)).size > 10000); } catch { return true; } });
 if (!missing.length) done(`${want.length} films already here`);
 if (!man.bundle?.url) done("no bundle address, posters stand in");
 
 try {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 60000);
+  const timer = setTimeout(() => ctl.abort(), 120000);
   const res = await fetch(man.bundle.url, { signal: ctl.signal });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const tar = Buffer.from(await res.arrayBuffer());

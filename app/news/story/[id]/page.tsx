@@ -31,7 +31,6 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
       <RumpleDefs />
       <div className="nwp np-storyp">
       <div className="np-fold np-sheet">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/news">News</Link><span className="sep">/</span><span>{CATS.find((c) => c.k === s.cat)?.l}</span></nav>
       <article>
         <header className="nw-st-h">
           <div className="eye gold">Neutral summary · {fd(s.date)}</div>

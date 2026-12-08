@@ -12,7 +12,6 @@ import "../../legislatures.css";
 import { STORY_CSS, ShareBars, SecTitle, phraseFor } from "@/app/components/opp/RaceStory";
 import StageHero from "@/app/components/opp/StageHero";
 import { chamberHero } from "@/app/components/opp/heroOdds";
-import Ambient from "@/app/components/opp/Ambient";
 import SectionNav from "@/app/components/opp/SectionNav";
 import { FX_CSS } from "@/app/components/opp/fxCss";
 import { RATE } from "@/app/lib/opp";
@@ -88,14 +87,9 @@ export default async function Page({ params }: { params: Promise<{ st: string; c
 
   return (
     <div className="opp sl fc-xl fx fx-dark">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span>
-        <Link href="/forecast/legislatures">State legislatures</Link><span className="sep">/</span><span>{c.name}</span>
-      </nav>
       <ForecastNav />
       <JsonLd data={chamberLd(c)} />
       <style>{STORY_CSS}</style>
-      <Ambient />
       <StageHero
         eyebrow={`2026 state legislature · ${c.name}`}
         title={phrase

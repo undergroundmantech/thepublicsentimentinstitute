@@ -31,7 +31,6 @@ export default function Page() {
   for (const p of PRIMARIES_2028) entries.push({ href: hrefOf2028(p.id), title: p.title, sub: "Every candidate", kind: "Polling averages", keys: `${p.title} 2028 primary`.toLowerCase() });
   return (
     <div className="opp">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Search</span></nav>
       <header className="ph">
         <div className="eye g">Search</div>
         <h1>Find a <em>race</em></h1>

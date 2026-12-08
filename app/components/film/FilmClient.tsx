@@ -86,18 +86,10 @@ export default function FilmClient({ map, pings }: { map: ReactNode; pings: [str
 
   return (
     <div className="pf" ref={root}>
-      {/* ---------- open ---------- */}
-      <header className="pf-open">
-        <p className="pf-eye">On Point Polling presents</p>
-        <h1><span><i>Every number</i></span><span><i>has a <b>life.</b></i></span></h1>
-        <p className="pf-lede">This is the one a poll lives between your question and our call. Scroll to run it.</p>
-        <div className="pf-cue" aria-hidden="true"><i /><span>Scroll</span></div>
-      </header>
-
       {/* ---------- scene 1: the question ---------- */}
-      <section className="pf-sc" data-s="1" aria-label="Scene one: the question">
+      <section className="pf-sc" id="scene-1" data-s="1" aria-label="Scene one: the question">
         <div className="pf-stage">
-          <p className="pf-k"><b>Scene 01</b>The question</p>
+          <p className="pf-k"><i className="pf-node" aria-hidden="true">1</i><b>Scene 01 of 05</b>The question</p>
           <h2 className="pf-h">It starts with <b>one question.</b></h2>
           <div className="pf-card">
             <span className="pf-qnum">Q1 · National · registered voters</span>
@@ -110,9 +102,9 @@ export default function FilmClient({ map, pings }: { map: ReactNode; pings: [str
       </section>
 
       {/* ---------- scene 2: the field ---------- */}
-      <section className="pf-sc" data-s="2" aria-label="Scene two: the field">
+      <section className="pf-sc" id="scene-2" data-s="2" aria-label="Scene two: the field">
         <div className="pf-stage">
-          <p className="pf-k"><b>Scene 02</b>The field</p>
+          <p className="pf-k"><i className="pf-node" aria-hidden="true">2</i><b>Scene 02 of 05</b>The field</p>
           <h2 className="pf-h">Texted to voters <b>on the file.</b></h2>
           <div className="pf-map" aria-hidden="true">
             {map}
@@ -130,9 +122,9 @@ export default function FilmClient({ map, pings }: { map: ReactNode; pings: [str
       </section>
 
       {/* ---------- scene 3: the weight ---------- */}
-      <section className="pf-sc" data-s="3" aria-label="Scene three: the weighting">
+      <section className="pf-sc" id="scene-3" data-s="3" aria-label="Scene three: the weighting">
         <div className="pf-stage">
-          <p className="pf-k"><b>Scene 03</b>The weight</p>
+          <p className="pf-k"><i className="pf-node" aria-hidden="true">3</i><b>Scene 03 of 05</b>The weight</p>
           <h2 className="pf-h">Raked until it <b>matches the electorate.</b></h2>
           <div className="pf-w">
             {ROWS.map(([label, target], i) => (
@@ -148,9 +140,9 @@ export default function FilmClient({ map, pings }: { map: ReactNode; pings: [str
       </section>
 
       {/* ---------- scene 4: the crosstabs ---------- */}
-      <section className="pf-sc" data-s="4" aria-label="Scene four: the crosstabs">
+      <section className="pf-sc" id="scene-4" data-s="4" aria-label="Scene four: the crosstabs">
         <div className="pf-stage">
-          <p className="pf-k"><b>Scene 04</b>The crosstabs</p>
+          <p className="pf-k"><i className="pf-node" aria-hidden="true">4</i><b>Scene 04 of 05</b>The crosstabs</p>
           <h2 className="pf-h">Every cut, <b>on the record.</b></h2>
           <table className="pf-t">
             <thead><tr><th scope="col">Group</th><th scope="col">Approve</th><th scope="col">Disapprove</th><th scope="col">Net</th></tr></thead>
@@ -167,9 +159,9 @@ export default function FilmClient({ map, pings }: { map: ReactNode; pings: [str
       </section>
 
       {/* ---------- scene 5: the call ---------- */}
-      <section className="pf-sc" data-s="5" aria-label="Scene five: the call">
+      <section className="pf-sc" id="scene-5" data-s="5" aria-label="Scene five: the call">
         <div className="pf-stage">
-          <p className="pf-k"><b>Scene 05</b>The call</p>
+          <p className="pf-k"><i className="pf-node" aria-hidden="true">5</i><b>Scene 05 of 05</b>The call</p>
           <h2 className="pf-h">Then the count <b>grades it.</b></h2>
           <div className="pf-call">
             <div className="us"><span>Our final national poll</span><b>D +<em ref={call}>13.1</em></b></div>
@@ -186,7 +178,7 @@ export default function FilmClient({ map, pings }: { map: ReactNode; pings: [str
       </section>
 
       {/* ---------- close ---------- */}
-      <footer className="pf-end">
+      <footer className="pf-end" id="your-turn">
         <p className="pf-eye">Your turn</p>
         <h2>Run this film on <b>your race.</b></h2>
         <p className="pf-lede">Send the decision you are facing and a written proposal comes back the same business day. Fielding takes 48 to 72 hours.</p>

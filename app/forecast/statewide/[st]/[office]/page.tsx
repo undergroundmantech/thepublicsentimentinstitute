@@ -14,7 +14,6 @@ import OutcomeHist from "@/app/components/opp/OutcomeHist";
 import { FX_CSS } from "@/app/components/opp/fxCss";
 import StageHero from "@/app/components/opp/StageHero";
 import { statewideHero } from "@/app/components/opp/heroOdds";
-import Ambient from "@/app/components/opp/Ambient";
 import PollTrail from "@/app/components/opp/PollTrail";
 import type { CountyPath } from "@/app/components/home/countyGeo";
 import { dbHref, getDownballot, getDownballotCounties, type CountyRow, type DBRace } from "../../data";
@@ -52,7 +51,6 @@ export default async function Page({ params }: { params: Promise<{ st: string; o
     const who = r.uncontested === "D" ? r.dem : r.gop;
     return (
       <div className="opp fc-xl">
-        <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast/statewide">Statewide offices</Link><span className="sep">/</span><span>{title}</span></nav>
         <header className="ph"><div className="eye g">2026 forecast</div><h1>{title} <em>forecast</em></h1>
           <p className="lede">{who} runs without a {r.uncontested === "D" ? "Republican" : "Democratic"} opponent, so the race is not modeled.{r.note ? ` ${r.note}` : ""}</p>
           <div className="pmeta"><span className={`pill ${r.uncontested === "D" ? "d" : "r"}`}>Uncontested</span><span>Updated <b>{updated}</b></span></div>
@@ -110,14 +108,9 @@ export default async function Page({ params }: { params: Promise<{ st: string; o
 
   return (
     <div className="opp fc-xl fx fx-dark">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span>
-        <Link href="/forecast/statewide">Statewide offices</Link><span className="sep">/</span><span>{title}</span>
-      </nav>
       <ForecastNav />
       <JsonLd data={dbLd(r)} />
       <style>{STORY_CSS}</style>
-      <Ambient />
       <StageHero
         eyebrow={`2026 forecast · ${title}`}
         title={phraseFor(leadWin)

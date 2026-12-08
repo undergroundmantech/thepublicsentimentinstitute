@@ -394,7 +394,6 @@ ${segs.join("")}<rect x="${mx - 1.5}" y="${barY - 8}" width="3" height="${barH +
   return (
     <div className="opp emk">
       <ForecastNav />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/maps">Maps</Link><span className="sep">/</span><span>Map maker</span></nav>
       <header className="emk-head">
         <Pointy className="cam-hero cam-top pty-side" pose="point" prop="pointer" size={96} look={-1} flip say={<>Paint the map, then press Studio to record it full screen.</>} />
         <div>

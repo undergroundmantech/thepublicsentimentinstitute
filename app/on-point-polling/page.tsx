@@ -66,7 +66,6 @@ export default function OnPointPolling() {
 
   return (
     <div className="opp sv acc oph">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>On Point Polling</span></nav>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [
         { "@type": "ProfessionalService", "@id": SVC_ID, name: "On Point Polling", url: URL, email: CONTACT,
           logo: `${SITE.url}/brand/on-point-polling-color.svg`, image: `${URL}/opengraph-image.jpg`, parentOrganization: { "@id": ORG_ID },

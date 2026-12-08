@@ -12,7 +12,6 @@ export default function Page() {
   const E = entries();
   return (
     <div className="opp">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/2028">2028</Link><span className="sep">/</span><span>What moved</span></nav>
       <header className="ph"><div className="eye g">Every week</div><h1>What <em>moved</em></h1><p className="lede">Each week the 2028 forecast is rebuilt. Here is what changed, state by state, and the reasons, in plain language.</p></header>
       <div style={{ maxWidth: 1000, margin: "0 auto", display: "grid", gap: 28 }}>
         {E.length ? <Entry e={E[0]} /> : <p>The first week is on its way.</p>}

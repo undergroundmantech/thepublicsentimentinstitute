@@ -245,9 +245,6 @@ export default function Page() {
   return (
     <div className="opp">
       <style>{CSS}</style>
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span><span>Changelog</span>
-      </nav>
       <ForecastNav />
       <header className="ph">
         <div className="eye g">Forecast changelog</div>

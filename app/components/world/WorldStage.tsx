@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { WORLDS, type WorldKey } from "./media";
+import { WORLDS, phoneCopy, type WorldKey } from "./media";
 import "./world.css";
 
 // One world ground. Poster first, always. The loop is fetched only when the stage is near the screen, the reader
@@ -33,7 +33,10 @@ export default function WorldStage({ world, className = "", eager = false }: { w
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="ws-poster" src={W.poster} alt="" width={W.w} height={W.h} loading={eager ? "eager" : "lazy"} decoding="async" />
       {W.video && on ? (
-        <video ref={vid} className="ws-video" src={W.video} muted loop playsInline autoPlay preload="auto" onPlaying={() => setLive(true)} onError={() => setLive(false)} />
+        <video ref={vid} className="ws-video" muted loop playsInline autoPlay preload="auto" onPlaying={() => setLive(true)} onError={() => setLive(false)}>
+          <source src={W.video} media="(min-width: 768px)" type="video/mp4" />
+          <source src={phoneCopy(W.video)} type="video/mp4" />
+        </video>
       ) : null}
     </div>
   );

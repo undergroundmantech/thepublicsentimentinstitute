@@ -25,7 +25,6 @@ const net = (d: number, r: number) => (d === r ? "Even" : d > r ? `D +${d - r}` 
 export default function Page() {
   return (
     <div className="opp">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span><Link href="/on-point-polling/polls">Polls</Link><span className="sep">/</span><span>National 2026</span></nav>
       <header className="ph">
         <div className="eye g">On Point Polling · Survey toplines</div>
         <h1>The 2026 national <em>poll</em></h1>

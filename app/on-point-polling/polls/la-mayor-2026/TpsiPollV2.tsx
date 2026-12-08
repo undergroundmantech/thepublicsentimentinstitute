@@ -1528,7 +1528,6 @@ export default function TPSIPollDashboard() {
   return (
     <div className="opp tps">
       <style>{CSS}</style>
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span><Link href="/on-point-polling/polls">Polls</Link><span className="sep">/</span><span>{poll.tab}</span></nav>
 
       <div className="reports" role="tablist" aria-label="Field reports">
         {POLLS.map(p => (

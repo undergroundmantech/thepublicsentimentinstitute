@@ -78,10 +78,6 @@ export default function Page() {
   return (
     <div className="opp ohp">
       <JsonLd data={ld} />
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span>
-        <Link href="/on-point-polling/polls">Polls</Link><span className="sep">/</span><span>Ohio 2026</span>
-      </nav>
       <header className="ph">
         <div className="eye g">On Point Polling · Ohio poll</div>
         <h1>Ohio poll: Democrats lead both races as early voters <em>bank their edge</em></h1>

@@ -39,9 +39,6 @@ export default function LegislaturesPage() {
 
   return (
     <div className="opp sl sl-wide fc-wide">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span><span>State legislatures</span>
-      </nav>
       <ForecastNav />
       <JsonLd data={legislaturesLd()} />
       <header className="ph">

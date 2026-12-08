@@ -94,10 +94,6 @@ export default async function Page({ params }: { params: Promise<{ st: string; s
 
   return (
     <div className="opp bm fc-xl fx fx-dark">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span>
-        <Link href="/forecast/measures">Ballot measures</Link><span className="sep">/</span><span>{state} {m.label}</span>
-      </nav>
       <ForecastNav />
       <JsonLd data={measureLd(m)} />
       <style>{STORY_CSS}</style>

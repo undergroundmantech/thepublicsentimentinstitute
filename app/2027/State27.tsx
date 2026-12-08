@@ -4,13 +4,13 @@
 // the hovered county lifting off the page, 100 simulated elections, the margin's range, the biggest counties and the
 // primaries. The geometry is the 2028 forecast's own; every county carries the 2027 model's margin for each matchup.
 import { useMemo, useRef, useState, type CSSProperties } from "react";
-import Pointy from "@/onpoint-sketchbook/react/Pointy";
-import { InkDefs, InkOutline, Lift, Slab3D, WASH_CUTS, WASH_D, WASH_R, WASH_T, sweepDelays, useBoil, useInView, usePxScale, washColor, washInk, washStep } from "@/onpoint-sketchbook/react/SketchMap";
-import Link from "@/app/components/Link";
+import { useBoil, useInView, washColor, washInk } from "@/onpoint-sketchbook/react/SketchMap";
 import Toon from "@/app/majority-tracker/Toon";
-import { fmtMg, fmtPct, last, shiftColor } from "@/app/2028/lib";
-import { CountyTip, Tip } from "@/app/2028/Tips28";
+import { fmtMg, fmtPct, last } from "@/app/2028/lib";
 import { RATE, rateOf } from "@/app/2028/rate28";
+import CrHero from "@/app/components/cr/CrHero";
+import { CountyBoard } from "@/app/onpoint/ui/CountyMap";
+import { fmtInt, fmtMargin } from "@/app/onpoint/lib/ratings";
 
 export type C27 = { f: string; n: string; d: string; votes: number; m24: number | null; m: Record<string, number> };
 export type P27 = { id: string; r: string; d: string; p: number; pR: number; margin: number };
@@ -34,8 +34,6 @@ export default function State27({ name, code, general, incumbent, outline, box, 
   const big = useMemo(() => [...counties].sort((a, b) => b.votes - a.votes).slice(0, 8), [counties]);
   const mapBox = useRef<HTMLElement>(null);
   const go = useInView(mapBox); useBoil(mapBox);
-  const cShapes = useMemo(() => counties.map((c) => [c.f, c.d] as [string, string]), [counties]);
-  const cDel = useMemo(() => sweepDelays(cShapes, 1.1), [cShapes]);
 
   const [x, y, w, h] = box; const pad = Math.max(w, h) * 0.06;
   const vb = `${x - pad} ${y - pad} ${w + 2 * pad} ${h + 2 * pad}`;
@@ -44,28 +42,20 @@ export default function State27({ name, code, general, incumbent, outline, box, 
   const lo = p.margin - spread, hi = p.margin + spread;
   const dSh = res.D / res.T, rSh = res.R / res.T;
   const nD = Math.round((1 - p.pR) * 100);
-  const hc = hov ? res.cty.get(hov.f) : null, hn = hov ? counties.find((c) => c.f === hov.f) : null;
   const S = 25, pos = (m: number) => Math.max(0, Math.min(100, ((m + S) / (2 * S)) * 100));
-  const ctySvg = useRef<SVGSVGElement>(null);
-  const sc = usePxScale(ctySvg, vb);
-  const cFill = (f: string) => { const c = counties.find((q) => q.f === f); const r = res.cty.get(f); if (!c || !r) return "none"; return mode === "s" ? (c.m24 != null ? shiftColor(r.m - c.m24, 16) : "#d8d3c8") : washColor(r.m); };
-  const steps = useMemo(() => { const n = { d: [0, 0, 0, 0, 0], r: [0, 0, 0, 0, 0], t: 0 }; for (const c of counties) { const m = res.cty.get(c.f)?.m ?? 0; const k = washStep(m); if (k === 0) n.t++; else (m < 0 ? n.d : n.r)[k - 1]++; } return n; }, [counties, res]);
-  const upC = hov?.f ?? lit;
   const plural = unit === "Parish" ? "parishes" : "counties";
 
   return (
     <div className="s28">
-      <header className="s28-hero">
-        <div className="s28-hero-t">
-          <p className="s28-eye"><Link href="/2027">The 2027 governors</Link> · {general}</p>
-          <h1>{name}</h1>
-          <div className="s28-rate"><span key={p.id} className="s28-stamp" style={{ color: rt.text ?? rt.color }}>{rt.label}</span><b key={p.id + "m"} className="h28-slam">{fmtMg(p.margin)}</b><em>{W} wins in {fmtPct(pW)} of runs · {incumbent}</em></div>
-        </div>
-        <div className="s28-slab-wrap">
-          <Slab3D d={outline} viewBox={vb} fill={rt.color} />
-          <Pointy pose="point-pointer" size={128} className="s28-pointy" />
-        </div>
-      </header>
+      <CrHero
+        eyebrow={<>The 2027 governors · {general}</>}
+        title={name}
+        lede={<>{incumbent}. {W} wins in {fmtPct(pW)} of runs against {L}. Pick any other pairing and every {unit === "Parish" ? "parish" : "county"} reruns.</>}
+        stats={[
+          { k: "Rating", v: rt.label, color: rt.text ?? rt.color, sub: <>{last(p.d)} against {last(p.r)}</> },
+          { k: "Projected margin", v: fmtMg(p.margin), tone: p.margin <= 0 ? "d" : "r", sub: "leaned" },
+          { k: `${W} wins`, v: fmtPct(pW), tone: p.margin <= 0 ? "d" : "r", sub: "of runs" },
+        ]} />
 
       <div className="s28-mu" role="group" aria-label="Matchup">
         {pairs.map((q) => <button key={q.id} type="button" aria-pressed={q.id === sel} className={q.id === sel ? "on" : ""} onClick={() => setSel(q.id)}>{last(q.d)} v {last(q.r)}<em>{fmtPct(q.p)}</em></button>)}
@@ -96,31 +86,10 @@ export default function State27({ name, code, general, incumbent, outline, box, 
             </div>
             <span className="h28-closest">{counties.length} {plural} · hover any one for its vote</span>
           </div>
-          <div className="s28-paper">
-            <span className="sk-tape tl" aria-hidden="true" /><span className="sk-tape br" aria-hidden="true" />
-            <svg ref={ctySvg} viewBox={vb} role="img" aria-label={`${name} 2027 governor forecast by ${unit.toLowerCase()}`} className="sk-map-extrude" data-sk-nohatch="" data-sk-noring="">
-              <InkDefs id={`g27${code}`} scale={sc} />
-              <g className="s28-cty sk-map-flip" key={`${mode}|${sel}`}>
-                {counties.map((c) => <path key={c.f} d={c.d} fill={cFill(c.f)} style={{ "--d": cDel[c.f] } as CSSProperties} className={hov?.f === c.f || lit === c.f ? "hov" : lit ? "fade" : undefined} onMouseMove={(e) => setHov({ f: c.f, x: e.clientX, y: e.clientY })} />)}
-              </g>
-              <path className="s28-tex" d={outline} fill={`url(#g27${code}-pen)`} aria-hidden="true" />
-              <InkOutline id={`g27${code}`} shapes={[["ol", outline]]} width={3.4} scale={sc} delays={{ ol: "0.15s" }} />
-              <Lift id={`g27${code}`} d={upC ? counties.find((c) => c.f === upC)?.d ?? null : null} fill={upC ? cFill(upC) : "none"} scale={sc} />
-            </svg>
-          </div>
-          <Tip at={hov && hc && hn ? { x: hov.x, y: hov.y } : null}>
-            {hc && hn ? <CountyTip name={hn.n} st={code} D={hc.D} R={hc.R} O={0} d={p.d} r={p.r} m={hc.m} m24={hn.m24} /> : null}
-          </Tip>
-          {mode === "m" ? (
-            <div className="s28-wash" aria-label={`${unit} margins`}>
-              <span className="end">{last(p.d)}</span>
-              {[4, 3, 2, 1, 0].map((i) => <span key={"d" + i} className="sw" style={{ background: WASH_D[i] }} title={`${last(p.d)} by ${WASH_CUTS[i]}${i < 4 ? ` to ${WASH_CUTS[i + 1]}` : " or more"}`}><b>{steps.d[i]}</b></span>)}
-              <span className="sw" style={{ background: WASH_T }} title="Within a point"><b>{steps.t}</b></span>
-              {[0, 1, 2, 3, 4].map((i) => <span key={"r" + i} className="sw" style={{ background: WASH_R[i] }} title={`${last(p.r)} by ${WASH_CUTS[i]}${i < 4 ? ` to ${WASH_CUTS[i + 1]}` : " or more"}`}><b>{steps.r[i]}</b></span>)}
-              <span className="end">{last(p.r)}</span>
-              <em>{plural} in each shade, pale for close and deep for safe</em>
-            </div>
-          ) : <div className="s28-key"><span>Bluer than 2024</span><i className="sh" /><span>Redder than 2024</span></div>}
+          <CountyBoard shapes={counties} viewBox={vb} shift={mode === "s"} animKey={`${mode}|${sel}`} lit={lit} focus={big[0]?.f} focusLabel={big[0] ? `${big[0].n}, the most votes` : undefined}
+            label={`${name} 2027 governor forecast by ${unit.toLowerCase()}`} unit={plural}
+            margin={(f) => { const r = res.cty.get(f); const c = counties.find((q) => q.f === f); if (!r || !c) return null; return mode === "s" ? (c.m24 != null ? r.m - c.m24 : null) : r.m; }}
+            tip={(f) => { const r = res.cty.get(f); const c = counties.find((q) => q.f === f); if (!r || !c) return null; return { title: `${c.n}, ${code}`, rows: [[last(p.d), `${fmtInt(r.D)} · ${((r.D / r.t) * 100).toFixed(1)}%`], [last(p.r), `${fmtInt(r.R)} · ${((r.R / r.t) * 100).toFixed(1)}%`], ["Margin", fmtMargin(r.m)], ...(c.m24 != null ? [["In 2024", fmtMargin(c.m24)] as [string, string]] : []), ["Votes", fmtInt(r.t)]] }; }} />
         </section>
 
         <aside className="s28-side">

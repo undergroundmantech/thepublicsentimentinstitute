@@ -23,7 +23,6 @@ export default function AxMethod() {
   ];
   return (
     <div className="opp ax ax-meth">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/accountability">Accountability Index</Link><span className="sep">/</span><span>How it works</span></nav>
       <header className="ax-head"><div>
         <div className="eye gold">Accountability Index · method</div>
         <h1>How the index <em>is built.</em></h1>

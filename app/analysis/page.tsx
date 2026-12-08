@@ -16,7 +16,6 @@ export default function Page() {
     <div className="opp an">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "On Point Politics analysis", url: `${SITE.url}/analysis`, publisher: { "@id": ORG_ID },
         hasPart: ARTICLES.map((a) => ({ "@type": "Article", headline: a.title, url: `${SITE.url}/analysis/${a.slug}`, datePublished: a.published })) }} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Analysis</span></nav>
       <header className="ph">
         <div className="eye g">The analysis desk</div>
         <h1>Elections, <em>explained with our own numbers</em></h1>

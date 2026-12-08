@@ -9,6 +9,7 @@ import { getPrimSummary, top } from "../server";
 import { fmtPct } from "../lib";
 import "../h28.css";
 import PlayCta from "@/app/2028/PlayCta";
+import FieldStack from "@/app/2028/FieldStack";
 
 const DESC = "The 2028 Democratic and Republican primary forecast: every candidate's chance at the nomination, who leads every state from the early states to June, and every county. Take any candidate out and the race reruns.";
 export const metadata: Metadata = seo({
@@ -33,6 +34,10 @@ export default function Primaries28() {
         { "@type": "FAQPage", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       )} />
       <Prim28 sum={sum} />
+      <section className="op-sec" aria-label="The front of the field">
+        <div className="op-sec-h"><div><p className="op-kicker">The front of the field</p><h2 className="op-display">The likeliest <em>nominees today</em></h2></div></div>
+        <FieldStack />
+      </section>
       <PlayCta title="Win the nomination yourself" note="Debates, endorsements, delegates and a contested convention, Iowa to June, on these same numbers." />
       <AdUnit />
       <section className="h28-read" aria-labelledby="p28-read">

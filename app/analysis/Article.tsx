@@ -21,7 +21,6 @@ export default function Article({ a, children, sources }: { a: ArticleMeta; chil
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", "@id": `${SITE.url}/analysis/${a.slug}#article`, headline: a.title, description: a.dek,
         url: `${SITE.url}/analysis/${a.slug}`, datePublished: `${a.published}T08:00:00-05:00`, dateModified: `${a.modified}T08:00:00-05:00`,
         author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID }, articleSection: "Analysis", image: `${SITE.url}/opengraph-image.png` }} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/analysis">Analysis</Link><span className="sep">/</span><span>{a.tag}</span></nav>
       <article className="an-art">
         <header className="ph">
           <div className="eye g">Analysis · {a.tag}</div>

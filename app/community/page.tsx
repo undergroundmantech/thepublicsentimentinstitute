@@ -19,7 +19,6 @@ const PLACES = [
 export default function Page() {
   return (
     <div className="opp">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Community</span></nav>
       <header className="ph">
         <div className="eye g">The On Point community</div>
         <h1>Make the call <em>yourself</em></h1>

@@ -8,6 +8,8 @@ import { ARCHIVE_2026, NIGHT_2026, buildAggregate, rMinusD, type AggregateDef } 
 import { ACCURACY_2026 } from "@/app/_polling/lib/ratings2026";
 import { STATE_NAME } from "@/app/lib/opp";
 import "../../2028/p2028.css";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
+import CrRail from "@/app/components/cr/CrRail";
 
 // Nov 24 2026: the 2026 polling averages, archived. Every Senate and governor average and the national averages, read on
 // Election Day from the polls that ended by November 3, under the 2026 ratings (aggregates.ts ARCHIVE_2026), next to the
@@ -77,14 +79,20 @@ export default function Page() {
         crumbsLd([["Home", "/"], ["Polls", "/polls"], ["2026 archive", "/polls/archive/2026"]]),
         pageLd({ name: "2026 polling averages archive", description: DESC, path: "/polls/archive/2026", modified: "2026-11-24", about: "Polling averages" }),
       )} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/polls">Polls</Link><span className="sep">/</span><span aria-current="page">2026 archive</span></nav>
-      <header className="ph">
-        <div className="eye g">Polling averages archive · 2026 midterms</div>
-        <h1>The 2026 averages, <em>rerated</em></h1>
-        <p className="lede">Every 2026 Senate and governor polling average, read on Election Day from the polls that ended by November 3, rerun under the 2026 pollster ratings: the 2026 grades, the 2026 Gold Standard at the top weight and the November 24 partisan corrections. Next to each is the average as it stood on the night and the result.</p>
-      </header>
+      <CrHero pose="book" crumbs={[["Home", "/"], ["Polls", "/polls"], ["2026 archive"]]}
+        eyebrow="Polling averages archive · 2026 midterms"
+        title={<>The 2026 averages, <Hi>rerated</Hi></>}
+        lede={<>Every 2026 Senate and governor polling average, read on Election Day from the polls that ended by November 3, rerun under the 2026 pollster ratings: the 2026 grades, the 2026 Gold Standard at the top weight and the November 24 partisan corrections. Next to each is the average as it stood on the night and the result.</>}
+        stats={[
+          { k: "Average miss, rerated", v: A.mae, d: 1, suffix: " pts", tone: "gold", sub: `${A.n} races with a result` },
+          { k: "Average miss, on the night", v: B.mae, d: 1, suffix: " pts", tone: "ink", sub: "the averages as published" },
+          { k: "Winner right, rerated", v: A.right, suffix: ` of ${A.n}`, tone: "good", sub: `on the night: ${B.right} of ${B.n}` },
+          { k: "Lean, rerated", v: missTxt(A.bias), tone: "vio", sub: `on the night: ${missTxt(B.bias)}` },
+        ]}
+        actions={[{ href: "/polls/ratings", label: "The 2026 pollster ratings", primary: true }, { href: "/accuracy", label: "The accuracy report" }]} />
+      <CrRail label="The archive" items={[["#ar-how", "How they did"], ["#ar-nat", "National"], ["#ar-races", "Race by race"], ["#ar-method", "Method"]]} />
 
-      <section className="card">
+      <section className="card op-anchor" id="ar-how">
         <div className="card-h"><h3>How the averages did</h3><span className="eye" style={{ marginLeft: "auto" }}>{A.n} races with a result</span></div>
         <div className="rt-kpi">
           <div><span>Average miss, rerated</span><b>{A.mae.toFixed(1)}</b></div>
@@ -95,7 +103,7 @@ export default function Page() {
         <p className="pf-note">A miss is the average&apos;s margin less the result. On the night the averages leaned {missTxt(B.bias)} and named {B.right} of {B.n} winners. The whole field of 2026 polls missed toward Republicans, so the ratings move the averages toward the result but cannot close the shared miss.</p>
       </section>
 
-      <section className="card">
+      <section className="card op-anchor" id="ar-nat">
         <div className="card-h"><h3>National averages on Election Day</h3></div>
         <div className="tblwrap">
           <table className="tbl rt-tbl">
@@ -112,7 +120,7 @@ export default function Page() {
       </section>
 
       {(["Senate", "Governor"] as const).map((o) => (
-        <section className="card" key={o}>
+        <section className="card op-anchor" key={o} id={o === "Senate" ? "ar-races" : undefined}>
           <div className="card-h"><h3>{o} races</h3><span className="eye" style={{ marginLeft: "auto" }}>{rows.filter((r) => r.office === o).length} averages</span></div>
           <div className="tblwrap">
             <table className="tbl rt-tbl">
@@ -140,7 +148,7 @@ export default function Page() {
         </section>
       ))}
 
-      <section className="card">
+      <section className="card op-anchor" id="ar-method">
         <div className="card-h"><h3>Method</h3></div>
         <div className="rt-prose">
           <p>Each average is the same robust LOWESS fit the polling desk runs, on the polls that ended by November 3. The rerated version weighs every firm by its grade on 2026 accuracy, gives the 2026 Gold Standard the top weight, and moves each partisan poll back by the November 24 corrections, firm by firm. See the <Link href="/polls/ratings">pollster ratings</Link> for the grades and corrections, and the <Link href="/polls/archive/2024">2024 archive</Link> for the last presidential race.</p>

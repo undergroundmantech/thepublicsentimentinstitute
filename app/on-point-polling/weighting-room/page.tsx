@@ -18,7 +18,6 @@ const PERKS = [
 export default function Page() {
   return (
     <div className="opp wr">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span><span>The Weighting Room</span></nav>
       <header className="ph">
         <div className="eye" style={{ color: "var(--gold)" }}>Subscriber community</div>
         <h1>The Weighting <em>Room</em></h1>

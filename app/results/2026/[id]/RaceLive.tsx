@@ -71,7 +71,6 @@ export default function RaceLive({ id }: { id: string }) {
 
   return (
     <div className="opp rl">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/results">Results</Link><span className="sep">/</span><Link href="/results/2026">November 3</Link><span className="sep">/</span><Link href={`/results/2026?st=${r.st}`}>{STN[r.st]}</Link><span className="sep">/</span><span>{r.nm.replace(STN[r.st] + " ", "")}</span></nav>
       <header className="rl-head">
         <div>
           <div className="eye">{KIND_LABEL[r.k]} · {STN[r.st]} · November 3, 2026</div>

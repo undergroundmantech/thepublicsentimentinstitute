@@ -104,7 +104,6 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
   const imp = new Set(m.imputed ?? []);
   return (
     <div className={`opp ax ax-x ax-mem pc-${m.party}`}>
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/accountability">Accountability Index</Link><span className="sep">/</span><span>{STATE_NAME[m.st] ?? m.st}</span></nav>
       <header className="ax-mh2">
         <div className="ax-mh2-l">
           <div className="eye gold">{m.ch === "S" ? "U.S. Senate" : "U.S. House"} · {PARTY_LABEL[m.party]} · in Congress since {m.since}</div>

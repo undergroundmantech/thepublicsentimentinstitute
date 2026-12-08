@@ -7,9 +7,11 @@ import { getAcc } from "@/app/accuracy/data";
 import AccFX from "@/app/accuracy/fx/AccFX";
 import BallotScrolly from "@/app/accuracy/fx/BallotScrolly";
 import HTrack from "@/app/accuracy/fx/HTrack";
-import { CallCards, Chapter, Dumbbells, PollRace, Stats } from "@/app/accuracy/fx/Story";
+import { CallCards, Chapter, Dumbbells, PollRace } from "@/app/accuracy/fx/Story";
 import "@/app/accuracy/acc.css";
 import "@/app/accuracy/fx/fx.css";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
+import CrRail from "@/app/components/cr/CrRail";
 
 // The landing page for "most accurate pollster": the 2026 ranking of every final national poll against the count, and our
 // own polls race by race. Numbers come from public/accuracy/benchmarks-2026.json, polling-2026.json and 2026.json.
@@ -24,7 +26,6 @@ export const metadata = seo({
   keywords: ["most accurate pollster 2026", "most accurate pollsters", "pollster accuracy rankings", "pollster ranking 2026", "2026 generic ballot polls", "On Point Polling", "VT Analytics"],
 });
 
-const words = (t: string, from = 0) => t.split(" ").map((w, i) => <span key={i} className="w" style={{ ["--i" as string]: from + i }}>{w}{" "}</span>);
 
 export default function MostAccuratePollster() {
   const B = getBench();
@@ -33,7 +34,6 @@ export default function MostAccuratePollster() {
   const polls = B.national.polls, g = B.generic;
   return (
     <div className="opp sv acc">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/on-point-polling">On Point Polling</Link><span className="sep">/</span><span>Pollster ranking</span></nav>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [
         { "@type": "Article", "@id": `${SITE.url}/most-accurate-pollster#article`, headline: "The most accurate pollsters of 2026, ranked", url: `${SITE.url}/most-accurate-pollster`,
           datePublished: "2026-11-06T08:00:00-05:00", dateModified: "2026-11-19T08:00:00-05:00", image: `${SITE.url}/most-accurate-pollster/opengraph-image.jpg`,
@@ -44,25 +44,18 @@ export default function MostAccuratePollster() {
       ] }} />
       <AccFX />
 
-      <header className="sv-hero">
-        <div className="sv-orbs" aria-hidden="true" data-par><i /><i /><i /></div>
-        <p className="eye g">Pollster accuracy · the 2026 midterms</p>
-        <h1>{words("Every final poll, against the count.")}</h1>
-        <p className="lede">
-          The national House vote came in at D +{g.result.margin.toFixed(1)}. {polls[0].name} was closest at {dm(polls[0].final)}, {polls[0].score.toFixed(1)} off.
-          On Point Polling&apos;s final national poll had Democrats ahead {g.us.d.toFixed(1)} to {g.us.r.toFixed(1)}, a margin of {g.us.margin.toFixed(1)}: second of {polls.length}, {Math.abs(g.us.margin - g.result.margin).toFixed(1)} off.
-        </p>
-        <div className="sv-cta">
-          <Link className="btn g" href="/on-point-polling">Commission a poll</Link>
-          <Link className="btn" href="/accuracy">The full accuracy report</Link>
-        </div>
-        <Stats items={[
-          { k: "Our final national poll", to: g.us.margin, dec: 1, pre: "D +", cls: "d", s: `${g.us.n.toLocaleString("en-US")} registered voters, October 28` },
-          { k: "The count", to: g.result.margin, dec: 1, pre: "D +", s: `About 98 percent of the expected vote, ${g.result.asof_label}` },
-          { k: "Our miss", to: Math.abs(g.us.margin - g.result.margin), dec: 1, suf: " pts", cls: "ok", s: `Second of ${polls.length}. The averages missed by ${(g.result.margin - g.averages.margin).toFixed(1)}` },
-          { k: "Race winners called", to: P.summary.all.right, suf: ` of ${P.summary.all.n}`, s: `By our final state and district polls in ${P.summary.states} states` },
-        ]} />
-      </header>
+      <CrHero world="ring" pose="trophy" crumbs={[["Home", "/"], ["Accuracy", "/accuracy"], ["Pollster ranking"]]}
+        eyebrow="Pollster accuracy · the 2026 midterms"
+        title={<>Every final poll, <Hi>against the count.</Hi></>}
+        lede={<>The national House vote came in at D +{g.result.margin.toFixed(1)}. {polls[0].name} was closest at {dm(polls[0].final)}, {polls[0].score.toFixed(1)} off. On Point Polling&apos;s final national poll had Democrats ahead {g.us.d.toFixed(1)} to {g.us.r.toFixed(1)}, a margin of {g.us.margin.toFixed(1)}: second of {polls.length}, {Math.abs(g.us.margin - g.result.margin).toFixed(1)} off.</>}
+        stats={[
+          { k: "Our final national poll", v: g.us.margin, d: 1, prefix: "D +", tone: "d", sub: `${g.us.n.toLocaleString("en-US")} registered voters, October 28` },
+          { k: "The count", v: g.result.margin, d: 1, prefix: "D +", tone: "ink", sub: `About 98 percent of the expected vote, ${g.result.asof_label}` },
+          { k: "Our miss", v: Math.abs(g.us.margin - g.result.margin), d: 1, suffix: " pts", tone: "good", sub: `Second of ${polls.length}. The averages missed by ${(g.result.margin - g.averages.margin).toFixed(1)}` },
+          { k: "Race winners called", v: P.summary.all.right, suffix: ` of ${P.summary.all.n}`, tone: "gold", sub: `By our final polls in ${P.summary.states} states` },
+        ]}
+        actions={[{ href: "/on-point-polling", label: "Commission a poll", primary: true }, { href: "/accuracy", label: "The full accuracy report" }]} />
+      <CrRail label="The ranking" items={[["#poll", "The final polls"], ["#ranking", "Rankings"], ["#our-polls", "Our polls"], ["#calls", "The forecast"], ["#faq", "Questions"]]} />
 
       <Chapter id="poll" eye="The final generic ballot" title={<>Where every final poll landed.</>}>
         <BallotScrolly polls={polls.map((p) => ({ name: p.name, final: p.final, us: p.us }))} us={g.us.margin} result={g.result.margin} averages={g.averages.margin}

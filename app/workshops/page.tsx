@@ -17,7 +17,6 @@ const FAQ = [
 export default function Page() {
   return (
     <div className="opp">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/community">Community</Link><span className="sep">/</span><span>Workshops</span></nav>
       <header className="ph">
         <div className="eye" style={{ color: "var(--gold)" }}>Live workshops</div>
         <h1>Learn polling from the desk that <em>called 2026</em></h1>

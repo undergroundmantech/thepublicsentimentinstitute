@@ -5,6 +5,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "@/app/components/Link";
 import Timeline, { type TLData } from "./timeline/Timeline";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
+import CrRail from "@/app/components/cr/CrRail";
 
 const DAY = 86400000;
 const fmtDate = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -65,14 +67,23 @@ export default function PollsHome({ approval, generic }: { approval: TLData; gen
   const toggle = () => setShow((s) => { save("opp.polls.tl", s ? "0" : "1"); return !s; });
   const choose = (p: "approval" | "generic") => { setPick(p); save("opp.polls.tlpick", p); if (!show) { setShow(true); save("opp.polls.tl", "1"); } try { document.getElementById("ph-tl")?.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* no scroll */ } };
   const d = pick === "approval" ? approval : generic;
+  const gLast = generic.daily[generic.daily.length - 1], aLast = approval.daily[approval.daily.length - 1];
+  const gNet = gLast[1] - gLast[2], aNet = aLast[1] - aLast[2];
   return (
     <div className="opp ph">
-      <header className="ph-hero">
-        <span className="eye g">Polling averages</span>
-        <h1>The national mood, <em>poll by poll.</em></h1>
-        <p>The two numbers every race moves with: the generic congressional ballot and Donald Trump&rsquo;s job approval, each a robust LOWESS fit through every public poll, weighted by recency, sample size, voter screen and pollster grade. Below them, walk the whole term day by day, then both 2028 primaries and every 2028 matchup on the board.</p>
-      </header>
-      <div className="ph-cards">
+      <CrHero pose="megaphone" crumbs={[["Home", "/"], ["Polls"]]}
+        eyebrow="The Polling Desk · every public poll, one method"
+        title={<>The national mood, <Hi>poll by poll.</Hi></>}
+        lede="The two numbers every race moves with: the generic congressional ballot and Donald Trump's job approval, each a robust LOWESS fit through every public poll, weighted by recency, sample size, voter screen and pollster grade. Below them, walk the whole term day by day, then both 2028 primaries and every 2028 matchup."
+        stats={[
+          { k: "Generic ballot", v: Math.abs(gNet), d: 1, prefix: gNet >= 0 ? "D +" : "R +", color: gNet >= 0 ? generic.a.color : generic.b.color, sub: `updated ${generic.updated}`, href: "/polls/generic-ballot" },
+          { k: "Trump net approval", v: aNet, d: 1, signed: true, tone: aNet >= 0 ? "good" : "bad", sub: `updated ${approval.updated}`, href: "/polls/approval" },
+          { k: approval.a.label, v: aLast[1], d: 1, suffix: "%", color: approval.a.color, href: "/polls/approval" },
+          { k: approval.b.label, v: aLast[2], d: 1, suffix: "%", color: approval.b.color, href: "/polls/approval" },
+        ]}
+        actions={[{ href: "/polls/approval", label: "Trump approval average", primary: true }, { href: "/polls/generic-ballot", label: "Generic ballot" }, { href: "/polls/2028", label: "2028 polls" }, { href: "/polls/ratings", label: "Pollster ratings" }]} />
+      <CrRail label="On this page" items={[["#ph-cards", "The two numbers"], ["#ph-tl", "Timeline"], ["#ph-board", "2028 board"]]} />
+      <div className="ph-cards op-anchor" id="ph-cards">
         <Card d={generic} on={show && pick === "generic"} onPick={() => choose("generic")} />
         <Card d={approval} on={show && pick === "approval"} onPick={() => choose("approval")} />
       </div>

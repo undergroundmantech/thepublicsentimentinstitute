@@ -90,9 +90,6 @@ export default function OtherRacesPage() {
   const ne = data.meta.nebraska?.current;
   return (
     <div className="opp">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span><span>Every other race</span>
-      </nav>
       <ForecastNav />
       <header className="ph">
         <div className="eye g">2026 elections</div>

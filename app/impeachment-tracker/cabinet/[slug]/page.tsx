@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "@/app/components/Link";
 import JsonLd from "@/app/components/JsonLd";
 import { crumbsLd, graph, isoDay, pageLd, seo } from "@/app/lib/seo";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
 import { NEED, tally } from "../../data";
 import { CAB_UPDATED, HEG, OFFICIALS, STATUS } from "../cab";
 import HireBand from "@/app/components/HireBand";
@@ -47,15 +48,18 @@ export default async function OfficialPage({ params }: { params: Promise<{ slug:
         crumbsLd([["Home", "/"], ["Impeachment Tracker", "/impeachment-tracker"], ["Cabinet", "/impeachment-tracker/cabinet"], [o.name, `/impeachment-tracker/cabinet/${o.slug}`]]),
         pageLd({ name: `${o.name} impeachment tracker`, description: descOf(o), path: `/impeachment-tracker/cabinet/${o.slug}`, modified: isoDay(CAB_UPDATED), about: `Impeachment of ${o.name}` }),
       )} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/impeachment-tracker/cabinet">Cabinet Tracker</Link><span className="sep">/</span><span aria-current="page">{o.name}</span></nav>
-
-      <header className={`it-dhero st-${STATUS[o.status].cls}`}>
-        <span className={`it-st st-${STATUS[o.status].cls}`} style={{ justifySelf: "start" }}>{STATUS[o.status].label}</span>
-        <h1>Would Congress remove {o.name}?</h1>
-        <p className="off">{o.office}{o.rank ? ` · ${o.rank}` : ""} · in office since {o.since} · updated {day(CAB_UPDATED)}</p>
-      </header>
-
-      <p className="it-lede" style={{ fontSize: 16 }}>{o.blurb}</p>
+      <CrHero world="capitol" pose="magnifier" crumbs={[["Home", "/"], ["Trackers", "/trackers"], ["Cabinet Tracker", "/impeachment-tracker/cabinet"], [o.name]]}
+        eyebrow={`${STATUS[o.status].label} · updated ${day(CAB_UPDATED)}`}
+        title={<>Would Congress remove <Hi>{o.name}?</Hi></>}
+        lede={o.blurb}
+        meta={<><span><b>{o.office}</b></span>{o.rank ? <span>{o.rank}</span> : null}<span>In office since <b>{o.since}</b></span></>}
+        stats={o.slug === "pete-hegseth" ? [
+          { k: "Senate to convict", v: T.C, sub: `${NEED} needed`, tone: "vio" },
+          { k: "Senate to acquit", v: T.A, sub: `${T.short} short of removal`, tone: "gold" },
+          { k: "Republicans to convict", v: T.rC, sub: "in our count", tone: "ink" },
+        ] : undefined}
+        actions={[{ href: "/impeachment-tracker/cabinet", label: "The whole cabinet", primary: true }, { href: "/impeachment-tracker", label: "The Trump tracker" }]} />
+      <span className={`it-st st-${STATUS[o.status].cls}`} style={{ display: "inline-flex", margin: "0 0 14px" }}>{STATUS[o.status].label}</span>
 
       <div className="it-dcall"><span className="k">The On Point call</span><p>{o.call}</p></div>
 

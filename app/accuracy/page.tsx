@@ -17,10 +17,12 @@ import "./fx/fx.css";
 import AccFX from "./fx/AccFX";
 import BallotScrolly from "./fx/BallotScrolly";
 import HTrack from "./fx/HTrack";
-import { CallCards, Chapter, Dumbbells, PollRace, SeatMiss, Stats } from "./fx/Story";
+import { CallCards, Chapter, Dumbbells, PollRace, SeatMiss } from "./fx/Story";
 import AdUnit from "@/app/components/AdUnit";
 import StayConnected from "@/app/components/StayConnected";
 import HireBand from "@/app/components/HireBand";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
+import CrRail from "@/app/components/cr/CrRail";
 
 export const metadata = seo({
   title: "The 2026 accuracy report: On Point Polling and the On Point forecast",
@@ -39,7 +41,6 @@ const NAV = [
   { id: "senate", label: "Senate" }, { id: "governor", label: "Governors" }, { id: "house", label: "House" }, { id: "counties", label: "Counties" },
   { id: "legislatures", label: "Legislatures" }, { id: "lessons", label: "Lessons" }, { id: "method", label: "Method" },
 ];
-const words = (t: string, from = 0) => t.split(" ").map((w, i) => <span key={i} className="w" style={{ ["--i" as string]: from + i }}>{w}{" "}</span>);
 function ScoreRow({ label, b, h }: { label: string; b: Blk | null; h?: { races: number; called_right: number; counting: number } }) {
   if (!b) return null;
   return (
@@ -91,7 +92,6 @@ export default function AccuracyPage() {
 
   return (
     <div className="opp sv acc">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span><span>2026 accuracy</span></nav>
       <ForecastNav />
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [
         { "@type": "Article", "@id": `${SITE.url}/accuracy#article`, headline: "The 2026 accuracy report: On Point Polling and the On Point forecast", url: `${SITE.url}/accuracy`,
@@ -107,27 +107,19 @@ export default function AccuracyPage() {
 
       <AccFX />
 
-      <header className="sv-hero" data-par>
-        <div className="sv-orbs" aria-hidden="true" data-par><i /><i /><i /></div>
-        <p className="eye g">The 2026 accuracy report · races counted as of {asofLabel(A.results_asof.federal)} · national vote as of {B.generic.result.asof_label}</p>
-        <h1>{words("Within a point")} <em>{words("of the count.", 3)}</em></h1>
-        <p className="lede">
-          Our final national poll had Democrats up {B.generic.us.margin.toFixed(1)}. The count is {B.generic.result.margin.toFixed(1)}. Of {B.national.polls.length} final national polls, only {B.national.polls[0].name} was closer.
-          Scroll through how the poll and the forecast held up: every pollster, every forecaster, every race we polled, and then every race, county and legislative district against the count.
-        </p>
-        <div className="sv-cta">
-          <Link className="btn g" href="/on-point-polling">Commission a poll</Link>
-          <Link className="btn" href="/forecast/2026">The forecast as published</Link>
-          <a className="btn" href="/accuracy/2026.json">Download the scores</a>
-        </div>
-        <div className="sv-cue" aria-hidden="true"><i />Scroll the story</div>
-        <Stats items={[
-          { k: "Final national poll", to: B.generic.us.margin, dec: 1, pre: "D +", cls: "d", s: `The count: D +${B.generic.result.margin.toFixed(1)}. Second of ${B.national.polls.length}. The averages: D +${B.generic.averages.margin.toFixed(1)}.` },
-          { k: "Race winners called", to: H.all.called_right, suf: ` of ${H.all.races}`, s: "Senate, House and governor, by the final forecast" },
-          { k: "Chambers called", to: (["senate", "house", "governor"] as Office[]).filter((o) => C[o].right).length, suf: " of 3", cls: "ok", s: "Senate, House and the governors" },
-          { k: "Our Senate polls", to: P.summary.senate.mae, dec: 1, suf: " pts", s: `Average miss across the ${P.summary.senate.n} Senate races we polled` },
-        ]} />
-      </header>
+      <CrHero world="ring" pose="trophy" crumbs={[["Home", "/"], ["Accuracy"]]}
+        eyebrow={`The 2026 accuracy report · races counted as of ${asofLabel(A.results_asof.federal)}`}
+        title={<>Within a point <Hi>of the count.</Hi></>}
+        lede={<>Our final national poll had Democrats up {B.generic.us.margin.toFixed(1)}. The count is {B.generic.result.margin.toFixed(1)}. Of {B.national.polls.length} final national polls, only {B.national.polls[0].name} was closer. Below: every pollster, every forecaster, every race we polled, then every race, county and legislative district against the count.</>}
+        meta={<><span>National vote as of <b>{B.generic.result.asof_label}</b></span><span>Forecast frozen <b>November 3</b>, before polls closed</span></>}
+        stats={[
+          { k: "Final national poll", v: B.generic.us.margin, d: 1, prefix: "D +", tone: "d", sub: `The count: D +${B.generic.result.margin.toFixed(1)}. Second of ${B.national.polls.length}.` },
+          { k: "Race winners called", v: H.all.called_right, suffix: ` of ${H.all.races}`, tone: "gold", sub: "Senate, House and governor" },
+          { k: "Chambers called", v: (["senate", "house", "governor"] as Office[]).filter((o) => C[o].right).length, suffix: " of 3", tone: "good", sub: "Senate, House and the governors" },
+          { k: "Our Senate polls", v: P.summary.senate.mae, d: 1, suffix: " pts", tone: "ink", sub: `Average miss across ${P.summary.senate.n} Senate races` },
+        ]}
+        actions={[{ href: "/on-point-polling", label: "Commission a poll", primary: true }, { href: "/most-accurate-pollster", label: "Pollster ranking" }, { href: "/forecast/2026", label: "The forecast as published" }, { href: "/accuracy/2026.json", label: "Download the scores", ext: true }]} />
+      <CrRail label="The report" items={[["#poll", "The poll"], ["#rankings", "Rankings"], ["#our-polls", "Our polls"], ["#field", "The field"], ["#calls", "Calls"], ["#chambers-story", "Chambers"], ["#scorecard", "Scorecard"], ["#calibration", "Calibration"], ["#map", "Map"], ["#senate", "Senate"], ["#governor", "Governors"], ["#house", "House"], ["#counties", "Counties"], ["#legislatures", "Legislatures"], ["#lessons", "Misses"], ["#method", "Method"]]} />
       <HireBand stats={[[`${H.all.called_right} of ${H.all.races}`, "Races called right"], [`D +${B.generic.us.margin.toFixed(1)}`, "Final national poll"], [`D +${B.generic.result.margin.toFixed(1)}`, "The national count"], ["3 of 3", "Chambers called"]]} />
 
       <Chapter id="poll" eye="The generic ballot" title={<>Nine tenths of a point.</>}

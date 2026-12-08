@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "@/app/components/Link";
 import JsonLd from "@/app/components/JsonLd";
 import { crumbsLd, datasetLd, graph, isoDay, pageLd, seo } from "@/app/lib/seo";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
+import CrRail from "@/app/components/cr/CrRail";
 import { NEED, tally } from "../data";
 import { CAB_UPDATED, GONE, HEG, HEG_SWING, OFFICIALS, STATUS } from "./cab";
 import Chamber from "../Chamber";
@@ -48,18 +50,18 @@ export default function CabinetTrackerPage() {
         datasetLd({ name: "On Point Politics Cabinet Impeachment Tracker", description: `Every impeachment resolution and removal call against sitting Trump cabinet officials, and a projected Senate conviction vote on Pete Hegseth by senator: ${T.C} to convict, ${T.A} to acquit.`, path: "/impeachment-tracker/cabinet", modified: CAB_UPDATED, keywords: ["impeachment", "cabinet", "Pete Hegseth", "Senate", "whip count"], measured: ["Impeachment resolutions by official", "Projected conviction vote by senator", "Confidence tier"] }),
       )} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/impeachment-tracker">Impeachment Tracker</Link><span className="sep">/</span><span aria-current="page">Cabinet</span></nav>
-
-      <header className="mt-show">
-        <div className="mt-show-bg" aria-hidden="true" />
-        <div className="mt-show-top">
-          <span className="mt-live"><i />The Cabinet Tracker</span>
-          <span className="mt-when">Updated {day(CAB_UPDATED, false)}</span>
-        </div>
-        <h1 className="mt-title">Would Congress remove <em>the cabinet?</em></h1>
-        <p className="mt-sub">Readers asked whether we track impeachment beyond Trump. We do now: every resolution and removal call against every sitting cabinet official, and a full seat by seat Senate projection on the one the House has already voted on, Pete Hegseth.</p>
-        <p className="it-hchip"><span>House</span>voted once · 211 to 204 buried the articles<span>Senate on Hegseth</span><b className="mt-c-S">{T.C}</b> to convict · <b className="mt-c-V">{T.A}</b> to acquit · {NEED} needed</p>
-      </header>
+      <CrHero world="capitol" pose="magnifier" crumbs={[["Home", "/"], ["Trackers", "/trackers"], ["Impeachment Tracker", "/impeachment-tracker"], ["Cabinet"]]}
+        eyebrow={`The Cabinet Tracker · updated ${day(CAB_UPDATED, false)}`}
+        title={<>Would Congress remove <Hi>the cabinet?</Hi></>}
+        lede="Readers asked whether we track impeachment beyond Trump. We do now: every resolution and removal call against every sitting cabinet official, and a full seat by seat Senate projection on the one the House has already voted on, Pete Hegseth."
+        stats={[
+          { k: "Hegseth: to convict", v: T.C, sub: `${NEED} needed`, tone: "vio" },
+          { k: "Hegseth: to acquit", v: T.A, sub: `${T.short} short of removal`, tone: "gold" },
+          { k: "House vote on Hegseth", v: "211 to 204", sub: "sent the articles to committee", tone: "ink" },
+          { k: "Officials with efforts", v: ACTIVE.length, sub: `of ${OFFICIALS.length} tracked`, tone: "ink" },
+        ]}
+        actions={[{ href: "#hegseth", label: "The Hegseth count", primary: true }, { href: "#it-cab-h", label: "Every official" }, { href: "/impeachment-tracker", label: "The Trump tracker" }]} />
+      <CrRail items={[["#it-heg-h", "Hegseth"], ["#it-cab-h", "Every official"], ["#it-gone-h", "Already out"], ["#it-crec-h", "Our record"], ["#it-cfaq-h", "Explained"]]} />
 
       <aside className="mt-note" role="note">
         <b>No sitting cabinet official has been impeached. This is our projection.</b>

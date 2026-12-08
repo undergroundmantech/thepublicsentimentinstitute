@@ -99,7 +99,6 @@ function StatePage({ st }: { st: string }) {
   return (
     <main className="opp srs">
       <JsonLd data={graph(pageLd({ name: `${name} election results 2026`, description: lede, path: p }), crumbsLd([["Home", "/"], ["Results", "/results"], ["2026", "/results/2026"], [name, p]]), faqLd(faq))} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/results/2026">Results</Link><span className="sep">/</span><span>{name}</span></nav>
       <header className="srs-hero">
         <span className="eye g">Election night · November 3, 2026</span>
         <h1>{name} election results</h1>

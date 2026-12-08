@@ -8,6 +8,7 @@ import Mascot from "@/app/components/home/Mascot";
 import { useSiteMode } from "@/app/lib/useSiteTheme";
 import { KIND_LABEL, type TEvent } from "./events";
 import "./timeline.css";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
 
 export type TLSeries = { label: string; color: string };
 export type TLData = {
@@ -147,11 +148,11 @@ export default function Timeline({ data, embedded = false }: { data: TLData; emb
 
   return (
     <div className={`opp tl${embedded ? " tl-emb" : ""}`}>
-      {embedded ? null : <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/polls">Polls</Link><span className="sep">/</span><Link href={data.avgHref}>{data.title}</Link><span className="sep">/</span><span>Timeline</span></nav>}
+      {embedded ? (
       <header className="tl-hero">
         <div>
           <div className="eye g">{data.kicker}</div>
-          {embedded ? <h2>{data.title}, <em>the story so far.</em></h2> : <h1>{data.title}, <em>the story so far.</em></h1>}
+          <h2>{data.title}, <em>the story so far.</em></h2>
           <p className="lede">{data.lede}</p>
           <p className="tl-cue"><span aria-hidden="true" className="tl-mouse"><i /></span>{themed ? "Scroll to walk the line with Pointy." : "Scroll to move along the line."} Every stop is a moment that made news; the numbers show where the average stood that day and two weeks later.</p>
         </div>
@@ -162,6 +163,18 @@ export default function Timeline({ data, embedded = false }: { data: TLData; emb
           <div><dt>{isApp ? "Low" : "Best for Republicans"}</dt><dd>{fmtNet(worst[1] - worst[2])}</dd><span>{fmtDate(worst[0], false)}</span></div>
         </dl>
       </header>
+      ) : (
+        <CrHero pose="telescope" crumbs={[["Home", "/"], ["Polls", "/polls"], [data.title, data.avgHref], ["Timeline"]]} eyebrow={data.kicker}
+          title={<>{data.title}, <Hi>the story so far.</Hi></>} lede={data.lede}
+          meta={<span>{themed ? "Scroll to walk the line with Pointy." : "Scroll to move along the line."} Every stop is a moment that made news.</span>}
+          stats={[
+            { k: "Now", v: fmtNet(last[1] - last[2]), sub: fmtDate(last[0], false), tone: "gold" },
+            { k: "At the start", v: fmtNet(first[1] - first[2]), sub: fmtDate(first[0], false), tone: "ink" },
+            { k: isApp ? "High" : "Best for Democrats", v: fmtNet(best[1] - best[2]), sub: fmtDate(best[0], false), tone: isApp ? "good" : "d" },
+            { k: isApp ? "Low" : "Best for Republicans", v: fmtNet(worst[1] - worst[2]), sub: fmtDate(worst[0], false), tone: isApp ? "bad" : "r" },
+          ]}
+          actions={[{ href: data.avgHref, label: "Open the full average", primary: true }, { href: "/polls", label: "All polling averages" }]} />
+      )}
 
       <section ref={wrap} className="tl-scroll" style={{ height: `calc(${Math.round(segs.total * (embedded ? VH_PER_UNIT * 0.6 : VH_PER_UNIT))}vh + 100vh)` }} aria-label={`${data.title} timeline`}>
         <div className="tl-stick">
@@ -199,7 +212,7 @@ export default function Timeline({ data, embedded = false }: { data: TLData; emb
             </svg>
             {themed ? (
               <div className={`tl-runner${moving === 2 ? " jog" : ""}`} data-motion-ok="" style={{ transform: `translate(${runnerX}px, ${top}px)` }} aria-hidden="true">
-                <div style={{ transform: `translate(-50%, -100%) scaleX(${dir})` }}><Mascot size={moving === 2 ? 92 : 86} pose={pose} prop={pose === "point" ? "pointer" : "clipboard"} look={1} /></div>
+                <div style={{ transform: `translate(-50%, -100%)` }}><Mascot size={moving === 2 ? 92 : 86} pose={pose} prop={pose === "point" ? "pointer" : "clipboard"} look={dir} left={dir < 0} /></div>
               </div>
             ) : null}
           </div>

@@ -20,7 +20,6 @@ export default function Page() {
   return (
     <div className="opp an">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", name: "About On Point Politics", url: `${SITE.url}/about`, about: { "@id": ORG_ID }, publisher: { "@id": ORG_ID } }} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>About</span></nav>
       <article className="an-art">
         <header className="ph">
           <div className="eye g">About us</div>

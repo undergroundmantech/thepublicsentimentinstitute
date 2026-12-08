@@ -33,7 +33,7 @@ export default function FlyThrough() {
         asked = true;
         const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
         if (!conn?.saveData) {
-          v.src = v.dataset.src ?? "";
+          v.querySelectorAll("source").forEach((q) => { q.src = q.dataset.src ?? ""; });
           v.load();
           // phones only fetch film frames once playback has been asked for: start it muted and stop it at once
           v.play().then(() => v.pause()).catch(() => {});
@@ -65,12 +65,15 @@ export default function FlyThrough() {
       <div className="ft-stage">
         <div className="ft-frames" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ft-f f1" src="/media/world/globe.jpg" alt="" width={1344} height={752} loading="lazy" decoding="async" />
+          <img className="ft-f f1" src="/media/world/globe.jpg" alt="" width={1920} height={1074} loading="lazy" decoding="async" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ft-f f2" src="/media/world/earth.jpg" alt="" width={1344} height={752} loading="lazy" decoding="async" />
+          <img className="ft-f f2" src="/media/world/earth.jpg" alt="" width={1920} height={1074} loading="lazy" decoding="async" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ft-f f3" src="/media/world/capitol.jpg" alt="" width={1344} height={752} loading="lazy" decoding="async" />
-          <video ref={vid} className="ft-video" data-src="/media/world/flight.mp4" muted playsInline preload="none" />
+          <img className="ft-f f3" src="/media/world/capitol.jpg" alt="" width={1920} height={1074} loading="lazy" decoding="async" />
+          <video ref={vid} className="ft-video" muted playsInline preload="none">
+            <source data-src="/media/world/flight.mp4" media="(min-width: 768px)" type="video/mp4" />
+            <source data-src="/media/world/flight-720.mp4" type="video/mp4" />
+          </video>
         </div>
         <div className="ft-shade" aria-hidden="true" />
         <div className="ft-copy">

@@ -16,7 +16,6 @@ const HOW = [
 export default function Page() {
   return (
     <div className="opp">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Alerts</span></nav>
       <header className="ph">
         <div className="eye g">Free alerts</div>
         <h1>Never miss an On Point <em>video</em></h1>

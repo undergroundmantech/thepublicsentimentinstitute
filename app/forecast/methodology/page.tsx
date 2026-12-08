@@ -177,9 +177,6 @@ export default function Page() {
   return (
     <div className="opp">
       <style>{CSS}</style>
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span><span>Methodology</span>
-      </nav>
       <ForecastNav />
       <JsonLd data={methodologyLd()} />
       <header className="ph">

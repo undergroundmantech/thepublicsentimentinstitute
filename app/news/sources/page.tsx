@@ -14,7 +14,6 @@ export const metadata: Metadata = {
 export default function SourcesPage() {
   return (
     <div className="opp nw nw-srcs">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/news">News</Link><span className="sep">/</span><span>Outlets and ratings</span></nav>
       <header className="nw-head"><div>
         <div className="eye gold">The news desk · method</div>
         <h1>How we rate <em>every outlet.</em></h1>

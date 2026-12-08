@@ -26,9 +26,6 @@ export default function MeasuresPage() {
   }));
   return (
     <div className="opp bm fc-wide">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span className="sep">/</span><Link href="/forecast">Forecast</Link><span className="sep">/</span><span>Ballot measures</span>
-      </nav>
       <ForecastNav />
       <JsonLd data={measuresLd()} />
       <header className="bm-head">

@@ -6,6 +6,7 @@ import { CANDS, ELECTION, ORDER, STATUS, UPDATED, type Cand } from "./data";
 import { slugOf } from "./slug";
 import "./candidates.css";
 import AdUnit from "@/app/components/AdUnit";
+import FieldStack from "@/app/2028/FieldStack";
 
 export const revalidate = 3600;
 
@@ -37,7 +38,6 @@ export default function CandidatesPage() {
         pageLd({ name: "2028 presidential candidates", description: DESC, path: "/2028-presidential-candidates", modified: isoDay(UPDATED), about: "2028 United States presidential election" }),
       )} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/2028">2028</Link><span className="sep">/</span><span aria-current="page">Candidates</span></nav>
 
       <header className="pc28-head">
         <p className="eye">The 2028 field · updated {day(UPDATED)}</p>
@@ -51,6 +51,11 @@ export default function CandidatesPage() {
           ))}
         </div>
       </header>
+
+      <section className="op-sec" aria-label="The front of the field">
+        <div className="op-sec-h"><div><p className="op-kicker">The front of the field</p><h2 className="op-display">The likeliest <em>nominees today</em></h2></div><p>Ranked by the model's odds of winning each nomination. Everyone else in the conversation is listed below.</p></div>
+        <FieldStack />
+      </section>
 
       {(["D", "R", "I"] as const).map((p) => (
         <section key={p} id={p === "D" ? "democrats" : p === "R" ? "republicans" : "independents"} className={`pc28-party p-${p}`} aria-labelledby={`pc28-${p}`}>

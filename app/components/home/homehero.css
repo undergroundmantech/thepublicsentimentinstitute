@@ -1,0 +1,65 @@
+/* Home hero: the planet film under live HTML. The stage is one 16:9 box sized from the hero height, so the horizon
+   peak and Pointy's shoes stay locked together at every viewport. Dark in every site mode: it is a film frame. */
+.hh { --hh-h: clamp(660px, calc(100svh - 76px), 960px); --hh-hz: .7; --hh-sw: max(100vw, calc(var(--hh-h) * 1.95)); --hh-pty: calc(var(--hh-h) * .225);
+  position: relative; height: var(--hh-h); margin: -28px calc(50% - 50vw) 0; overflow: hidden; isolation: isolate; background: #05060c; color: #f3f5fc; }
+.hh-stage { position: absolute; left: 50%; width: var(--hh-sw); aspect-ratio: 16 / 9; margin-left: calc(var(--hh-sw) / -2);
+  top: calc(var(--hh-h) * var(--hh-hz) - var(--hh-sw) * .3229); z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%); mask-image: linear-gradient(180deg, transparent 0, #000 16%); }
+.hh-still, .hh-filmwrap, .hh-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; }
+.hh-film { animation: hh-fade .8s ease both; }
+@keyframes hh-fade { from { opacity: 0; } to { opacity: 1; } }
+.hh-vig { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(120% 70% at 50% 0%, rgba(5,6,12,.72) 0, rgba(5,6,12,.2) 55%, transparent 75%), linear-gradient(180deg, transparent 80%, rgba(5,6,12,.5) 92%, #05060c 100%); }
+
+/* Pointy on the horizon peak */
+.hh-walker { position: absolute; left: 50%; top: calc(var(--hh-h) * var(--hh-hz) + var(--hh-pty) * .045); z-index: 3; width: 0; height: 0; pointer-events: none; }
+.hh-pty { position: absolute; left: 0; bottom: 0; transform: translateX(-50%); filter: drop-shadow(0 6px 0 rgba(3,4,10,.8)) drop-shadow(0 16px 14px rgba(0,0,0,.55)); }
+.hh-shadow { position: absolute; left: 0; bottom: calc(var(--hh-pty) * -.02); width: calc(var(--hh-pty) * .62); height: calc(var(--hh-pty) * .075); transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.7), transparent); animation: hh-sh 0.625s ease-in-out infinite alternate; }
+@keyframes hh-sh { from { transform: translateX(-50%) scaleX(1); } to { transform: translateX(-50%) scaleX(.86); } }
+
+/* copy over the sky */
+.hh-copy { position: absolute; left: 0; right: 0; top: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(10px, 1.6vh, 18px); padding: clamp(26px, 5vh, 54px) 20px 0; }
+.hh-kick { color: var(--op-gold); text-decoration: none; }
+.hh-kick:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hh .hh-copy h1 { font-size: clamp(44px, 6.6vw, 112px); }
+.hh-copy p { margin: 0; max-width: 60ch; font: 500 clamp(15.5px, 1.2vw, 18.5px)/1.45 var(--op-font-b); color: #c9cfe4; }
+.hh-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
+
+/* live odds: one strip on the planet */
+.hh-odds { position: absolute; left: 50%; bottom: 60px; z-index: 4; width: min(1180px, calc(100vw - 40px)); transform: translateX(-50%); }
+.hh-odds .op-statstrip { background-color: rgba(8, 11, 20, .9); }
+.hh-odds .op-statstrip > :is(a, div) { padding: 14px 12px; gap: 4px; }
+.hh-odds .op-statstrip b { font-size: clamp(30px, 2.9vw, 44px); }
+
+/* closest states tape */
+.hh-tape { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; height: 44px; border-top: 1px solid rgba(226,232,255,.12); background: rgba(5,6,12,.82); backdrop-filter: blur(10px); }
+.hh-tape-k { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 16px 0 max(16px, calc(50vw - 640px)); font: 700 10.5px var(--font-m); letter-spacing: .16em; text-transform: uppercase; color: #0a0c14; background: #e8c66a; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%); padding-right: 26px; }
+.hh-marq { flex: 1; min-width: 0; padding: 0 !important; --duration: 60s; --gap: 0px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent); }
+.hh-tick { display: inline-flex; align-items: baseline; gap: 8px; padding: 0 18px; font: 600 13.5px var(--font-b); color: #d7dcee; text-decoration: none; white-space: nowrap; border-right: 1px solid rgba(226,232,255,.1); }
+.hh-tick .st { font: 800 11px var(--font-m); color: #9aa3bd; letter-spacing: .08em; }
+.hh-tick b { font: 800 12.5px var(--font-m); } .hh-tick b.d { color: #8fb0ff; } .hh-tick b.r { color: #ff8399; }
+.hh-tick:hover { color: #fff; }
+
+@media (max-width: 1080px) {
+  .hh { --hh-hz: .64; --hh-pty: calc(var(--hh-h) * .17); }
+}
+@media (max-width: 700px) {
+  .hh { --hh-h: clamp(640px, calc(100svh - 138px), 800px); --hh-hz: .65; --hh-pty: calc(var(--hh-h) * .185); margin-top: -20px; }
+  .hh-copy { padding: 22px 18px 0; }
+  .hh .hh-copy h1 { font-size: clamp(42px, 13.4vw, 60px); }
+  .hh-copy p { font-size: 15px; line-height: 1.4; }
+  .hh-cta { gap: 8px 10px; }
+  .hh-odds { width: calc(100vw - 24px); bottom: 48px; }
+  .hh-odds .op-statstrip small { display: none; }
+  .hh-odds .op-statstrip > :is(a, div) { padding: 9px 8px; }
+  .hh-odds .op-statstrip b { font-size: 28px; }
+  .hh-tape { height: 40px; }
+  .hh-tape-k { padding-left: 14px; font-size: 9.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hh-filmwrap { display: none; }
+  .hh-shadow { animation: none; }
+  .hh-marq > div { animation: none !important; }
+  .hh-marq { overflow-x: auto; }
+}

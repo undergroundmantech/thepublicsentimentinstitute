@@ -138,7 +138,6 @@ export default function NationalDesk({ chambers }: { chambers: Chambers }) {
 
   return (
     <section className="opp nat" aria-labelledby="nat-h">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/results">Results</Link><span className="sep">/</span><span>November 3, 2026</span></nav>
       <header className="nat-head">
         <div>
           <div className="eye nat-eye"><i className={`nat-dot${anyLive ? " on" : ""}`} aria-hidden />November 3, 2026 · {status}</div>

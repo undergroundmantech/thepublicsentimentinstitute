@@ -10,13 +10,16 @@ import "../onpoint-sketchbook/styles/site-skin.css";
 import "./hybrid.css";
 import "./pro.css";
 import "./deck.css";
+// Dec 8 2026: site system v4, built from the On Point Map Maker. Loaded last so it wins over every older layer.
+import "./onpoint/onpoint.css";
 
 import type { Metadata, Viewport } from "next";
 import { Barlow_Semi_Condensed, Big_Shoulders, JetBrains_Mono } from "next/font/google";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import Ambient from "./components/Ambient";
-import Spotlight from "./components/Spotlight";
+import Masthead from "./onpoint/ui/Masthead";
+import { OpMotion } from "./onpoint/ui/Motion";
+import { OpScroll } from "./onpoint/ui/Scroll";
+import { OpDefs } from "./onpoint/ui/Tooltip";
+import SiteFooter from "./onpoint/ui/SiteFooter";
 import DeckFx from "./components/DeckFx";
 import RolloutGate from "./components/RolloutGate";
 import { THEME_INIT_SCRIPT } from "./lib/theme";
@@ -39,6 +42,7 @@ import AdSlot from "./components/AdSlot";
 import SiteSignup from "./components/SiteSignup";
 import SiteOpen from "./components/SiteOpen";
 import { OPEN_INIT } from "./lib/openInit";
+import ChartFx from "@/app/components/cr/ChartFx";
 
 // Dec 8 2026: the On Point broadcast type system, sitewide. Big Shoulders for display, Barlow Semi Condensed for
 // body, JetBrains Mono for data. globals.css maps --font-display, --font-body and --font-numeric to --font-d, --font-b, --font-m.
@@ -97,18 +101,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body suppressHydrationWarning>
         <SiteOpen />
         <RolloutGate />
-        <div className="sx-progress" aria-hidden="true" />
-        <Ambient />
-        <Spotlight />
         <DeckFx />
         <div className="dk-strip" aria-hidden="true" />
-        <Navbar />
+        <OpDefs />
+        <Masthead />
+        <ChartFx />
         <main className="opp-main">
           <div className="opp-page">{children}</div>
         </main>
         <SiteSignup />
         <AdSlot />
-        <Footer />
+        <SiteFooter />
+        <OpMotion />
+        <OpScroll />
         <MobileTabs />
         <VideoPromo />
         <YouTubePromo />

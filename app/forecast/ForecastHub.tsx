@@ -404,7 +404,6 @@ export default function ForecastHub() {
 
   return (
     <section className="hub fc-wide" aria-labelledby="hub-h">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><span>Forecast</span></nav>
       <ForecastNav />
       <div className="hub-top">
         <div className="card hub-stagecard">

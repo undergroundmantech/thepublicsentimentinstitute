@@ -4,6 +4,8 @@ import JsonLd from "@/app/components/JsonLd";
 import { crumbsLd, graph, pageLd, seo } from "@/app/lib/seo";
 import { ACCURACY_2026 as A, LEAN_CAL_2026, RATED_2026 } from "@/app/_polling/lib/ratings2026";
 import "../2028/p2028.css";
+import CrHero, { Hi } from "@/app/components/cr/CrHero";
+import CrRail from "@/app/components/cr/CrRail";
 
 const DESC = "On Point Politics pollster ratings after the 2026 midterms: the new Gold Standard, a grade for every firm scored against the results, and the partisan corrections the averages now use.";
 export const metadata: Metadata = seo({ title: "Pollster ratings 2026: the most accurate pollsters and the new Gold Standard", description: DESC, path: "/polls/ratings", type: "article", modified: "2026-11-24" });
@@ -24,14 +26,20 @@ export default function Page() {
         crumbsLd([["Home", "/"], ["Polls", "/polls"], ["Pollster ratings", "/polls/ratings"]]),
         pageLd({ name: "Pollster ratings 2026", description: DESC, path: "/polls/ratings", modified: "2026-11-24", about: "Pollster ratings" }),
       )} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span className="sep">/</span><Link href="/polls">Polls</Link><span className="sep">/</span><span aria-current="page">Pollster ratings</span></nav>
-      <header className="ph">
-        <div className="eye g">Pollster ratings · after the 2026 midterms</div>
-        <h1>Who got 2026 <em>right</em></h1>
-        <p className="lede">We scored {A.polls} Senate and governor polls from the final month of the campaign, {A.window}, against the certified results in {A.races} races, plus every firm&apos;s final national generic ballot against the D +{A.generic.result.toFixed(1)} projection of November 13. The count has since moved to D +{A.generic.count.toFixed(1)}. The grades below now set how much each poll counts in every On Point average.</p>
-      </header>
+      <CrHero pose="trophy" crumbs={[["Home", "/"], ["Polls", "/polls"], ["Pollster ratings"]]}
+        eyebrow="Pollster ratings · after the 2026 midterms"
+        title={<>Who got 2026 <Hi>right</Hi></>}
+        lede={<>We scored {A.polls} Senate and governor polls from the final month of the campaign, {A.window}, against the certified results in {A.races} races, plus every firm&apos;s final national generic ballot against the D +{A.generic.result.toFixed(1)} projection of November 13. The count has since moved to D +{A.generic.count.toFixed(1)}. The grades below now set how much each poll counts in every On Point average.</>}
+        stats={[
+          { k: "Polls scored", v: A.polls, tone: "ink", sub: `final month, in ${A.races} races` },
+          { k: "Firms graded", v: rated.length, tone: "vio", sub: "against certified results" },
+          { k: "Gold Standard firms", v: GOLD.length, tone: "gold", sub: "weighted six times a baseline poll" },
+          { k: "The national count", v: A.generic.count, d: 1, prefix: "D +", tone: "d", sub: `the averages said D +${A.generic.averages.toFixed(1)}` },
+        ]}
+        actions={[{ href: "#rt-all", label: "Every firm, graded", primary: true }, { href: "/polls/archive/2026", label: "The 2026 averages, rerated" }, { href: "/most-accurate-pollster", label: "Final national polls ranked" }]} />
+      <CrRail label="The ratings" items={[["#rt-gold", "Gold Standard"], ["#rt-miss", "How the polls missed"], ["#rt-shift", "Corrections"], ["#rt-all", "Every firm"], ["#rt-src", "Sources"]]} />
 
-      <section className="card">
+      <section className="card op-anchor" id="rt-gold">
         <div className="card-h"><h3>The 2026 Gold Standard</h3><span className="eye" style={{ marginLeft: "auto" }}>Weighted six times a baseline poll</span></div>
         <div className="rt-gold">
           {GOLD.map((g) => (
@@ -47,7 +55,7 @@ export default function Page() {
         <p className="pf-note"><Link href="/polls/archive/2026">The 2026 averages archive</Link> reruns every Senate and governor average under these ratings and sets each against the result.</p>
       </section>
 
-      <section className="card">
+      <section className="card op-anchor" id="rt-miss">
         <div className="card-h"><h3>How the polls missed</h3><span className="eye" style={{ marginLeft: "auto" }}>Final 30 days</span></div>
         <div className="rt-kpi">
           <div><span>Average miss</span><b>{A.mae.toFixed(1)}</b><small>points on the margin</small></div>
@@ -62,7 +70,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="card">
+      <section className="card op-anchor" id="rt-shift">
         <div className="card-h"><h3>Partisan corrections for 2028</h3><span className="eye" style={{ marginLeft: "auto" }}>Points moved back before averaging</span></div>
         <div className="tblwrap">
           <table className="tbl rt-tbl">
@@ -77,7 +85,7 @@ export default function Page() {
         <p className="pf-note">Each figure is how far that side&apos;s polls ran from the nonpartisan polls of the same races ended within three weeks, September 1 to November 3, 2026, trimmed and shrunk when there are few polls. Reassessed November 24: a firm that mainly works for one party is shrunk toward its side&apos;s pooled figure, so Echelon and Cygnal, which ran with the field, move about a point; Trafalgar, InsiderAdvantage, Quantus, Mason-Dixon and Targoz carry an R lean label on their measured lean alone; Beacon with Shaw is a bipartisan pair and carries none; RedBox ran to the right of the field despite its Democratic clients and is not moved. Measuring against the nonpartisan polls rather than the results keeps the correction about the sponsor: every kind of poll missed toward Republicans in 2026, and that shared miss is not something a single firm&apos;s correction should carry into 2028. Tables keep each poll as published.</p>
       </section>
 
-      <section className="card">
+      <section className="card op-anchor" id="rt-all">
         <div className="card-h"><h3>Every firm scored on 2026</h3><span className="eye" style={{ marginLeft: "auto" }}>{rated.length} firms</span></div>
         <div className="tblwrap">
           <table className="tbl rt-tbl">
@@ -101,7 +109,7 @@ export default function Page() {
         <p className="pf-note">Score is a firm&apos;s miss against the other polls of the same races, in points; below zero beat the field. A national generic ballot final counts as three race polls. The old grade counts as four more polls, so a short 2026 record leans on the track record and a long one is graded on 2026. Firms with fewer than five scored polls can grade no higher than A and no lower than D, unless a Gold firm&apos;s national final landed within a point. Firms with no scored 2026 polls keep their grade.</p>
       </section>
 
-      <section className="card">
+      <section className="card op-anchor" id="rt-src">
         <div className="card-h"><h3>Sources</h3></div>
         <ul className="rt-src">
           <li>Certified results and On Point&apos;s poll database, final 30 days of the 2026 campaign.</li>

@@ -5,13 +5,15 @@ import { getHomeStats } from "@/app/_polling/lib/homeStats";
 import { aggPolls } from "@/app/_polling/lib/aggregates";
 import { getModel, miniRaces, isInd } from "@/app/lib/forecastData";
 import { raceHref } from "@/app/lib/opp";
-import HomeGlobe, { type GRace } from "@/app/components/home/HomeGlobe";
+import type { GRace } from "@/app/components/home/HomeGlobe";
+import HomeHero from "@/app/components/home/HomeHero";
+import CrRail from "@/app/components/cr/CrRail";
+import { StatRow } from "@/app/components/cr/CrHero";
 import { STATE_POLLS } from "@/app/on-point-polling/polls/pollMapData";
 import HomeWhatIf from "@/app/components/home/HomeWhatIf";
 import "@/app/components/home/home2.css";
 import AveragePanel, { type TableRow } from "@/app/components/home/AveragePanel";
 import MiniMap from "@/app/components/home/MiniMap";
-import { CountUp, Grow } from "@/app/components/home/motion";
 import { Icon } from "@/app/components/opp/Logo";
 import { Pointy } from "@/app/components/home/Mascot";
 import { seo } from "@/app/lib/seo";
@@ -80,13 +82,6 @@ export default function Home() {
   const gbD = r1(50 + gb.net / 2), gbR = r1(100 - gbD);
   void globeRaces; // the 2026 globe data, kept for the forecast cards below
 
-  const spark = (vals: number[], color: string) => {
-    const v = vals.slice(-60); if (v.length < 2) return null;
-    const mn = Math.min(...v), mx = Math.max(...v), sp = mx - mn || 1;
-    const p = v.map((x, i) => `${(2 + (i / (v.length - 1)) * 106).toFixed(1)},${(40 - ((x - mn) / sp) * 34).toFixed(1)}`);
-    const [lx, ly] = p[p.length - 1].split(",");
-    return (<svg viewBox="0 0 110 44" aria-hidden="true"><polyline fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" points={p.join(" ")} /><circle cx={lx} cy={ly} r="3" fill={color} /></svg>);
-  };
 
   const oh = model.races.find((r) => r.id === picks[0].raceId)!;
   const govPick = model.races.find((r) => r.id === picks[4].raceId)!;
@@ -94,43 +89,40 @@ export default function Home() {
 
   return (
     <div className="opp">
-      <HomeGlobe races={nextRaces} tabs={[{ key: "p28", label: "2028 President", eyebrow: `Closest states, ${last28(pair.d)} v ${last28(pair.r)}` }, { key: "g27", label: "2027 Governors", eyebrow: "The 2027 governor races" }]}
-        copy={{ aria: "The 2028 forecast and the 2027 governors on a globe", chip: { text: `The 2028 forecast · ${last28(pair.d)} v ${last28(pair.r)}, the likeliest matchup`, href: "/2028" },
-          lede: "The 2028 presidential race and the three 2027 governor races on one globe. Spin it, hover a state for the odds, click it for the full forecast, county by county.",
-          odds: [{ l: "White House 2028", v: pair.pD, href: "/2028" }, ...g27.map((S) => ({ l: S.name, v: 1 - S.pR, href: `/2027/${S.slug}` }))],
-          cta: [{ label: "The 2028 forecast", href: "/2028" }, { label: "2027 governors", href: "/2027" }, { label: "Play Campaign 2028", href: "/play" }] }} />
-      <FlyThrough />
-      <HomeNext />
+      <HomeHero chip={{ text: `Live model · ${last28(pair.d)} v ${last28(pair.r)} is the likeliest 2028 matchup`, href: "/2028" }}
+        odds={[{ label: "White House 2028", sub: `${last28(pair.d)} v ${last28(pair.r)}`, p: pair.pD, href: "/2028" }, ...g27.map((S) => ({ label: `${S.name} governor`, sub: "2027", p: 1 - S.pR, href: `/2027/${S.slug}` }))]}
+        races={[...nextRaces.p28].sort((x, y) => Math.abs(x.m) - Math.abs(y.m)).slice(0, 12).map((r) => ({ st: r.st, name: r.name, m: r.m, href: r.href }))} />
+      <CrRail label="Home" items={[["#start", "Start here"], ["#flight", "The flight"], ["#next", "What is next"], ["#results", "2026 results"], ["#mood", "The mood"], ["#averages", "Averages"], ["#desk", "From the desk"]]} />
+      <section className="op-sec op-anchor" id="start">
+        <div className="op-sec-h"><div><p className="op-kicker">Start here</p><h2 className="op-display">Six desks, <em>one model</em></h2></div><p>Everything on the site runs on the same numbers. Pick a desk.</p></div>
+        <ol className="op-rows">
+          <li><Link href="/2028"><small>01</small><b>The road to 270</b><span>Both primaries, any matchup, every state and county. {last28(pair.d)} against {last28(pair.r)} is the likeliest race today.</span><em style={{ color: pair.pD >= 0.5 ? "var(--op-d1)" : "var(--op-r1)" }}>{Math.round((pair.pD >= 0.5 ? pair.pD : 1 - pair.pD) * 100)}%</em></Link></li>
+          <li><Link href="/polls"><small>02</small><b>The national mood</b><span>Trump approval and the generic ballot, one weighted line through every public poll, with the whole term on a timeline.</span><em style={{ color: ap.net >= 0 ? "var(--op-approve)" : "var(--op-disapprove)" }}>{ap.net > 0 ? "+" : ""}{ap.net.toFixed(1)}</em></Link></li>
+          <li><Link href="/2027"><small>03</small><b>Three governors</b><span>Kentucky, Mississippi and Louisiana in 2027, modeled from the primaries to the counties.</span><em>2027</em></Link></li>
+          <li><Link href="/trackers"><small>04</small><b>Every seat, counted</b><span>Impeachment, the cabinet and the Senate leader race: one call for each of 535 members.</span><em>535</em></Link></li>
+          <li><Link href="/accuracy"><small>05</small><b>Within a point</b><span>The 2026 record: 476 of 506 races called, and a final national poll nine tenths of a point from the count.</span><em>476</em></Link></li>
+          <li><Link href="/story"><small>06</small><b>Every number has a life</b><span>A scroll film in five scenes, from the first draft of a question to the night the count grades it.</span><em>05</em></Link></li>
+        </ol>
+      </section>
+      <div id="flight" className="op-anchor"><FlyThrough /></div>
+      <div id="next" className="op-anchor"><HomeNext /></div>
       <HomeInception />
-      <ResultsBand />
+      <div id="results" className="op-anchor"><ResultsBand /></div>
       <HomeDeck />
       <HomeWhatIf />
       <div className="wrap"><PromoHub title="Play it, watch it, join it" note="The free Campaign 2028 game, the YouTube channel, the Discord, the weekly reader poll, and the pollster behind it all for campaigns and causes." /></div>
 
-      <section className="sec">
-        <div className="hero-panel kpi-stack home-kpis">
-          <Link href="/polls/approval" className="glass kpi">
-            <div>
-              <div className="lab">Trump job approval</div>
-              <div className="v r"><CountUp value={r1(ap.approve)} suffix="%" /></div>
-              <div className="sub">Net <span className="mono" style={{ color: "var(--gop2)" }}>{ap.net > 0 ? "+" : ""}{ap.net.toFixed(1)}</span> · daily average, {ap.count} polls</div>
-              <div className="bar"><Grow w={ap.approve} color="var(--win)" /><Grow w={ap.disapprove} color="var(--gop)" /></div>
-            </div>
-            {spark(ap.daily.map((d) => d.net), "#ff3b5c")}
-          </Link>
-          <Link href="/polls/generic-ballot" className="glass kpi">
-            <div>
-              <div className="lab">Generic ballot</div>
-              <div className={`v ${gb.net >= 0 ? "d" : "r"}`}>{gb.net >= 0 ? "D " : "R "}<CountUp value={r1(Math.abs(gb.net))} prefix="+" /></div>
-              <div className="sub">{gbD} D · {gbR} R two party · {gb.count} polls</div>
-              <div className="bar"><Grow w={gbD} color="var(--dem)" /><Grow w={gbR} color="var(--gop)" /></div>
-            </div>
-            {spark(gb.daily.map((d) => d.net), "#3d7bff")}
-          </Link>
-        </div>
+      <section className="op-sec op-anchor" id="mood">
+        <div className="op-sec-h"><div><p className="op-kicker">The mood</p><h2 className="op-display">Two numbers <em>every race moves with</em></h2></div><Link className="op-more" href="/polls">The Polling Desk</Link></div>
+        <StatRow stats={[
+          { k: "Trump approve", v: r1(ap.approve), d: 1, suffix: "%", tone: "good", sub: `daily average, ${ap.count} polls`, href: "/polls/approval" },
+          { k: "Trump disapprove", v: r1(ap.disapprove), d: 1, suffix: "%", tone: "bad", sub: "the same average", href: "/polls/approval" },
+          { k: "Net approval", v: r1(ap.net), d: 1, signed: true, tone: ap.net >= 0 ? "good" : "bad", sub: "approve minus disapprove", href: "/polls/approval/timeline" },
+          { k: "Generic ballot", v: r1(Math.abs(gb.net)), d: 1, prefix: gb.net >= 0 ? "D +" : "R +", tone: gb.net >= 0 ? "d" : "r", sub: `${gbD} D · ${gbR} R two party · ${gb.count} polls`, href: "/polls/generic-ballot" },
+        ]} />
       </section>
 
-      <section className="sec">
+      <section className="sec op-anchor" id="averages">
         <div className="sec-h home-ph">
           <Pointy className="home-pty pa pty-side" pose="point" prop="chart" size={112} look={-1} flip say={<>Generic ballot: <span className={gb.net >= 0 ? "d" : "r"}><b>{gb.net >= 0 ? "D" : "R"} +{Math.abs(gb.net).toFixed(1)}</b></span> across {gb.count} polls.</>} />
           <div><div className="eye g">Polling averages</div><h2>Trends that see past the noise</h2>
@@ -151,7 +143,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec op-anchor" id="desk">
         <div className="sec-h home-ph"><Pointy className="home-pty op pty-side" pose="idle" prop="clipboard" size={104} look={-1} flip cap say={<>Fresh from the field: <b>{latestOp}</b>.</>} /><div><div className="eye g">From On Point Polling</div><h2>Latest releases and analysis</h2></div><Link className="btn more" href="/on-point-polling/polls">All releases</Link></div>
         <div className="grid4">
           <Link href="/on-point-polling/polls/texas-2026" className="card story">
