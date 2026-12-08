@@ -1,0 +1,80 @@
+/* Impeachment Tracker, on top of the Majority Tracker sheet. Convict and acquit are not parties, so they get their own
+   pair: green to convict and amber to acquit. Party blue, red and lavender only mark the small party badge on a seat. */
+.opp.mt.it { --sch: #22b07d; --sch-soft: rgba(34,176,125,.42); --vh: #f08a24; --vh-soft: rgba(240,138,36,.42); }
+:root[data-theme="light"] .opp.mt.it { --sch: #0e8a5f; --sch-soft: rgba(14,138,95,.34); --vh: #c4650c; --vh-soft: rgba(196,101,12,.34); }
+.opp.mt.it .mt-show-bg { background: linear-gradient(105deg, color-mix(in srgb, var(--sch) 30%, rgb(var(--canvas-rgb))) 0 49.6%, color-mix(in srgb, var(--vh) 26%, rgb(var(--canvas-rgb))) 50.4% 100%); }
+.opp.mt.it .mt-fighter.p-V .it-glyph { transform: rotate(4deg); }
+.opp.mt.it .mt-fighter.p-V:hover .it-glyph { transform: rotate(0) scale(1.04); }
+.opp.mt.it .seat:hover .body, .opp.mt.it .seat.sel .body, .opp.mt.it .seat:focus-visible .body { r: 26; }
+.opp.mt.it .it-pty circle { stroke: var(--inkline); stroke-width: 1.5; }
+.opp.mt.it .it-pty.p-D circle { fill: #3d7bff; } .opp.mt.it .it-pty.p-R circle { fill: #ff3b5c; } .opp.mt.it .it-pty.p-I circle { fill: #9b8cff; }
+.opp.mt.it .it-pty text { font: 800 9px var(--font-m); fill: #fff; pointer-events: none; }
+.opp.mt.it .mt-focus .k.it-kr { background: #ff3b5c; border-color: #ff3b5c; }
+.opp.mt.it .it-gap { color: var(--gold); }
+.opp.mt.it .it-house { margin: 8px 0 30px; }
+.opp.mt.it .it-steps { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: st; }
+.opp.mt.it .it-steps li { --c: rgba(var(--line-rgb), .35); counter-increment: st; display: grid; gap: 4px; align-content: start; padding: 14px 16px; border-radius: 18px; background: rgba(var(--line-rgb), .04); box-shadow: inset 0 3px 0 var(--c); }
+.opp.mt.it .it-steps li::before { content: "Step " counter(st); font: 700 10.5px var(--font-m); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.opp.mt.it .it-steps li.done { --c: var(--sch); } .opp.mt.it .it-steps li.no { --c: var(--vh); } .opp.mt.it .it-steps li.next { --c: var(--gold); }
+.opp.mt.it .it-steps b { font: 800 17px/1.2 var(--font-d); letter-spacing: -.02em; }
+.opp.mt.it .it-steps span { font-size: 13.5px; color: var(--ink2); line-height: 1.45; }
+.opp.mt.it .it-tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.opp.mt.it .it-tl li { display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(var(--line-rgb), .09); }
+.opp.mt.it .it-tl time { font: 700 12px var(--font-m); letter-spacing: .06em; color: var(--gold); }
+.opp.mt.it .it-tl p { margin: 0; color: var(--ink2); }
+.opp.mt.it .it-tl a { font-size: 12.5px; color: var(--mute); white-space: nowrap; }
+@media (max-width: 760px) {
+  .opp.mt.it .it-steps { grid-template-columns: 1fr 1fr; }
+  .opp.mt.it .it-tl li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* ---------- the House ---------- */
+.opp.mt.it .it-hchip { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; margin: -4px auto 16px; font: 600 13.5px var(--font-b); color: var(--ink2); }
+.opp.mt.it .it-hchip span { font: 700 10.5px var(--font-m); letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: var(--inkline); color: #fff; }
+.opp.mt.it .it-hchip span + b, .opp.mt.it .it-hchip span:nth-of-type(2) { margin-left: 6px; }
+.opp.mt.it .it-hchip b { font: 800 16px var(--font-d); }
+.opp.mt.it .it-hs { margin: 8px 0 34px; }
+.opp.mt.it .it-lede { max-width: 75ch; color: var(--ink2); margin: -4px 0 14px; }
+.opp.mt.it .it-hemi circle.hd { --c: var(--und); fill: var(--c); stroke: rgba(var(--canvas-rgb), .9); stroke-width: 1.5; cursor: pointer; outline: none; transition: fill .4s, opacity .3s, r .2s; }
+.opp.mt.it .it-hemi circle.hd.s-S { --c: var(--sch); } .opp.mt.it .it-hemi circle.hd.s-V { --c: var(--vh); }
+.opp.mt.it .it-hemi circle.hd.t-high { fill: color-mix(in srgb, var(--c) 78%, rgb(var(--canvas-rgb))); }
+.opp.mt.it .it-hemi circle.hd.t-med { fill: color-mix(in srgb, var(--c) 50%, rgb(var(--canvas-rgb))); }
+.opp.mt.it .it-hemi circle.hd.t-low { fill: rgb(var(--canvas-rgb)); stroke: var(--c); stroke-width: 2.5; }
+.opp.mt.it .it-hemi circle.hd.s-U { fill: rgba(var(--line-rgb), .18); stroke: none; }
+.opp.mt.it .it-hemi circle.hd:hover, .opp.mt.it .it-hemi circle.hd.sel, .opp.mt.it .it-hemi circle.hd:focus-visible { r: 13; stroke: var(--ink); stroke-width: 2.5; }
+.opp.mt.it .it-hemi circle.hd.dim { opacity: .14; }
+.opp.mt.it .it-hcard { display: flex; }
+.opp.mt.it .it-stsel { display: grid; gap: 6px; margin-top: 12px; font: 700 11px var(--font-m); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.opp.mt.it .it-htools { margin-top: 18px; }
+.opp.mt.it .it-hlist { display: grid; border-top: 1px solid rgba(var(--line-rgb), .12); }
+.opp.mt.it .it-hrow { display: grid; grid-template-columns: minmax(180px, 1.1fr) 72px 150px 2.6fr; gap: 14px; align-items: baseline; padding: 10px 6px; border-bottom: 1px solid rgba(var(--line-rgb), .08); box-shadow: inset 3px 0 0 var(--c, transparent); }
+.opp.mt.it .it-hrow.p-S { --c: var(--sch); } .opp.mt.it .it-hrow.p-V { --c: var(--vh); }
+.opp.mt.it .it-hrow.h { font: 700 10.5px var(--font-m); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); box-shadow: none; }
+.opp.mt.it .it-hrow b { font: 700 14.5px var(--font-b); margin-left: 6px; }
+.opp.mt.it .it-hrow em { font: 700 10px var(--font-m); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-left: 6px; }
+.opp.mt.it .it-hrow small { display: block; color: var(--mute); font-size: 12px; margin-top: 3px; }
+.opp.mt.it .it-hrow .mono { font: 600 12.5px var(--font-m); color: var(--ink2); }
+.opp.mt.it .it-hrow .why { color: var(--ink2); font-size: 13.5px; line-height: 1.45; }
+.opp.mt.it .it-pb { font: 800 9.5px var(--font-m); font-style: normal; color: #fff; padding: 2px 5px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+.opp.mt.it .it-pb.p-D { background: #3d7bff; } .opp.mt.it .it-pb.p-R { background: #ff3b5c; }
+.opp.mt.it .it-more { margin: 14px auto 0; display: block; padding: 10px 18px; border-radius: 99px; border: 1.5px solid rgba(var(--line-rgb), .25); background: none; color: var(--ink); font: 700 13px var(--font-b); cursor: pointer; }
+@media (max-width: 760px) {
+  .opp.mt.it .it-hrow { grid-template-columns: 1fr auto; }
+  .opp.mt.it .it-hrow .why, .opp.mt.it .it-hrow.h span:nth-child(4) { grid-column: 1 / -1; }
+  .opp.mt.it .it-hrow .mono { text-align: right; }
+}
+
+/* ---------- the record and the abstain slider ---------- */
+.opp.mt.it .it-rec { margin: 0 0 26px; }
+.opp.mt.it .it-rec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.opp.mt.it .it-rc { display: grid; gap: 8px; align-content: start; padding: 16px 18px; border-radius: 18px; background: rgba(var(--line-rgb), .04); box-shadow: inset 0 3px 0 var(--gold); color: var(--ink); text-decoration: none; transition: transform .2s; }
+.opp.mt.it .it-rc:hover { transform: translateY(-2px); }
+.opp.mt.it .it-rc .k { font: 700 10.5px var(--font-m); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.opp.mt.it .it-rc b { font: 800 19px/1.2 var(--font-d); letter-spacing: -.02em; }
+.opp.mt.it .it-rc p { margin: 0; color: var(--ink2); font-size: 14px; line-height: 1.5; }
+.opp.mt.it .it-skip { display: grid; gap: 8px; margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: rgba(var(--line-rgb), .05); }
+.opp.mt.it .it-skip label { display: flex; justify-content: space-between; align-items: baseline; font: 700 11px var(--font-m); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.opp.mt.it .it-skip label b { font: 800 22px var(--font-d); color: var(--gold); letter-spacing: 0; }
+.opp.mt.it .it-skip input { width: 100%; accent-color: var(--gold); }
+.opp.mt.it .it-skip p { margin: 0; font-size: 12.5px; color: var(--ink2); line-height: 1.45; }
+@media (max-width: 900px) { .opp.mt.it .it-rec-grid { grid-template-columns: 1fr; } }

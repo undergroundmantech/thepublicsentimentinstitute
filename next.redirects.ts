@@ -22,6 +22,11 @@ export const redirects: Redirect[] = [
   p("/results/live", "/results/2026"),
   p("/results/live/:path*", "/results/2026"),
   p("/tpsi/situation-room", "/results/2026"),
+  // Dec 8 2026: short addresses for the Impeachment Tracker
+  p("/impeachment", "/impeachment-tracker"),
+  p("/trump-impeachment", "/impeachment-tracker"),
+  p("/impeach", "/impeachment-tracker"),
+  p("/impeachment-whip-count", "/impeachment-tracker"),
   // Nov 30 2026: short addresses for the NVIDIA Inception membership page
   p("/nvidia", "/nvidia-inception"),
   p("/inception", "/nvidia-inception"),

@@ -3,11 +3,11 @@
 // No hooks, so it renders on the server and in client components alike.
 import { lookAny as lookOf, type Hair, type Look, type Shade } from "./looks";
 
-export type Side = "S" | "V" | "U" | "D" | "R";
+export type Side = "S" | "V" | "U" | "D" | "R" | "C" | "A";
 const INK = "#1b1328";
-const SKIN: Record<Side, [string, string]> = { S: ["#efe6ff", "#d9c9ff"], V: ["#dff7ee", "#bfe9d8"], U: ["#f1ede8", "#ddd6ce"], D: ["#e6eeff", "#c9d8ff"], R: ["#ffe8ec", "#ffcdd6"] };
-const BG: Record<Side, string> = { S: "#9a86ff", V: "#34c79a", U: "#8f8a99", D: "#3d7bff", R: "#ff3b5c" };
-const TIE: Record<Side, string> = { S: "#7a62ff", V: "#13a37a", U: "#77717f", D: "#1f56d6", R: "#c8173d" };
+const SKIN: Record<Side, [string, string]> = { S: ["#efe6ff", "#d9c9ff"], V: ["#dff7ee", "#bfe9d8"], U: ["#f1ede8", "#ddd6ce"], D: ["#e6eeff", "#c9d8ff"], R: ["#ffe8ec", "#ffcdd6"], C: ["#dcf6ec", "#b9e8d6"], A: ["#fff0e0", "#ffd9b3"] };
+const BG: Record<Side, string> = { S: "#9a86ff", V: "#34c79a", U: "#8f8a99", D: "#3d7bff", R: "#ff3b5c", C: "#22b07d", A: "#f08a24" };
+const TIE: Record<Side, string> = { S: "#7a62ff", V: "#13a37a", U: "#77717f", D: "#1f56d6", R: "#c8173d", C: "#0e8a5f", A: "#c4650c" };
 const SHADE: Record<Shade, string> = {
   white: "#f6f3ef", silver: "#d8d5dc", gray: "#a9a5b0", salt: "#8e8996", dark: "#3b2f36", brown: "#6e4b35",
   auburn: "#8a4b33", blond: "#e8c57a", black: "#1c1620", red: "#b4532c",

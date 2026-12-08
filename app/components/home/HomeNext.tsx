@@ -48,6 +48,12 @@ export default function HomeNext() {
         </ul>
         <span className="hn-go">Every matchup and county</span>
       </Link>
+      <Link href="/impeachment-tracker" className="hn-card hn-imp" data-ev="Home next" data-ev-d='{"card":"impeachment"}'>
+        <span className="hn-eye"><i />New · the Impeachment Tracker</span>
+        <h2>Would Congress remove Trump?</h2>
+        <p>Every House member and senator, with their record and our call. The House impeaches on our count. The Senate falls three votes short.</p>
+        <span className="hn-go">See all 535 votes</span>
+      </Link>
     </section>
   );
 }

@@ -41,7 +41,7 @@ export const CONSULTING = [
 export const TOPICS = [
   { k: "videos", label: "New videos" },
   { k: "polls", label: "New On Point polls" },
-  { k: "majority", label: "Majority tracker changes" },
+  { k: "majority", label: "Senate tracker changes" },
   { k: "forecast", label: "2028 forecast updates" },
   { k: "workshops", label: "Workshop dates" },
 ] as const;

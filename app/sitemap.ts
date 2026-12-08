@@ -68,6 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u("/forecast/changelog", fc, "daily", 0.4),
     u("/polls", today, "daily", 0.9),
     u("/majority-tracker", today, "hourly", 1),
+    u("/impeachment-tracker", today, "daily", 1),
     u("/2028-presidential-candidates", today, "daily", 1),
     u("/2028", fc, "daily", 1),
     u("/polls/approval", today, "daily", 1),

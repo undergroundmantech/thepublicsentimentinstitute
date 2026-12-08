@@ -168,8 +168,9 @@ export const MENU: NavGroup[] = [
         { href: "/most-accurate-pollster", label: "Pollster ranking" },
         { href: "/forecast/2026", label: "The forecast as published" },
       ] },
-      { h: "Majority Tracker", href: "/majority-tracker", links: [
-        { href: "/majority-tracker", label: "Senate leader race", note: "Schumer vs Van Hollen", badge: "Live" },
+      { h: "Senate Trackers", href: "/impeachment-tracker", links: [
+        { href: "/majority-tracker", label: "Senate leader race", note: "Schumer won, 38 to 12" },
+        { href: "/impeachment-tracker", label: "Impeachment Tracker", note: "Would the Senate convict Trump?", badge: "New" },
       ] },
       { h: "Community", href: "/community", links: [
         { href: "/community", label: "Reader poll and contest", badge: "New" },

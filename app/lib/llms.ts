@@ -132,6 +132,7 @@ export function llmsText(full: boolean): string {
     `* 2026 forecast hub, every forecast on one board: ${U("/forecast")}`,
     `* Swingometer, shift any group of voters and watch every race and chamber move: ${U("/swingometer")}`,
     `* Majority Tracker, every Senate Democrat's projected vote for leader, Schumer against Van Hollen: ${U("/majority-tracker")}`,
+    `* Impeachment Tracker, how all 435 House members and 100 senators would vote on impeaching and removing Trump, with each member's record: the House impeaches 258 to 177 on our count and the Senate falls 3 short at 64 to 36: ${U("/impeachment-tracker")}`,
     `* Statewide offices forecast, attorney general, secretary of state and more: ${U("/forecast/statewide")}`,
     `* State legislative forecast, every chamber and district: ${U("/forecast/legislatures")}`,
     `* Ballot measure forecast: ${U("/forecast/measures")}`,
