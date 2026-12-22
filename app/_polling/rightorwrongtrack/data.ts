@@ -9,6 +9,12 @@ export const GOLD_STANDARD_NAMES = [
 ];
 
 export const RAW_POLLS: Poll[] = [
+  // ── Added Dec 22, 2026: polls released Nov 30 to Dec 20 ──
+  { pollster: "On Point Polling", endDate: "2026-12-20", sampleSize: 1754, sampleType: "RV", results: { RightTrack: 27.0, WrongTrack: 56.3 } },   // On Point Christmas national poll, Dec 20, registered voters; likely voters 29.1 to 57.5
+  { pollster: "Reuters/Ipsos", endDate: "2026-12-13", sampleSize: 1514, sampleType: "A", results: { RightTrack: 13, WrongTrack: 67 } },   // Dec 10 to 13, adults, from the Ipsos release
+  { pollster: "Emerson", endDate: "2026-12-07", sampleSize: 1000, sampleType: "RV", results: { RightTrack: 38, WrongTrack: 62 } },   // Dec 6 to 7, 1,000 voters
+  { pollster: "On Point Polling", endDate: "2026-12-05", sampleSize: 1009, sampleType: "RV", results: { RightTrack: 30.6, WrongTrack: 55.0 } },   // On Point national poll, Dec 5, registered voters
+  { pollster: "Cygnal (R)", endDate: "2026-12-03", sampleSize: 1500, sampleType: "LV", results: { RightTrack: 26, WrongTrack: 66 } },   // Dec 1 to 3, likely 2028 general election voters
   // ── Added Nov 21, 2026: Nov 16 releases, and the June through November polls the RealClearPolling list carries that were missing here ──
   { pollster: "Reuters/Ipsos", endDate: "2026-11-16", sampleSize: 1199, sampleType: "RV", results: { RightTrack: 14, WrongTrack: 70 } },   // Nov 13 to 16, registered voters; 13 to 68 among all 1,521 adults
   { pollster: "Echelon Insights (R)", endDate: "2026-11-16", sampleSize: 1027, sampleType: "LV", results: { RightTrack: 27, WrongTrack: 62 } },   // Nov 12 to 16, verified voters in the likely electorate

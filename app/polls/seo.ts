@@ -25,6 +25,7 @@ export type AvgSummary = {
 function subject(d: AggregateDef): { place?: string; office?: string; name: string } {
   const st = d.stateAbbr ? STATE_NAME[d.stateAbbr] : undefined;
   if (d.id === "generic-ballot") return { name: "2026 generic congressional ballot" };
+  if (d.id === "generic-ballot-2028") return { name: "2028 generic congressional ballot" };
   if (d.id === "trump-approval") return { name: "Donald Trump approval rating" };
   if (d.id === "vance-favorability") return { name: "JD Vance favorability" };
   if (d.id === "right-wrong-track") return { name: "Right track or wrong track" };

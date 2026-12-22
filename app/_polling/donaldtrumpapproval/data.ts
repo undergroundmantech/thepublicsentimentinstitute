@@ -7,6 +7,25 @@ export const GOLD_STANDARD_NAMES = [
 ];
 
 export const RAW_POLLS: Poll[] = [
+  // ── Added Dec 22, 2026: polls released Nov 30 to Dec 20 ──
+  { pollster: "On Point Polling", endDate: "2026-12-20", sampleSize: 1754, sampleType: "RV", results: { Approve: 41.0, Disapprove: 54.2 } },   // On Point Christmas national poll, Dec 20, registered voters, as published; likely voters 43.2 to 54.7
+  { pollster: "Morning Consult", endDate: "2026-12-20", sampleSize: 2209, sampleType: "RV", results: { Approve: 42, Disapprove: 56 } },   // Dec 18 to 20, registered voters
+  { pollster: "American Research Group", endDate: "2026-12-20", sampleSize: 1001, sampleType: "RV", results: { Approve: 29, Disapprove: 69 } },   // Dec 16 to 20, registered voters; 28 to 69 among all 1,100 adults
+  { pollster: "RMG Research", endDate: "2026-12-15", sampleSize: 2000, sampleType: "RV", results: { Approve: 43, Disapprove: 55 } },   // Dec 4 to 15, registered voters
+  { pollster: "Economist/YouGov", endDate: "2026-12-14", sampleSize: 1359, sampleType: "RV", results: { Approve: 39, Disapprove: 60 } },   // Dec 11 to 14, registered voters; 34 to 62 among all 1,606 adults
+  { pollster: "Echelon Insights (R)", endDate: "2026-12-14", sampleSize: 1010, sampleType: "LV", results: { Approve: 37, Disapprove: 61 } },   // Dec 10 to 14, verified voters in the likely electorate
+  { pollster: "FOX News", endDate: "2026-12-14", sampleSize: 1001, sampleType: "RV", results: { Approve: 38, Disapprove: 62 } },   // Dec 11 to 14, registered voters
+  { pollster: "Quinnipiac", endDate: "2026-12-14", sampleSize: 1054, sampleType: "RV", results: { Approve: 37, Disapprove: 57 } },   // Dec 10 to 14, registered voters
+  { pollster: "Reuters/Ipsos", endDate: "2026-12-13", sampleSize: 1514, sampleType: "A", results: { Approve: 32, Disapprove: 65 } },   // Dec 10 to 13, adults, from the Ipsos topline; registered voters 35 to 64
+  { pollster: "Morning Consult", endDate: "2026-12-13", sampleSize: 2202, sampleType: "RV", results: { Approve: 41, Disapprove: 57 } },   // Dec 11 to 13, registered voters
+  { pollster: "Marquette", endDate: "2026-12-09", sampleSize: 831, sampleType: "RV", results: { Approve: 34, Disapprove: 66 } },   // Dec 2 to 9, registered voters
+  { pollster: "CNBC", endDate: "2026-12-08", sampleSize: 1000, sampleType: "RV", results: { Approve: 39, Disapprove: 60 } },   // Dec 4 to 8, All America Economic Survey, registered voters
+  { pollster: "NBC News Decision Desk", endDate: "2026-12-07", sampleSize: 20080, sampleType: "A", results: { Approve: 36, Disapprove: 64 } },   // Nov 16 to Dec 7, adults, with SurveyMonkey
+  { pollster: "Emerson", endDate: "2026-12-07", sampleSize: 1000, sampleType: "RV", results: { Approve: 35, Disapprove: 57 } },   // Dec 6 to 7, 1,000 voters
+  { pollster: "Economist/YouGov", endDate: "2026-12-07", sampleSize: 1374, sampleType: "RV", results: { Approve: 38, Disapprove: 60 } },   // Dec 4 to 7, registered voters
+  { pollster: "Reuters/Ipsos", endDate: "2026-12-07", sampleSize: 3227, sampleType: "RV", results: { Approve: 35, Disapprove: 64 } },   // Dec 2 to 7, the large sample survey, registered voters
+  { pollster: "RMG Research", endDate: "2026-12-07", sampleSize: 2000, sampleType: "RV", results: { Approve: 42, Disapprove: 55 } },   // Nov 30 to Dec 7, registered voters
+  { pollster: "On Point Polling", endDate: "2026-12-05", sampleSize: 1009, sampleType: "RV", results: { Approve: 40.6, Disapprove: 55.5 } },   // On Point national poll, Dec 5, registered voters, as published
   // ── Added Nov 21, 2026: polls released Nov 17 to 20 ──
   { pollster: "Emerson", endDate: "2026-11-16", sampleSize: 1000, sampleType: "RV", results: { Approve: 37, Disapprove: 54 } },   // Nov 14 to 16, 1,000 voters matched to the voter file
   { pollster: "Economist/YouGov", endDate: "2026-11-16", sampleSize: 1386, sampleType: "RV", results: { Approve: 37, Disapprove: 62 } },   // Nov 13 to 16, registered voters; 35 to 61 among all 1,628 citizens

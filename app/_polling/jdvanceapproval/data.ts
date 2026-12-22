@@ -8,6 +8,8 @@ export const GOLD_STANDARD_NAMES = [
 ];
 
 export const RAW_POLLS: Poll[] = [
+  // ── Added Dec 22, 2026 ──
+  { pollster: "Cygnal (R)", endDate: "2026-12-03", sampleSize: 1500, sampleType: "LV", results: { Favorable: 39, Unfavorable: 54 } },   // Dec 1 to 3, likely 2028 general election voters
   // ── Added Nov 21, 2026: post midterm favorability ──
   { pollster: "Reuters/Ipsos", endDate: "2026-11-16", sampleSize: 1199, sampleType: "RV", results: { Favorable: 39, Unfavorable: 55 } },   // Nov 13 to 16, registered voters; 35 to 53 among all 1,521 adults
   { pollster: "Economist/YouGov", endDate: "2026-11-16", sampleSize: 1386, sampleType: "RV", results: { Favorable: 38, Unfavorable: 56 } },   // Nov 13 to 16, registered voters; 35 to 52 among all 1,628 citizens

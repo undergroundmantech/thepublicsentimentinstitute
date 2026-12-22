@@ -93,6 +93,7 @@ export const SENATORS: Senator[] = [
 
 /** The latest in the race, newest first: date, what happened, the source and its link. */
 export const NEWS: [string, string, string, string][] = [
+  ["2026-12-06", "Five days after winning the vote, Schumer says he will not seek reelection in 2028 and will serve the next two years as majority leader. Alexandria Ocasio-Cortez announces a run for his seat on Dec 8.", "Reuters", "https://www.reuters.com/world/us/senator-chuck-schumer-retire-2028-nyt-reports-2026-12-06"],
   ["2026-12-01", "Senate Democrats reelect Chuck Schumer as leader on a secret ballot, 38 votes to Chris Van Hollen's 12. Our final count had Schumer at 39, one vote off.", "The Hill", "https://thehill.com/homenews/senate/6251171-schumer-wins-senate-democrat-leader-van-hollen/"],
   ["2026-11-19", "Elissa Slotkin endorses Chris Van Hollen for majority leader over Schumer, the first moderate to back the challenge publicly.", "Politics & Poll Tracker on X", "https://x.com/PollTracker2024"],
   ["2026-11-18", "Prediction market traders put Schumer at 91 percent to be the next majority leader and Van Hollen at 8.", "Kalshi News", "https://news.kalshi.com/p/senate-majority-leader-odds-schumer-91-van-hollen"],

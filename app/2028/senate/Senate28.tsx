@@ -108,7 +108,7 @@ export default function Senate28({ sen, pairs, keys, sig, ev, D, R, odds }: { se
       <>
         <div className="x28-tiph"><b>{name}</b><span>{STATE_NAME[st]} Senate</span></div>
         {tipK(c.pres, c.off, c.sen)}
-        <div className="x28-tipf">{["AK", "CT", "NH", "VT"].includes(st) ? "Results here come by town or statewide, so the county split ticket is the state's own." : `The county's own split from the seat's ${c.r.last_year} race, ${Math.round((c.r.status * sen.county.k_run + (1 - c.r.status) * sen.county.k_open) * 100)}% of it carried over, on top of the state's.`}</div>
+        <div className="x28-tipf">{["AK", "CT", "NH", "VT"].includes(st) ? "Results here come by town or statewide, so the county split ticket is the state's own." : st === "TN" ? "County results from this seat's 2024 race are not loaded yet, so the county split ticket is the state's own." : `The county's own split from the seat's ${c.r.last_year} race, ${Math.round((c.r.status * sen.county.k_run + (1 - c.r.status) * sen.county.k_open) * 100)}% of it carried over, on top of the state's.`}</div>
       </>
     );
   };
@@ -219,7 +219,7 @@ export default function Senate28({ sen, pairs, keys, sig, ev, D, R, odds }: { se
             <p>Same as president is the plain rule that a Senate race votes like the presidential race plus that year&apos;s average gap. The race level error, {sen.sd_race.toFixed(1)} points, comes from these misses; a further {sen.sd_senate_nat.toFixed(1)} point shock moves every Senate race together, on top of the presidential model&apos;s own state and national error. The 2026 Senate model missed by 4.0 on average, inside that range.</p>
           </div>
         </div>
-        <p className="sn-note">Seats not up: the 33 class 1 seats from 2024, independents counted with Democrats, and the 33 class 2 seats from 2026. Candidates are not named yet, so the forecast reads the seat and the incumbent, not the challenger. Statuses as of November 24, 2026, from public reporting on each senator&apos;s plans. See the <Link href="/2028/general">general election</Link> for the presidential map.</p>
+        <p className="sn-note">Seats not up: the 33 class 1 seats from 2024, independents counted with Democrats, and the 33 class 2 seats from 2026. Candidates are not named yet, so the forecast reads the seat and the incumbent, not the challenger. Statuses as of December 22, 2026, from public reporting on each senator&apos;s plans. See the <Link href="/2028/general">general election</Link> for the presidential map.</p>
       </section>
     </>
   );

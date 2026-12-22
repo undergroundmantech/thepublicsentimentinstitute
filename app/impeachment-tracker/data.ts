@@ -8,7 +8,7 @@ export type Party = "D" | "R" | "I";
 export type Tier = "stated" | "high" | "med" | "low";
 export type Senator = { name: string; last: string; st: string; party: Party; pick: Pick; tier: Tier; note: string; toon?: string; isNew?: boolean };
 
-export const UPDATED = "2026-12-08";
+export const UPDATED = "2026-12-22";
 /** The day the new Congress, and its Democratic House and Senate, is sworn in. */
 export const SWORN_IN = "2027-01-03";
 export const NEED = 67;
@@ -41,7 +41,7 @@ export const SENATORS: Senator[] = [
   s("Ron Wyden", "OR", "D", "C", "stated", "Called for impeachment or the 25th Amendment, April 2026. " + V20),
   s("Andy Kim", "NJ", "D", "C", "stated", "I certainly think the president should be removed. He's unfit for office, Fox News Digital, April 9 2026. " + H19),
   s("Jon Ossoff", "GA", "D", "C", "high", "His misconduct has already exceeded any prior standard for impeachment, CNN Oct 26 2026, and he would weigh articles as a juror. Said in 2025 he strongly supported impeachment. " + V21),
-  s("Chuck Schumer", "NY", "D", "C", "high", "Reelected leader Dec 1. Has not endorsed the calls for impeachment, preferring war powers votes and investigations. " + V20),
+  s("Chuck Schumer", "NY", "D", "C", "high", "Reelected leader Dec 1 and said Dec 6 he will not run again in 2028. Has not endorsed the calls for impeachment, preferring war powers votes and investigations. " + V20),
   s("Sheldon Whitehouse", "RI", "D", "C", "high", "Called the push for removal not realistic in April 2026, a judgment on the votes, not the merits. " + V20),
   s("Bernie Sanders", "VT", "I", "C", "high", V20),
   s("Elizabeth Warren", "MA", "D", "C", "high", "Incoming Banking chair, leading the Nvidia and export control probe. " + V20),
@@ -88,7 +88,7 @@ export const SENATORS: Senator[] = [
   s("Annie Andrews", "SC", "D", "C", "med", "Senator elect who won South Carolina, a deep Trump state.", { isNew: true }),
   s("Mary Peltola", "AK", "D", "C", "med", "Senator elect who beat Dan Sullivan. Works across the aisle in a Trump state.", { isNew: true }),
   s("Josh Turek", "IA", "D", "C", "med", "Senator elect from Iowa, a Trump state.", { isNew: true }),
-  s("Minnesota appointee", "MN", "D", "C", "med", "Amy Klobuchar, who voted to convict in 2020 and 2021, becomes governor in January. A Democrat is appointed to her seat until a 2027 special election.", { toon: "Generic appointee", isNew: true }),
+  s("Kelly Morrison", "MN", "D", "C", "high", "Named Dec 21 by Amy Klobuchar to fill her seat once Klobuchar is sworn in as governor on Jan 4, and serves until a special election on Nov 2 2027. In the House she voted against killing impeachment in December 2025 and September 2026.", { toon: "Generic appointee", isNew: true }),
   s("Adam Hamilton", "KS", "D", "C", "low", "Senator elect and a moderate from Kansas, a deep Trump state. Said in the campaign he would not back Schumer.", { isNew: true }),
   s("Scott Colom", "MS", "D", "C", "low", "Senator elect from Mississippi, the reddest state a Democrat flipped, after a race decided by a sliver.", { isNew: true }),
   s("John Fetterman", "PA", "D", "A", "low", "Said calls to impeach Trump over the Iran strikes were not going anywhere, June 2025, and warned Van Hollen's bid could push him out of the party. The likeliest Democrat to break."),
@@ -147,6 +147,8 @@ export const SENATORS: Senator[] = [
 /** Where an impeachment stands in the House. Newest first: date, what happened, the source and its link. */
 export const HOUSE: [string, string, string, string][] = [
   ["2027-01-03", "Democrats take over the House. Jamie Raskin is in line to chair the Judiciary Committee, where articles would start.", "Politico via Yahoo", "https://www.yahoo.com/news/politics/articles/house-democrats-wary-ways-impeaching-094500375.html"],
+  ["2026-12-10", "Steve Cohen reads 26 articles of impeachment on the House floor as a privileged notice. The House has not voted on them.", "Rep. Steve Cohen", "https://cohen.house.gov/media-center/press-releases/congressman-cohen-reads-his-articles-impeachment-against-trump-house"],
+  ["2026-12-09", "The Republican House tables Al Green's fourth set of articles, 232 to 149, with 44 voting present. Eighteen Democrats vote to table.", "Congress.gov", "https://www.congress.gov/bill/119th-congress/house-resolution/1690/all-info"],
   ["2026-09-24", "Steve Cohen introduces comprehensive articles of impeachment.", "Impeach Trump Again tracker", "https://www.impeachtrumpagain.org/tracker"],
   ["2026-09-15", "The Republican House tables Al Green's third set of articles, 232 to 147.", "House Clerk via Impeach Trump Again", "https://www.impeachtrumpagain.org/tracker"],
   ["2025-12-11", "The House tables Green's second set, 237 to 140, with Democratic leaders voting present.", "The Hill", "https://thehill.com/homenews/house/5644815-al-green-trump-impeachment-articles/"],
@@ -155,6 +157,11 @@ export const HOUSE: [string, string, string, string][] = [
 
 /** The latest, newest first: date, what happened, the source and its link. */
 export const NEWS: [string, string, string, string][] = [
+  ["2026-12-21", "Amy Klobuchar names Rep. Kelly Morrison to her Senate seat. Morrison voted against killing impeachment in the House in December 2025 and September 2026.", "AP", "https://apnews.com/4b46baf00e89d047188cf4fd82796270"],
+  ["2026-12-17", "Congress overrides Trump's veto of the second Epstein files bill, 415 to 5 in the House and 98 to 1 in the Senate. It is the first override of his second term, and Tommy Tuberville is the only senator to side with him.", "NPR", "https://www.npr.org/2026/12/17/nx-s1-6083878/donald-trump-jeffrey-epstein"],
+  ["2026-12-10", "Steve Cohen reads 26 articles of impeachment on the House floor, a speech of one hour and 46 minutes.", "Rep. Steve Cohen", "https://cohen.house.gov/media-center/press-releases/congressman-cohen-reads-his-articles-impeachment-against-trump-house"],
+  ["2026-12-09", "The House tables Al Green's fourth impeachment resolution, 232 to 149 with 44 voting present. Democratic leaders vote present.", "CBS News", "https://www.cbsnews.com/news/house-trump-impeachment-al-green/"],
+  ["2026-12-06", "Chuck Schumer says he will not seek reelection in 2028 and will serve the next two years as majority leader.", "Reuters", "https://www.reuters.com/world/us/senator-chuck-schumer-retire-2028-nyt-reports-2026-12-06"],
   ["2026-12-03", "Al Green gives notice of a fourth privileged impeachment resolution against Trump, built on the Iran war and quoting Hegseth and Rubio. It would force another floor vote in the lame duck Republican House.", "Congressional Record", "https://www.govinfo.gov/content/pkg/CREC-2026-12-03/html/CREC-2026-12-03-pt1-PgH6530.htm"],
   ["2026-12-01", "Senate Democrats reelect Chuck Schumer as leader, 38 to 12. The caucus that would sit as jurors holds 56 seats.", "The Hill", "https://thehill.com/homenews/senate/6251171-schumer-wins-senate-democrat-leader-van-hollen/"],
   ["2026-11-23", "Trump says he convinced Nvidia's board to reinstate Jensen Huang. Republican senators John Curtis, Pete Ricketts and Kevin Cramer publicly question the move.", "ABC News", "https://abcnews.com/Politics/republicans-condemn-jensen-huangs-reinstatement-nvidia-after-trump/story?id=138384161"],

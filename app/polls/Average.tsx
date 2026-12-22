@@ -36,7 +36,7 @@ export default function Average({ id }: { id: string }) {
   const def = aggById(id);
   const s = def ? avgSummary(def) : null;
   const crumbs: [string, string][] = [["Home", "/"], ["Polls", "/polls"]];
-  if (s?.def.category === "2028") crumbs.push(["2028", "/polls/2028"]);
+  if (s?.def.category === "2028" || s?.def.category === "2028 House") crumbs.push(["2028", "/polls/2028"]);
   if (s) crumbs.push([s.headline, s.path]);
   return (
     <>

@@ -12,7 +12,7 @@ import "./sen28.css";
 // ticket offset fit on the 2016 and 2024 Senate classes (scratchpad s28/model.py writes public/forecast/2028/senate.json).
 export const metadata: Metadata = seo({
   title: "2028 Senate forecast: every race, with the split ticket effect",
-  description: "The 34 Senate seats up in 2028, forecast on top of the presidential race. Pick the presidential matchup, move the national environment and see how far each Senate race runs ahead of or behind the top of the ticket.",
+  description: "The 35 Senate seats up in 2028, the Tennessee special included, forecast on top of the presidential race. Pick the presidential matchup, move the national environment and see how far each Senate race runs ahead of or behind the top of the ticket.",
   path: "/2028/senate",
   keywords: ["2028 Senate forecast", "2028 Senate map", "2028 Senate races", "split ticket voting", "Senate control 2028"],
 });

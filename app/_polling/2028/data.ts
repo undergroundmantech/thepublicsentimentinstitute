@@ -13,6 +13,16 @@ export type Poll2028 = Poll & { startDate?: string; sampleImputed?: boolean };
 
 /** 2028 Republican presidential primary, national. */
 export const R_PRIMARY_2028: Poll2028[] = [
+  // On Point Polling Christmas national survey, Dec 20 2026, registered voters, as published
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 597, "sampleType": "RV", "results": {"Vance": 30.8, "Rubio": 25.8, "DeSantis": 9.2, "Cruz": 6.0, "Huckabee Sanders": 2.8, "Kemp": 1.8, "Youngkin": 1.7, "Cotton": 1.5, "Rand Paul": 1.2, "Other": 2.9, "Undecided": 14.5, "McEntee": 1.3, "Bacon": 0.3}},
+  // Added Dec 22 2026: public national polls fielded Nov 19 to Dec 14, from pollsters this average already lists
+  {"pollster": "Echelon Insights", "startDate": "2026-12-10", "endDate": "2026-12-14", "sampleSize": 398, "sampleType": "LV", "results": {"Vance": 34.0, "Rubio": 31.0, "DeSantis": 12.0, "Kennedy": 2.0, "Cruz": 2.0, "Carlson": 2.0, "John Kennedy": 2.0, "Massie": 1.0, "Rand Paul": 1.0, "Kemp": 1.0, "Hawley": 1.0, "Undecided": 8.0}},
+  {"pollster": "Clarity Campaign Labs (D)", "startDate": "2026-12-04", "endDate": "2026-12-11", "sampleSize": 428, "sampleType": "LV", "results": {"Vance": 31.0, "Trump Jr.": 21.0, "Rubio": 17.0, "DeSantis": 10.0, "Cruz": 5.0, "Kennedy": 4.0, "Carlson": 1.0, "Undecided": 9.0}},
+  // On Point Polling national survey, Dec 5 2026, registered voters, as published in the crosstabs
+  {"pollster": "On Point Polling", "startDate": "2026-12-05", "endDate": "2026-12-05", "sampleSize": 346, "sampleType": "RV", "results": {"Vance": 29.4, "Rubio": 24.7, "DeSantis": 11.4, "Cruz": 6.2, "Youngkin": 1.8, "Kemp": 1.7, "Cotton": 1.6, "Hawley": 0.5, "Huckabee Sanders": 0.4, "Other": 3.5, "Undecided": 17.2, "McEntee": 1.6, "Bacon": 0.0}},
+  {"pollster": "Yale Youth Poll", "startDate": "2026-11-10", "endDate": "2026-11-24", "sampleSize": 1087, "sampleType": "RV", "results": {"Rubio": 28.1, "Vance": 25.8, "DeSantis": 15.3, "Trump Jr.": 4.0, "Kennedy": 3.6, "Haley": 3.5, "Cruz": 2.1}},
+  {"pollster": "Manhattan Institute", "startDate": "2026-11-19", "endDate": "2026-11-23", "sampleSize": 588, "sampleType": "RV", "results": {"Rubio": 41.6, "DeSantis": 17.4, "Vance": 16.8, "Trump Jr.": 2.3, "Massie": 2.0, "Hawley": 1.9, "Kennedy": 1.3, "John Kennedy": 1.1, "Huckabee Sanders": 0.6, "Cruz": 0.6, "Carlson": 0.2, "Youngkin": 0.2}},
+  {"pollster": "HarrisX (Harvard)", "startDate": "2026-11-20", "endDate": "2026-11-23", "sampleSize": 800, "sampleType": "RV", "results": {"Vance": 37.0, "Rubio": 28.0, "Trump Jr.": 17.0, "Kennedy": 6.0, "Haley": 4.0, "Carlson": 3.0}, "sampleImputed": true},
   // Added Nov 21 2026: Echelon Insights Nov 12 to 16, 397 Republicans and leaners in the likely electorate
   {"pollster": "Echelon Insights", "startDate": "2026-11-12", "endDate": "2026-11-16", "sampleSize": 397, "sampleType": "LV", "results": {"Vance": 40.0, "Rubio": 26.0, "DeSantis": 12.0, "Kennedy": 4.0, "Huckabee Sanders": 2.0, "Carlson": 1.0, "Cruz": 1.0, "Greene": 1.0, "John Kennedy": 1.0, "Youngkin": 1.0, "Rand Paul": 1.0, "Other": 2.0, "Undecided": 8.0}},
   // Emerson College Nov 14 to 16, about 418 Republican primary and caucus voters, the list question
@@ -158,6 +168,16 @@ export const R_PRIMARY_2028: Poll2028[] = [
 
 /** 2028 Democratic presidential primary, national. */
 export const D_PRIMARY_2028: Poll2028[] = [
+  // On Point Polling Christmas national survey, Dec 20 2026, registered voters, as published
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 886, "sampleType": "RV", "results": {"Harris": 27.8, "Newsom": 14.5, "Buttigieg": 9.4, "Kelly": 6.4, "Shapiro": 6.0, "Ossoff": 5.5, "Booker": 3.4, "Pritzker": 3.4, "Beshear": 2.1, "Khanna": 0.9, "Other": 1.7, "Undecided": 11.0, "El-Sayed": 8.0}},
+  // Added Dec 22 2026: public national polls fielded Nov 19 to Dec 14, from pollsters this average already lists
+  {"pollster": "Echelon Insights", "startDate": "2026-12-10", "endDate": "2026-12-14", "sampleSize": 514, "sampleType": "LV", "results": {"Harris": 21.0, "Newsom": 16.0, "Buttigieg": 14.0, "Ossoff": 9.0, "Kelly": 6.0, "Shapiro": 4.0, "Booker": 4.0, "Beshear": 3.0, "Pritzker": 3.0, "Moore": 1.0, "Warnock": 1.0, "Khanna": 1.0, "El-Sayed": 7.0}},
+  {"pollster": "Morning Consult", "startDate": "2026-12-11", "endDate": "2026-12-13", "sampleSize": 965, "sampleType": "RV", "results": {"Harris": 24.0, "Newsom": 16.0, "Buttigieg": 10.0, "Ocasio-Cortez": 8.0, "Ossoff": 8.0, "Shapiro": 5.0, "Beshear": 3.0, "Booker": 3.0, "Pritzker": 2.0}, "sampleImputed": true},
+  // On Point Polling national survey, Dec 5 2026, registered voters, as published in the crosstabs
+  {"pollster": "On Point Polling", "startDate": "2026-12-05", "endDate": "2026-12-05", "sampleSize": 519, "sampleType": "RV", "results": {"Harris": 23.5, "Ocasio-Cortez": 10.9, "Buttigieg": 9.2, "Ossoff": 8.8, "Newsom": 8.4, "Shapiro": 4.8, "Pritzker": 4.6, "Kelly": 4.1, "Beshear": 3.7, "Booker": 1.9, "Van Hollen": 1.6, "Khanna": 0.6, "Other": 1.8, "Undecided": 16.3}},
+  {"pollster": "Yale Youth Poll", "startDate": "2026-11-10", "endDate": "2026-11-24", "sampleSize": 2027, "sampleType": "RV", "results": {"Buttigieg": 15.8, "Harris": 13.9, "Ocasio-Cortez": 11.4, "Ossoff": 11.0, "Newsom": 8.2, "Kelly": 6.7, "Shapiro": 2.7, "Booker": 2.4, "Beshear": 2.2}},
+  {"pollster": "Manhattan Institute", "startDate": "2026-11-19", "endDate": "2026-11-23", "sampleSize": 840, "sampleType": "RV", "results": {"Ocasio-Cortez": 15.0, "Ossoff": 13.0, "Buttigieg": 11.0, "Harris": 8.0, "Newsom": 7.0, "Kelly": 5.0, "Booker": 3.0, "Pritzker": 2.0, "Shapiro": 1.0, "Beshear": 1.0}},
+  {"pollster": "HarrisX (Harvard)", "startDate": "2026-11-20", "endDate": "2026-11-23", "sampleSize": 800, "sampleType": "RV", "results": {"Harris": 34.0, "Newsom": 20.0, "Ocasio-Cortez": 11.0, "Buttigieg": 9.0, "Ossoff": 9.0, "Shapiro": 6.0, "Pritzker": 3.0, "Beshear": 2.0}, "sampleImputed": true},
   // Added Nov 21 2026: Echelon Insights Nov 12 to 16, 531 Democrats and leaners in the likely electorate
   {"pollster": "Echelon Insights", "startDate": "2026-11-12", "endDate": "2026-11-16", "sampleSize": 531, "sampleType": "LV", "results": {"Harris": 19.0, "Buttigieg": 15.0, "Newsom": 11.0, "Ocasio-Cortez": 10.0, "Ossoff": 10.0, "Kelly": 5.0, "Shapiro": 4.0, "Pritzker": 3.0, "Beshear": 2.0, "Whitmer": 2.0, "Booker": 2.0, "Khanna": 1.0, "Warnock": 1.0, "Other": 1.0, "Undecided": 13.0}},
   // Emerson College Nov 14 to 16, Democratic primary voters, the list question; subsample size not published
@@ -305,6 +325,22 @@ export const D_PRIMARY_2028: Poll2028[] = [
 
 /** 2028 general election head to heads, national. Each row is one matchup of one poll. */
 export const GENERAL_2028: Poll2028[] = [
+  // On Point Polling Christmas national survey, Dec 20 2026, 1,754 registered voters, leaned
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"Vance": 38.3, "Ossoff": 49.2}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"Vance": 39.9, "Newsom": 48.2}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"Vance": 38.2, "Buttigieg": 48.4}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"Vance": 39.1, "Harris": 49.4}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"Rubio": 38.8, "Ossoff": 47.7}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"Rubio": 39.8, "Newsom": 47.0}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"Rubio": 37.7, "Buttigieg": 48.8}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"Rubio": 38.7, "Harris": 49.0}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"McEntee": 34.8, "Ossoff": 48.0}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"McEntee": 35.9, "Newsom": 48.1}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"McEntee": 35.4, "Buttigieg": 47.6}},
+  {"pollster": "On Point Polling", "startDate": "2026-12-20", "endDate": "2026-12-20", "sampleSize": 1754, "sampleType": "RV", "results": {"McEntee": 37.2, "Harris": 48.4}},
+  // Added Dec 22 2026: Emerson College Dec 6 to 7 and Manhattan Institute Nov 19 to 23
+  {"pollster": "Emerson College", "startDate": "2026-12-06", "endDate": "2026-12-07", "sampleSize": 1000, "sampleType": "RV", "results": {"Vance": 38.8, "Newsom": 49.8}},
+  {"pollster": "Manhattan Institute", "startDate": "2026-11-19", "endDate": "2026-11-23", "sampleSize": 1518, "sampleType": "RV", "results": {"Vance": 42.0, "Newsom": 48.0}},
   // Added Nov 21 2026: general election matchups from October and early November releases that were missing here
   {"pollster": "McLaughlin & Associates", "startDate": "2026-10-30", "endDate": "2026-11-05", "sampleSize": 1000, "sampleType": "LV", "results": {"Vance": 49.0, "Ocasio-Cortez": 39.0}},
   {"pollster": "McLaughlin & Associates", "startDate": "2026-10-30", "endDate": "2026-11-05", "sampleSize": 1000, "sampleType": "LV", "results": {"Rubio": 48.0, "Ocasio-Cortez": 38.0}},

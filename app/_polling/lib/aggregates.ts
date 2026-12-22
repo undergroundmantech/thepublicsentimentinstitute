@@ -12,6 +12,7 @@ import { RAW_POLLS as TRUMP, GOLD_STANDARD_NAMES as TRUMP_GOLD } from "../donald
 import { RAW_POLLS as VANCE, GOLD_STANDARD_NAMES as VANCE_GOLD } from "../jdvanceapproval/data";
 import { RAW_POLLS as TRACK, GOLD_STANDARD_NAMES as TRACK_GOLD } from "../rightorwrongtrack/data";
 import { GENERAL_2028_AGGS, PRIMARY_2028_MULTI } from "../2028/matchups";
+import { GENERIC_2028 } from "../2028/generic";
 import { GOLD_2026, LEAN_CAL_2026 } from "./ratings2026";
 
 // 2025 governor races
@@ -334,6 +335,20 @@ const RAW_AGGREGATES: AggregateDef[] = [
     polls: GENERIC, gold: GENERIC_GOLD, goldMult: 2,
   },
   {
+    id: "generic-ballot-2028",
+    label: "2028 Generic Ballot",
+    category: "2028 House",
+    title: "2028 national generic ballot",
+    subtitle: "A daily weighted average of every national poll of the 2028 House generic ballot, on the On Point model: recency, sample size, voter screen and pollster grade.",
+    unit: "%",
+    keyA: "Democrats", keyB: "Republicans",
+    seriesA: { label: "Democrats", color: BLUE },
+    seriesB: { label: "Republicans", color: RED },
+    marginLabel: "Margin",
+    fmtMargin: (n) => (Math.abs(n) < 0.05 ? "Even" : n > 0 ? `D+${n.toFixed(1)}` : `R+${Math.abs(n).toFixed(1)}`),
+    polls: GENERIC_2028, gold: GENERIC_GOLD, goldMult: 2,
+  },
+  {
     id: "trump-approval",
     label: "Trump Approval",
     category: "Approval",
@@ -481,7 +496,7 @@ function cleanPolls(d: AggregateDef, calibrated = d.category === "2028"): Poll[]
 }
 
 // Nov 13 2026: the national averages weight up the 2026 Gold Standard (ratings2026.ts) in place of their old lists
-const GOLD_CATS = new Set(["Approval", "2026 House", "National mood", "2028"]);
+const GOLD_CATS = new Set(["Approval", "2026 House", "National mood", "2028", "2028 House"]);
 export const AGGREGATES: AggregateDef[] = RAW_AGGREGATES.map((d) => ({ ...d, gold: GOLD_CATS.has(d.category) ? GOLD_2026 : d.gold, polls: cleanPolls(d) }));
 /** Nov 13 2026: the 2026 Senate and governor averages closed with the election. They stay in AGGREGATES for the
  *  forecast race pages and are kept off the polling desk, which reads DESK_AGGREGATES. */

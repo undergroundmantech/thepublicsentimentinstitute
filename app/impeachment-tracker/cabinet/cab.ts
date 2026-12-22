@@ -3,7 +3,7 @@
 // tracker: stated positions from the record, everything else an On Point estimate labeled with our confidence.
 import { SENATORS, type Pick, type Senator, type Tier } from "../data";
 
-export const CAB_UPDATED = "2026-12-08";
+export const CAB_UPDATED = "2026-12-22";
 
 export type Status = "voted" | "filed" | "calls" | "none";
 export const STATUS: Record<Status, { label: string; cls: string }> = {
@@ -28,6 +28,7 @@ export const OFFICIALS: Official[] = [
     call: "We project the Democratic House impeaches Hegseth in 2027. In the Senate our count reaches 65 of the 67 needed to convict and remove him, 2 short, closer than any Trump count has come. The full seat by seat projection is below.",
     timeline: [
       ["2027-01-03", "Democrats take both chambers. Jeffries, in line for speaker, says Hegseth has got to go.", "ABC News", "https://abcnews.com/Politics/im-hard-hakeem-jeffries-announces-support-hegseth-impeachment/story?id=137952235"],
+      ["2026-12-20", "Republican senators say Trump may be stuck with Hegseth, since a Democratic Senate would make a replacement hard to confirm.", "The Hill", "https://thehill.com/homenews/senate/6292217-gop-fear-democrat-senate-control"],
       ["2026-11-10", "The Republican House votes 211 to 204 to send the articles to the Judiciary Committee, shelving them for the rest of this Congress. Massie is the only Republican to vote no.", "ABC News", "https://abcnews.com/US/hegseth-dismisses-impeachment-effort-political-spectacle/story?id=138002466"],
       ["2026-11-09", "Massie reintroduces his eight articles as a privileged resolution, forcing a vote within two legislative days.", "Roll Call", "https://rollcall.com/2026/11/09/massie-moves-to-force-hegseth-impeachment-vote/"],
       ["2026-11-08", "Hakeem Jeffries on ABC: I am a hard yes. Pete Hegseth has got to go.", "ABC News", "https://abcnews.com/Politics/im-hard-hakeem-jeffries-announces-support-hegseth-impeachment/story?id=137952235"],
@@ -113,9 +114,15 @@ export const OFFICIALS: Official[] = [
   },
   {
     slug: "howard-lutnick", name: "Howard Lutnick", office: "Secretary of Commerce", since: "February 2025",
-    status: "none", resolutions: 0,
-    blurb: "No articles of impeachment and no removal calls from members of Congress. The Nvidia and export control fight runs through his department, and Elizabeth Warren's Banking committee will have questions.",
-    call: "No effort. Watch the Nvidia hearings.",
+    status: "calls", resolutions: 0,
+    blurb: "No articles have been filed, but the calls have started. After Nvidia's advanced chips were diverted to China, Lutnick took a bipartisan grilling at the Senate Banking Committee on December 17. Andy Kim called on him to resign, Yassamin Ansari says he absolutely should be impeached, and Republicans including John Kennedy and Tim Scott criticized him in public.",
+    call: "Watch the House in January. Democrats say impeachment is not off the table, and Republican senators are already on the record against him.",
+    timeline: [
+      ["2026-12-20", "Republican senators worry Trump will keep Lutnick because a Democratic Senate would make a replacement hard to confirm. Some Democrats are floating articles of impeachment.", "The Hill", "https://thehill.com/homenews/senate/6292217-gop-fear-democrat-senate-control"],
+      ["2026-12-17", "Lutnick testifies to Senate Banking for more than three hours on Nvidia chips diverted to China. Andy Kim calls on him to resign and Lisa Blunt Rochester says he is not fit for the job.", "NPR", "https://www.npr.org/2026/12/17/nx-s1-6078568/takeaways-lutnick-commerce-senate-nvidia"],
+      ["2026-12-14", "Yassamin Ansari, who led a push to impeach Hegseth, says Lutnick absolutely should be impeached.", "Semafor", "https://www.semafor.com/article/12/14/2026/some-democrats-float-impeaching-lutnick"],
+      ["2026-12-04", "Senate Banking votes unanimously to authorize a subpoena for Lutnick's Dec 17 testimony.", "Axios", "https://www.axios.com/2026/12/04/senate-republicans-lutnick-nvidia-remove"],
+    ],
   },
   {
     slug: "keith-sonderling", name: "Keith Sonderling", office: "Secretary of Labor", since: "April 2026",

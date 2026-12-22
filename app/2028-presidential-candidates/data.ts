@@ -1,7 +1,7 @@
 // Who is running for president in 2028: every name in the conversation, by party and by how real the candidacy is.
 // To update: edit a row and the UPDATED date. Statuses follow what each person has said in public, as reported.
 
-export const UPDATED = "2026-11-18";
+export const UPDATED = "2026-12-22";
 export const ELECTION = "2028-11-07";
 
 export type Status = "declared" | "likely" | "possible" | "out";
@@ -19,34 +19,36 @@ const c = (party: Cand["party"], name: string, role: string, status: Status, not
 
 export const CANDS: Cand[] = [
   // ---------------- Democrats
-  c("D", "Alexandria Ocasio-Cortez", "U.S. Representative, New York", "likely", "Reelected in November and has filed for reelection. New York City DSA voted Nov 14 to urge her to run in 2028. Has said she has not ruled out a run.", "Is AOC running for president in 2028?"),
+  c("D", "Alexandria Ocasio-Cortez", "U.S. Representative, New York", "out", "Announced Dec 8 she will run for the Senate in 2028, for the seat Chuck Schumer is leaving, and will not run for president.", "Is AOC running for president in 2028?"),
   c("D", "Gavin Newsom", "Governor of California", "likely", "Says he will decide in late January 2027, and said in September he would not run if Kamala Harris does.", "Is Gavin Newsom running for president in 2028?"),
-  c("D", "Kamala Harris", "Former Vice President", "likely", "Passed on the 2026 California governor race and says she is thinking about 2028.", "Is Kamala Harris running in 2028?"),
+  c("D", "Kamala Harris", "Former Vice President", "likely", "Passed on the 2026 California governor race. Said Dec 16 she is actively thinking about a run and has not decided.", "Is Kamala Harris running in 2028?"),
   c("D", "Josh Shapiro", "Governor of Pennsylvania", "likely", "Reelected in November. Says the decision is one he will make with his family."),
   c("D", "Pete Buttigieg", "Former Transportation Secretary", "likely", "Said in Denver on Nov 14 he will have no news on 2028 any time soon, and has not ruled it out.", "Is Pete Buttigieg running in 2028?"),
   c("D", "JB Pritzker", "Governor of Illinois", "possible", "Reelected to a third term. Has traveled to early states and says he can't rule anything out."),
-  c("D", "Andy Beshear", "Governor of Kentucky", "possible", "Openly weighing a run and says he will decide after his term as Democratic Governors Association chair."),
-  c("D", "Ro Khanna", "U.S. Representative, California", "possible", "Says the midterms made a run more likely than not and that he will decide after the holidays. Allies launched a draft committee."),
+  c("D", "Andy Beshear", "Governor of Kentucky", "likely", "CNN reported Dec 19 that he is stepping up preparations to launch a campaign early in 2027."),
+  c("D", "Ro Khanna", "U.S. Representative, California", "likely", "Says he will announce his decision in January and has rallies set for Jan 12 in Bucks County, Pennsylvania and Jan 14 in the Bay Area. CNN reported Dec 19 that he is preparing to launch early in 2027."),
+  c("D", "Jamie Raskin", "U.S. Representative, Maryland", "possible", "Said Dec 13 on ABC that he is leaving the door open, after a report that Nancy Pelosi urged him to run."),
   c("D", "Cory Booker", "U.S. Senator, New Jersey", "possible", "Reelected in November and says he is giving another run serious thought."),
-  c("D", "Mark Kelly", "U.S. Senator, Arizona", "possible", "Has said a 2028 bid is under consideration."),
+  c("D", "Mark Kelly", "U.S. Senator, Arizona", "possible", "Said Dec 11 he has not decided on a 2028 bid and has set no timetable."),
   c("D", "Elissa Slotkin", "U.S. Senator, Michigan", "possible", "Says she is seriously considering a run and has not decided. Endorsed Chris Van Hollen over Chuck Schumer for Senate Democratic leader on Nov 19."),
   c("D", "Ruben Gallego", "U.S. Senator, Arizona", "possible", "Says raising three young children is a big part of the decision."),
   c("D", "Rahm Emanuel", "Former Ambassador to Japan", "possible", "Says he is thinking about it and would decide after the midterms."),
-  c("D", "Gretchen Whitmer", "Governor of Michigan", "possible", "Said in May she would not run, then softened it to never say never."),
+  c("D", "Gretchen Whitmer", "Governor of Michigan", "out", "Told the AP on Dec 10 she is not running for president in 2028, full stop."),
   c("D", "Wes Moore", "Governor of Maryland", "possible", "Reelected in November and has not closed the door on a national run."),
   c("D", "Chris Murphy", "U.S. Senator, Connecticut", "possible", "Often named as a dark horse. No announcement."),
   c("D", "Raphael Warnock", "U.S. Senator, Georgia", "possible", "Has not said whether he will run."),
   c("D", "Jared Polis", "Governor of Colorado", "possible", "Term limited and leaving office in January, which frees him to consider a run."),
   c("D", "James Talarico", "U.S. Senator elect, Texas", "possible", "Won a Texas Senate seat in November and has dismissed talk of a White House bid."),
-  c("D", "Bernie Sanders", "U.S. Senator, Vermont", "possible", "His age makes a third run unlikely."),
+  c("D", "Bernie Sanders", "U.S. Senator, Vermont", "possible", "Said Nov 19 he will probably not run, citing his age."),
   c("D", "Jon Ossoff", "U.S. Senator, Georgia", "out", "Says he has zero interest in running in 2028."),
   c("D", "Tim Walz", "Governor of Minnesota", "out", "Ended his reelection bid in January 2026 and said he will not run for office again."),
   c("D", "Amy Klobuchar", "Governor elect of Minnesota", "out", "Won the Minnesota governor race in November."),
-  c("D", "Chris Van Hollen", "U.S. Senator, Maryland", "out", "Said Nov 14 he is no longer pursuing a presidential bid and is running for Senate Democratic leader instead."),
+  c("D", "Chris Van Hollen", "U.S. Senator, Maryland", "out", "Said Nov 13 he is no longer pursuing a presidential bid and is running for Senate Democratic leader instead."),
   // ---------------- Republicans
   c("R", "JD Vance", "Vice President", "likely", "Said Nov 17 he will decide sometime next year. People around him expect him to run.", "Is JD Vance running for president in 2028?"),
   c("R", "Ron DeSantis", "Governor of Florida", "likely", "Keeping his options open, and reported to be weighing 2028 against waiting for 2032.", "Is Ron DeSantis running in 2028?"),
   c("R", "Ted Cruz", "U.S. Senator, Texas", "possible", "Reported Nov 16 to have told allies he plans another run and to have begun early preparations. No announcement.", "Is Ted Cruz running for president in 2028?"),
+  c("R", "Rick Scott", "U.S. Senator, Florida", "possible", "Told WMUR on a New Hampshire trip that he has not decided, months after ruling a run out."),
   c("R", "Glenn Youngkin", "Former Governor of Virginia", "possible", "Reported to be considering a run, and launched a national education group in August."),
   c("R", "Chris Christie", "Former Governor of New Jersey", "possible", "Said in September he is weighing a third bid."),
   c("R", "James Fishback", "Businessman", "declared", "Announced a presidential run on Oct 29 after taking 10.5% in Florida's governor primary."),
@@ -66,10 +68,10 @@ export const CANDS: Cand[] = [
   c("R", "Kristi Noem", "Special envoy, former Homeland Security Secretary", "possible", "Keeps appearing on contender lists."),
   c("R", "Don Bacon", "Former U.S. Representative, Nebraska", "possible", "Has said he would love to run."),
   c("R", "Marco Rubio", "Secretary of State", "out", "Says he has no plans to run and would back Vance. Some donors still hope he gets in.", "Is Marco Rubio running in 2028?"),
-  c("R", "Nikki Haley", "Former U.N. Ambassador", "out", "Said Nov 11 she will not run in 2028.", "Is Nikki Haley running in 2028?"),
+  c("R", "Nikki Haley", "Former U.N. Ambassador", "out", "Said Nov 11 she will not run in 2028 and repeated it Nov 29.", "Is Nikki Haley running in 2028?"),
   c("R", "Josh Hawley", "U.S. Senator, Missouri", "out", "Said in September he has no intention of seeking the nomination."),
   c("R", "Greg Abbott", "Governor of Texas", "out", "Ruled out a run and lost reelection in November."),
   c("R", "Donald Trump", "President", "out", "Barred from a third term by the 22nd Amendment."),
   // ---------------- outside the two parties
-  c("I", "Thomas Massie", "U.S. Representative, Kentucky", "possible", "Reported Nov 8 to be weighing a third party bid after losing his House primary."),
+  c("I", "Thomas Massie", "U.S. Representative, Kentucky", "possible", "Lost his House primary. Said Dec 9 he has not ruled out a run and does not know if it would be as a Republican or an independent."),
 ];

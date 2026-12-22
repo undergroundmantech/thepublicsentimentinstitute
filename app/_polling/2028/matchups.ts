@@ -7,7 +7,7 @@ import { D_PRIMARY_2028, GENERAL_2028, R_PRIMARY_2028, type Poll2028 } from "./d
 
 export const CAT_2028 = "2028";
 const RED = "var(--gop)", BLUE = "var(--dem)", PURPLE = "#7a4bb0";
-const REPS = ["Vance", "Rubio", "Trump Jr.", "DeSantis"];
+const REPS = ["Vance", "Rubio", "Trump Jr.", "DeSantis", "McEntee"];
 const IND = /^(Smith|Rodgers|Cuban)$/;
 
 export const slug = (s: string) => s.toLowerCase().replace(/\./g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

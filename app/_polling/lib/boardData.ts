@@ -15,7 +15,7 @@ export const BOARD_GROUPS: { id: BoardGroup; label: string }[] = [
   { id: "2028", label: "2028" }, { id: "national", label: "National" }, { id: "archive", label: "Archive" },
 ];
 export function boardGroupOf(d: AggregateDef): BoardGroup {
-  if (d.category === "2028") return "2028";
+  if (d.category === "2028" || d.category === "2028 House") return "2028";
   if (d.category === "2026 Senate") return "senate";
   if (d.category === "2026 Governor") return "governor";
   if (["Approval", "2026 House", "National mood"].includes(d.category)) return "national";

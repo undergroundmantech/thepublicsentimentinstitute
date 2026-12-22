@@ -9,6 +9,7 @@ import { MATCHUPS_2028, PRIMARY_IDS } from "@/app/_polling/2028/matchups";
 
 const NATIONAL: Record<string, string> = {
   "generic-ballot": "/polls/generic-ballot",
+  "generic-ballot-2028": "/polls/2028/generic-ballot",
   "trump-approval": "/polls/approval",
   "vance-favorability": "/polls/approval/vance",
   "right-wrong-track": "/polls/right-track",
@@ -84,7 +85,7 @@ export function retiredRaceParams(): { state: string; race: string }[] {
 export const PRIMARIES: Record<string, { title: string }> = {};
 
 export const AGG_GROUPS: { key: string; title: string; test: (d: AggregateDef) => boolean }[] = [
-  { key: "2028", title: "2028 general election", test: (d) => d.category === "2028" },
+  { key: "2028", title: "2028 general election", test: (d) => d.category === "2028" || d.category === "2028 House" },
   { key: "national", title: "National", test: (d) => ["Approval", "2026 House", "National mood"].includes(d.category) },
   { key: "2025", title: "2025 governor races", test: (d) => d.category === "2025 Governor" },
   { key: "2024", title: "2024 president", test: (d) => d.category === "2024 President" },
