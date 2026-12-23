@@ -122,7 +122,7 @@ export default function Navbar() {
         <div className="wrap">
           <Link className="logo notranslate" translate="no" href="/" aria-label="On Point Politics home"><Lockup height={38} /></Link>
           <nav className="nav tabs5" aria-label="Primary">
-            {MENU.map((g) => {
+            {MENU.filter((g) => !g.direct).map((g) => {
               const on = inGroup(g), op = menu === g.key;
               return (
                 <div key={g.key} className={`t5-i${op ? " open" : ""}${on ? " on" : ""}`}
@@ -188,7 +188,7 @@ export default function Navbar() {
           </div>
           <Link href="/search" className="m5-search"><SearchIcon />Search the site</Link>
           <nav aria-label="Menu" className="macc">
-            {MENU.flatMap((g) => g.more
+            {MENU.filter((g) => !g.direct).flatMap((g) => g.more
               // More's sections each get their own row on a phone
               ? g.cols.map((c) => ({ key: `${g.key}-${c.h}`, label: c.h, href: c.href ?? g.href, cols: [{ h: "", links: c.links }], page: false }))
               : [{ key: g.key, label: g.label, href: g.href, cols: g.cols, page: true }]

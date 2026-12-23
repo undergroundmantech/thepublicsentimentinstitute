@@ -228,6 +228,7 @@ body.op,html:root body{
 .op-drawer summary::after{content:"+";font:700 20px var(--op-font-m);color:var(--op-gold)}
 .op-drawer details[open] summary::after{content:"−"}
 .op-drawer details a{display:block;padding:8px 0;color:var(--op-body);text-decoration:none;font-weight:600;font-size:17px}
+.op-drawer__direct{display:flex;align-items:center;padding:14px 0;border-bottom:1px solid var(--op-line);font:900 26px/1 var(--op-font-d);text-transform:uppercase;color:var(--op-ink);text-decoration:none}
 .op-drawer__cta{display:grid;gap:10px;margin-top:20px}
 
 /* ---------- 6 TICKER ---------- */
@@ -1510,3 +1511,9 @@ html body .opp :is(.st-sec,.fx-sec)>.card,html body .opp :is(.st-sec,.fx-sec)>di
 html body .opp :is(.st-sec,.fx-sec) .card>.card-h{padding-inline:0;border-bottom:0}
 html body .opp :is(.st-sec,.fx-sec) .card>.card-h h3{font:900 20px/1 var(--op-font-d);letter-spacing:.04em;text-transform:uppercase;color:var(--op-ink)}
 html body .opp :is(.st-sec,.fx-sec) .card>.card-b{padding-inline:0}
+
+/* ---------- masthead fit, Dec 22 2026: nine tabs with VSENT AI. The chips go first, then the padding, then the tabs
+   hand over to the menu button, so a tab never runs under the tools at any width. ---------- */
+@media (max-width:1400px){.op-nav .op-chip{display:none}}
+@media (max-width:1300px){.op-nav__tab{padding:8px 8px;font-size:14px}}
+@media (max-width:1180px){.op-nav,.op-mast__tools .op-hide-m{display:none}.op-burger{display:inline-flex}}

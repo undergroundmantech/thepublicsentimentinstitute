@@ -194,3 +194,25 @@ html[data-theme="light"] .thb-bg { fill: #ece8f6; } html[data-theme="light"] .th
 .opp .hd-acc .hd-k { color: var(--win); }
 
 @media (max-width: 980px) { .opp .hd-grid .hd-acc { grid-column: 1 / -1; } }
+
+/* ---------- VSENT AI card (Dec 22 2026): compact, navy in both themes, gold the only accent ---------- */
+.vs-sec { margin-top: clamp(22px, 3vw, 40px); }
+.vs-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 28px; padding: 22px 26px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(226, 232, 255, .14);
+  background: linear-gradient(rgba(138, 175, 255, .05) 1px, transparent 1px) 0 0 / 100% 28px, linear-gradient(90deg, rgba(138, 175, 255, .05) 1px, transparent 1px) 0 0 / 28px 100%, #0a0d17; }
+.vs-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: #e8c66a; transform-origin: left center; }
+.vs-copy { display: grid; gap: 8px; min-width: 0; }
+.vs-eye { margin: 0; display: inline-flex; align-items: center; gap: 8px; font: 700 11px/1.2 var(--op-font-m); letter-spacing: .16em; text-transform: uppercase; color: #e8c66a; }
+.vs-eye::before { content: ""; width: 9px; height: 9px; background: #e8c66a; flex: none; }
+.opp .vs-h, .vs-h { margin: 0; font: 900 clamp(28px, 3vw, 42px)/.95 var(--op-font-d); letter-spacing: .01em; text-transform: uppercase; color: #f3f5fc; text-wrap: balance; filter: none; }
+.vs-p { margin: 0; max-width: 62ch; font: 500 clamp(15.5px, 1.15vw, 17.5px)/1.45 var(--op-font-b); color: #c5cbe0; }
+.vs-card a.vs-btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 8px; background: #e8c66a; color: #0a0c14 !important; font: 700 17px/1.1 var(--op-font-b); text-decoration: none; white-space: nowrap; transition: background .15s, transform .15s; }
+.vs-card a.vs-btn:hover { background: #f1d384; text-decoration: none; }
+.vs-btn:active { transform: scale(.97); }
+.vs-btn:focus-visible { outline: 2px solid #f3f5fc; outline-offset: 3px; }
+@media (max-width: 720px) { .vs-card { grid-template-columns: 1fr; padding: 20px 18px; } .vs-btn { width: 100%; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .vs-card::before { animation: vs-draw linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+    @keyframes vs-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}

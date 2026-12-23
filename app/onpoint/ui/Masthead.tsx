@@ -38,7 +38,10 @@ export default function Masthead({ ticker = true }: { ticker?: boolean }) {
         <div className="op-wrap op-mast__in">
           <Link href={polling ? "/on-point-polling" : "/"} aria-label={polling ? "On Point Polling" : "On Point Politics home"} className="op-lock"><Lockup house={polling ? "Polling" : "Politics"} /></Link>
           <nav className="op-nav" aria-label="Main">
-            {MENU.map((g) => (
+            {MENU.map((g) => g.direct ? (
+              // a plain link to another On Point site: same tab, no panel
+              <div key={g.key} className="op-nav__item"><a href={g.href} className="op-nav__tab">{g.label}</a></div>
+            ) : (
               <div key={g.key} className="op-nav__item" data-open={open === g.key} onMouseEnter={() => enter(g.key)} onMouseLeave={leave}>
                 {g.more ? (
                   <button type="button" className="op-nav__tab" aria-expanded={open === g.key} onClick={() => setOpen(open === g.key ? null : g.key)}>{g.label}<Caret /></button>
@@ -84,7 +87,7 @@ export default function Masthead({ ticker = true }: { ticker?: boolean }) {
           <button type="button" className="op-btn op-btn--icon" aria-label="Close the menu" onClick={() => setDrawer(false)}>✕</button>
         </div>
         <Link href="/search" className="op-btn" style={{ width: "100%", justifyContent: "flex-start" }}><Search />Search the site</Link>
-        {MENU.map((g) => (
+        {MENU.map((g) => g.direct ? <a key={g.key} href={g.href} className="op-drawer__direct">{g.label}</a> : (
           <details key={g.key}>
             <summary>{g.label}</summary>
             {!g.more ? <Link href={g.href} style={{ color: "var(--op-gold)" }}>Open {g.label}</Link> : null}

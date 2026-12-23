@@ -9,7 +9,7 @@ import Count from "@/app/components/opp/Count";
 // does, then the same link groups as the masthead (navMenu.ts). The groups keep the details.fgrp markup so phones
 // still fold them into one screen (phone.css). Every hire link lands on the services page or the email.
 const dedupe = (a: (readonly [string, string])[]) => a.filter((x, i, arr) => arr.findIndex((y) => y[0] === x[0]) === i);
-const COLS = MENU.flatMap((g) => g.more
+const COLS = MENU.filter((g) => !g.direct).flatMap((g) => g.more
   ? g.cols.map((c) => ({ h: c.h, links: dedupe([[c.href ?? g.href, `All of ${c.h}`] as const, ...c.links.map((l) => [l.href, l.label] as const)]) }))
   : [{ h: g.label, links: dedupe([[g.href, `All of ${g.label}`] as const, ...g.cols.flatMap((c) => c.links.map((l) => [l.href, l.label] as const))]) }]);
 
