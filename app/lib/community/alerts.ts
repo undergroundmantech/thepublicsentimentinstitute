@@ -30,7 +30,7 @@ export async function upsertSub(input: { email?: string; phone?: string; topics:
   await putJson(keyOf(id), sub);
   // a welcome on each new channel: the confirmation text the SMS program promises, and a hello email with the unsubscribe link
   const welcome: Promise<unknown>[] = [];
-  if (phone && (!old?.phone || old.phone !== phone || !old.active)) welcome.push(sendSms(phone, "On Point Polling (TPSI): You're signed up for On Point alerts on new videos, polls and forecast updates. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel."));
+  if (phone && (!old?.phone || old.phone !== phone || !old.active)) welcome.push(sendSms(phone, "On Point Polling: You're signed up for On Point alerts on new videos, polls and forecast updates. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel."));
   if (email && (!old?.email || !old.active)) welcome.push(sendEmail(email, { subject: "You're on the On Point list", text: "You'll get an email the moment a new On Point video goes up, a new poll drops or the forecast moves, depending on what you picked. In the meantime, the 2028 forecast and the majority tracker are live on the site.", url: `${SITE}/2028`, cta: "Open the 2028 forecast" }, id, "welcome"));
   await Promise.allSettled(welcome);
   return { ok: true as const, id, channels: { email: !!sub.email, sms: !!sub.phone } };
@@ -72,7 +72,7 @@ export async function notify(topic: Topic, alertId: string, m: { subject: string
   let email = 0, sms = 0; const errors: string[] = [];
   for (const s of subs) {
     if (s.email) { const r = await sendEmail(s.email, m, s.id, `alert-${alertId}`); if (r === "sent") email++; else if (r !== "skipped") errors.push(r); }
-    if (s.phone && s.sms?.consent) { const r = await sendSms(s.phone, `On Point Polling (TPSI): ${m.sms} Reply STOP to opt out.`); if (r === "sent") sms++; else if (r !== "skipped") errors.push(r); }
+    if (s.phone && s.sms?.consent) { const r = await sendSms(s.phone, `On Point Polling: ${m.sms} Reply STOP to opt out.`); if (r === "sent") sms++; else if (r !== "skipped") errors.push(r); }
   }
   await putJson(logKey, { topic, alertId, at: new Date().toISOString(), subject: m.subject, url: m.url, audience: subs.length, email, sms, errors: errors.slice(0, 20) });
   return { already: false, audience: subs.length, email, sms, errors: errors.length };
