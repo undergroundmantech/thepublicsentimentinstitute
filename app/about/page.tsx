@@ -32,7 +32,7 @@ export default function Page() {
         <div className="an-prose">
           <h2>Who we are</h2>
           <p>
-            On Point Politics is published by <b>On Point Polling</b>, the trade name of The Public Sentiment Institute, a survey research firm based in Miami, Florida.
+            On Point Politics is published by <b>On Point Polling</b>, a survey research firm based in Miami, Florida.
             On Point Polling fields national and state polls for its own releases and for clients, and the same data, methods and people that produce those polls produce
             the forecasts and analysis on this site.
           </p>
