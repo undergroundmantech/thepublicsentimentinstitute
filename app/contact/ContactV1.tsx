@@ -2,19 +2,9 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { BRIEF_MAX, CONTACT_EMAIL, briefMailto, sendBrief, type Brief } from "./send";
 
-const CONTACT_EMAIL = "pollster@onpointpolitics.us";
-
-type FormState = {
-  name: string;
-  email: string;
-  org: string;
-  topic: string;
-  geography: string;
-  audience: string;
-  timeline: string;
-  message: string;
-};
+type FormState = Omit<Brief, "kind">;
 
 type Status =
   | { type: "idle" }
@@ -57,34 +47,10 @@ export default function ContactPage() {
     if (!canSubmit) return;
     setStatus({ type: "sending" });
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, to: CONTACT_EMAIL }),
-      });
-      if (!res.ok) throw new Error("server error");
-      setStatus({ type: "sent" });
-    } catch {
-      const subject = encodeURIComponent("[On Point Polling Project Request] " + (form.topic || "General Inquiry"));
-      const body = encodeURIComponent(
-        [
-          `Name: ${form.name}`,
-          `Email: ${form.email}`,
-          `Organization: ${form.org || "N/A"}`,
-          ``,
-          `Topic / Issue: ${form.topic || "N/A"}`,
-          `Geography: ${form.geography || "N/A"}`,
-          `Audience: ${form.audience || "N/A"}`,
-          `Timeline: ${form.timeline || "N/A"}`,
-          ``,
-          `Message:`,
-          form.message,
-        ].join("\n")
-      );
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-      setStatus({ type: "sent" });
-    }
+    const error = await sendBrief(form);
+    if (error) return setStatus({ type: "error", message: error });
+    setForm(EMPTY_FORM);
+    setStatus({ type: "sent" });
   };
 
   const fieldClass = (name: string) =>
@@ -267,6 +233,7 @@ export default function ContactPage() {
                   className={`ct-textarea${focused === "message" ? " ct-input--focused" : ""}`}
                   value={form.message}
                   onChange={onChange("message")}
+                  maxLength={BRIEF_MAX}
                   onFocus={() => setFocused("message")}
                   onBlur={() => setFocused(null)}
                   placeholder="What do you want to measure? Required demographics? Sample size? Outputs (tabs, memo, toplines)?"
@@ -292,7 +259,12 @@ export default function ContactPage() {
                 </button>
                 {status.type === "sent" && (
                   <span className="ct-sent-note">
-                    ✓ Submitted — if no server is configured your email client will open.
+                    Thank you. The research desk has your request.
+                  </span>
+                )}
+                {status.type === "error" && (
+                  <span className="ct-sent-note" role="alert">
+                    {status.message} <a href={briefMailto(form)} style={{ textDecoration: "underline" }}>Open it in your email app</a>
                   </span>
                 )}
               </div>
@@ -379,7 +351,7 @@ function StatusPill({ status }: { status: Status }) {
   const configs = {
     sending: { color: "#8a63ef", text: "Transmitting…" },
     sent:    { color: "#5b8fd4", text: "Submitted" },
-    error:   { color: "#d45b5b", text: status.type === "error" ? (status as any).message : "Error" },
+    error:   { color: "#d45b5b", text: "Not sent" },
   };
   const cfg = configs[status.type] ?? configs.error;
   return (

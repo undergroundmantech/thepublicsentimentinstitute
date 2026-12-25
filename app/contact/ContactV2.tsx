@@ -4,20 +4,9 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "@/app/components/Link";
 import { SERVICES } from "@/app/on-point-polling/home/services";
 import { AUDIENCES } from "@/app/on-point-polling/home/audiences";
+import { BRIEF_MAX, CONTACT_EMAIL, briefMailto, sendBrief, type Brief } from "./send";
 
-const CONTACT_EMAIL = "pollster@onpointpolitics.us";
-
-type FormState = {
-  name: string;
-  email: string;
-  org: string;
-  topic: string;
-  kind: string;
-  geography: string;
-  audience: string;
-  timeline: string;
-  message: string;
-};
+type FormState = Required<Brief>;
 
 type Status =
   | { type: "idle" }
@@ -66,35 +55,10 @@ export default function ContactPage() {
     if (!canSubmit) return;
     setStatus({ type: "sending" });
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, to: CONTACT_EMAIL }),
-      });
-      if (!res.ok) throw new Error("server error");
-      setStatus({ type: "sent" });
-    } catch {
-      const subject = encodeURIComponent("[On Point Polling Proposal Request] " + (form.topic || "General Inquiry") + (form.kind ? ` for ${form.kind}` : ""));
-      const body = encodeURIComponent(
-        [
-          `Name: ${form.name}`,
-          `Email: ${form.email}`,
-          `Organization: ${form.org || "N/A"}`,
-          `Client type: ${form.kind || "N/A"}`,
-          ``,
-          `Topic / Issue: ${form.topic || "N/A"}`,
-          `Geography: ${form.geography || "N/A"}`,
-          `Audience: ${form.audience || "N/A"}`,
-          `Timeline: ${form.timeline || "N/A"}`,
-          ``,
-          `Message:`,
-          form.message,
-        ].join("\n")
-      );
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-      setStatus({ type: "sent" });
-    }
+    const error = await sendBrief(form);
+    if (error) return setStatus({ type: "error", message: error });
+    setForm(EMPTY_FORM);
+    setStatus({ type: "sent" });
   };
 
   return (
@@ -157,7 +121,7 @@ export default function ContactPage() {
               </label>
               <label className="ct-field ct-wide">
                 <span>The brief<i>*</i></span>
-                <textarea value={form.message} onChange={onChange("message")} rows={5} placeholder="What do you need to learn, and why now?" />
+                <textarea value={form.message} onChange={onChange("message")} rows={5} maxLength={BRIEF_MAX} placeholder="What do you need to learn, and why now?" />
               </label>
             </div>
             <div className="ct-actions">
@@ -165,8 +129,8 @@ export default function ContactPage() {
                 {status.type === "sending" ? "Sending..." : "Request a proposal"}
               </button>
               <span className="ct-status" role="status">
-                {status.type === "sent" && <span className="ok">Thank you. If your email app opened with the brief, press send. We reply the same business day.</span>}
-                {status.type === "error" && status.message}
+                {status.type === "sent" && <span className="ok">Thank you. The research desk has your brief and usually replies the same business day.</span>}
+                {status.type === "error" && <span className="ok">{status.message} <a href={briefMailto(form)} style={{ textDecoration: "underline" }}>Open it in your email app</a></span>}
                 {status.type === "idle" && !canSubmit && "Name, email and a brief are required"}
               </span>
             </div>
