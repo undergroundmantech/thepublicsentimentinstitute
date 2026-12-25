@@ -66,8 +66,8 @@ export default function SmsOptInPage() {
       <header className="ph">
         <div className="eye g">Stay in the loop</div>
         <h1>Polling updates, <em>delivered</em></h1>
-        <p className="lede">Sign up to take part in surveys and receive polling updates by text from The Public Sentiment Institute (TPSI), doing business as On Point Polling. Join thousands of Americans helping shape the national data picture, one response at a time.</p>
-        <div className="pmeta"><span>Texts from <b>The Public Sentiment Institute</b></span><span>Doing business as <b>On Point Polling</b></span><span>Help <b>Reply HELP</b></span><span>Opt out <b>Reply STOP</b></span></div>
+        <p className="lede">Sign up to take part in surveys and receive polling updates by text from On Point Polling. Join thousands of Americans helping shape the national data picture, one response at a time.</p>
+        <div className="pmeta"><span>Texts from <b>On Point Polling</b></span><span>Help <b>Reply HELP</b></span><span>Opt out <b>Reply STOP</b></span></div>
       </header>
 
       <div className="layout sms-layout">
@@ -86,7 +86,7 @@ export default function SmsOptInPage() {
                 </div>
               ))}
             </div>
-            <div className="sms-foot">The Public Sentiment Institute (TPSI), doing business as On Point Polling · United States · pollster@onpointpolitics.us · Msg &amp; data rates may apply · Reply HELP for help, STOP to opt out</div>
+            <div className="sms-foot">On Point Polling · United States · pollster@onpointpolitics.us · Msg &amp; data rates may apply · Reply HELP for help, STOP to opt out</div>
           </div>
           <div className="grid3">
             {[
@@ -113,7 +113,7 @@ export default function SmsOptInPage() {
                   <h3 style={{ fontSize: 20 }}>You&rsquo;re in</h3>
                   <p>
                     Thanks for signing up. Watch for a confirmation text. You'll receive polling
-                    invitations and data updates from The Public Sentiment Institute (TPSI), doing business as On Point Polling.
+                    invitations and data updates from On Point Polling.
                   </p>
                   <p style={{ fontSize: 12, color: "var(--mute)" }}>Reply STOP at any time to unsubscribe.</p>
                 </div>
@@ -144,7 +144,7 @@ export default function SmsOptInPage() {
                     <p>
                       By submitting this form and signing up for texts, you consent to receive
                       text messages (e.g., political polling and market research/surveys) from
-                      The Public Sentiment Institute (TPSI), doing business as On Point Polling, at the number provided, including messages
+                      On Point Polling, at the number provided, including messages
                       sent by auto-dialer. Consent is not a condition of purchase. Msg &amp; data
                       rates may apply. Msg frequency varies. Unsubscribe at any time by replying
                       STOP or clicking the unsubscribe link (where available). Reply HELP for help.
@@ -162,7 +162,7 @@ export default function SmsOptInPage() {
                 </form>
               )}
               <div className="sms-legal">
-                © 2026 The Public Sentiment Institute (TPSI), doing business as On Point Polling · All Rights Reserved<br />
+                © 2026 On Point Polling · All Rights Reserved<br />
                 <Link href="/terms">Privacy Policy &amp; Terms and Conditions</Link>
               </div>
             </div>

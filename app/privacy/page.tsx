@@ -8,7 +8,7 @@ export const metadata = seo({
   path: "/privacy",
 });
 
-const UPDATED = "November 10, 2026";
+const UPDATED = "December 24, 2026";
 const EMAIL = "pollster@onpointpolitics.us";
 
 export default function Page() {
@@ -20,7 +20,7 @@ export default function Page() {
           <h1>Privacy <em>policy</em></h1>
           <p className="lede">
             This policy explains what information On Point Politics collects when you use onpointpolitics.us, how we use it, who we share it with, and the choices you have.
-            On Point Politics is published by The Public Sentiment Institute, doing business as On Point Polling.
+            On Point Politics is published by On Point Polling.
           </p>
           <div className="pmeta"><span>Last updated <b>{UPDATED}</b></span><span>Applies to <b>onpointpolitics.us</b></span></div>
         </header>
@@ -86,7 +86,7 @@ export default function Page() {
 
           <h2 id="contact">Contact</h2>
           <p>
-            The Public Sentiment Institute, doing business as On Point Polling, Miami, Florida, United States. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+            On Point Polling, Miami, Florida, United States. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
             Our <Link href="/terms">terms and conditions and mobile terms</Link> are on a separate page.
           </p>
         </div>
