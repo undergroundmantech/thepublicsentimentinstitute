@@ -1,11 +1,12 @@
 // IndexNow: tells Bing, and the engines that share its index (DuckDuckGo, Yahoo, Ecosia and others), which pages
-// changed, so the early vote, forecast and results pages are recrawled within minutes instead of days. Run by the
+// changed, so the forecast, averages and results pages are recrawled within minutes instead of days. Run by the
 // Vercel cron in vercel.json every six hours; the key file it names is public/c7c79cadea6e7e8a1e9cc08c7650a65e.txt.
 import { NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
 import { SITE } from "@/app/lib/seo";
 import { STN } from "@/app/results/2026/live";
+import siteRoutes from "@/site-routes.json";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,14 +19,12 @@ function authorized(req: Request) {
 const slug = (st: string) => (STN[st] ?? st).toLowerCase().replace(/[^a-z]+/g, "-");
 
 function urls(): string[] {
-  const out = new Set<string>(["/", "/forecast", "/maps/early-vote", "/results/2026", "/results/monitor", "/polls", "/polls/generic-ballot", "/polls/approval", "/what-if", "/swingometer", "/majority-tracker", "/forecast/legislatures", "/forecast/measures", "/forecast/statewide"]);
+  const out = new Set<string>(["/", ...(siteRoutes as string[]).filter((r) => r !== "search").map((r) => `/${r}`), "/results/2026"]);
   try {
     const races = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/results/2026/index.json"), "utf8")).races as { id: string; k: string; st: string }[];
     for (const r of races) {
-      out.add(`/results/2026/${slug(r.st)}`); out.add(`/maps/early-vote/${slug(r.st)}`);
-      const s = r.st.toLowerCase();
-      if (r.k === "sen") { out.add(`/forecast/${s}/senate`); out.add(`/results/2026/${r.id}`); }
-      if (r.k === "gov") { out.add(`/forecast/${s}/governor`); out.add(`/results/2026/${r.id}`); }
+      out.add(`/results/2026/${slug(r.st)}`);
+      if (r.k === "sen" || r.k === "gov") out.add(`/results/2026/${r.id}`);
     }
   } catch { /* the core list still goes */ }
   return [...out].map((p) => `${SITE.url}${p}`);

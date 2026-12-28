@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { redirects } from "./next.redirects";
+import siteRoutes from "./site-routes.json";
 
 // Site-v2 gate, the same check as SITE_V2 in app/lib/flags.ts (next.config
 // can't import app code). The site defaults to v2 unless the env var says off.
@@ -12,12 +13,6 @@ const nextConfig: NextConfig = {
   // The early vote tracker falls back to the saved civicAPI snapshots when the live feed is down, so ship
   // them with the routes that read them.
   outputFileTracingIncludes: {
-    "/maps/early-vote": ["./scripts/forecast/earlyvote/snapshots/**/*.json", "./public/earlyvote-history.json", "./public/forecast/model.json"],
-    "/maps/early-vote/[state]": ["./scripts/forecast/earlyvote/snapshots/**/*.json", "./public/earlyvote-history.json", "./public/forecast/model.json"],
-    "/forecast": ["./public/forecast/model.json", "./public/forecast/downballot.json", "./public/forecast/statehouse_hub.json", "./public/forecast/measures_hub.json", "./public/forecast/measures.json"],
-    "/on-point-polling": ["./public/forecast/model.json"],
-    "/on-point-polling/polls": ["./public/forecast/model.json"],
-    "/sitemap.xml": ["./scripts/forecast/earlyvote/snapshots/**/*.json", "./public/results/2026/index.json"],
     // The recorder reads the tracked-race list and the forecast index from the deployment's files.
     "/api/intelligence/capture": ["./data/intelligence/states/priority15-2026-10-26.json", "./public/results/2026/index.json"],
     "/portal/intelligence": ["./data/intelligence/states/priority15-2026-10-26.json", "./public/results/2026/index.json"],
@@ -43,10 +38,19 @@ const nextConfig: NextConfig = {
     // /results. v2 has no per-race surface — the night board for that date is
     // where the race is read.
     const destination = SITE_V2 ? "/results/archive/:date" : "/results";
-    return [
-      { source: "/results/:date(\\d{4}-\\d{2}-\\d{2})/:slug", destination },
-      { source: "/results/archive/:date(\\d{4}-\\d{2}-\\d{2})/:slug", destination },
-    ];
+    return {
+      // Dec 27 2026: the new site is static files in public. The home page is public/index.html and each page
+      // address listed in site-routes.json is served from public/_p.
+      beforeFiles: [
+        { source: "/", destination: "/index.html" },
+        ...(siteRoutes as string[]).map((r) => ({ source: `/${r}`, destination: `/_p/${r}.html` })),
+      ],
+      afterFiles: [
+        { source: "/results/:date(\\d{4}-\\d{2}-\\d{2})/:slug", destination },
+        { source: "/results/archive/:date(\\d{4}-\\d{2}-\\d{2})/:slug", destination },
+      ],
+      fallback: [],
+    };
   },
   async redirects() {
     return redirects;
@@ -57,6 +61,11 @@ const nextConfig: NextConfig = {
     const data = [{ key: "Cache-Control", value: "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800" }];
     return [
       { source: "/forecast/:path(.*\\.json)", headers: data },
+      { source: "/data/:path*", headers: data },
+      { source: "/js/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400" }] },
+      { source: "/css/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400" }] },
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/_p/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/results/:path(.*\\.json)", headers: data },
       { source: "/:file(earlyvote.*\\.json)", headers: data },
       { source: "/polls/:path(.*\\.json)", headers: data },

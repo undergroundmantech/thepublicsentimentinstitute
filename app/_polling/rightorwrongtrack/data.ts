@@ -9,6 +9,8 @@ export const GOLD_STANDARD_NAMES = [
 ];
 
 export const RAW_POLLS: Poll[] = [
+  // ── Added Dec 27, 2026: polls released through Dec 27 ──
+  { pollster: "Economist/YouGov", endDate: "2026-12-07", sampleSize: 1574, sampleType: "A", results: { RightTrack: 23, WrongTrack: 64 } },   // Dec 4 to 7, all adults; the registered voter figure was not in the topline
   // ── Added Dec 22, 2026: polls released Nov 30 to Dec 20 ──
   { pollster: "On Point Polling", endDate: "2026-12-20", sampleSize: 1754, sampleType: "RV", results: { RightTrack: 27.0, WrongTrack: 56.3 } },   // On Point Christmas national poll, Dec 20, registered voters; likely voters 29.1 to 57.5
   { pollster: "Reuters/Ipsos", endDate: "2026-12-13", sampleSize: 1514, sampleType: "A", results: { RightTrack: 13, WrongTrack: 67 } },   // Dec 10 to 13, adults, from the Ipsos release

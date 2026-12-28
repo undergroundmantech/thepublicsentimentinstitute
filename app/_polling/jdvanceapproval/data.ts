@@ -8,6 +8,18 @@ export const GOLD_STANDARD_NAMES = [
 ];
 
 export const RAW_POLLS: Poll[] = [
+  // ── Added Dec 27, 2026: polls released through Dec 27 ──
+  { pollster: "FOX News", endDate: "2026-12-14", sampleSize: 1001, sampleType: "RV", results: { Favorable: 39, Unfavorable: 57 } },   // Dec 11 to 14, registered voters
+  { pollster: "Echelon Insights (R)", endDate: "2026-12-14", sampleSize: 1010, sampleType: "LV", results: { Favorable: 40, Unfavorable: 52 } },   // Dec 10 to 14, likely electorate
+  { pollster: "Morning Consult", endDate: "2026-12-13", sampleSize: 2202, sampleType: "RV", results: { Favorable: 42, Unfavorable: 49 } },   // Dec 11 to 13, registered voters
+  { pollster: "Reuters/Ipsos", endDate: "2026-12-13", sampleSize: 1139, sampleType: "RV", results: { Favorable: 37, Unfavorable: 57 } },   // Dec 10 to 13, registered voters
+  { pollster: "The Argument/Verasight", endDate: "2026-12-10", sampleSize: 3071, sampleType: "RV", results: { Favorable: 38, Unfavorable: 54 } },   // Dec 7 to 10, registered voters
+  { pollster: "Marquette", endDate: "2026-12-09", sampleSize: 831, sampleType: "RV", results: { Favorable: 38, Unfavorable: 56 } },   // Dec 2 to 9, registered voters
+  { pollster: "Economist/YouGov", endDate: "2026-12-07", sampleSize: 1373, sampleType: "RV", results: { Favorable: 38, Unfavorable: 52 } },   // Dec 4 to 7, registered voters
+  { pollster: "Morning Consult", endDate: "2026-12-06", sampleSize: 2201, sampleType: "RV", results: { Favorable: 43, Unfavorable: 48 } },   // Dec 4 to 6, registered voters
+  { pollster: "Morning Consult", endDate: "2026-11-29", sampleSize: 2201, sampleType: "RV", results: { Favorable: 42, Unfavorable: 50 } },   // Nov 27 to 29; sample size not listed, this pollster's usual one
+  { pollster: "Harvard-Harris", endDate: "2026-11-23", sampleSize: 2150, sampleType: "RV", results: { Favorable: 40, Unfavorable: 47 } },   // Nov 20 to 23, registered voters
+  { pollster: "RMG Research", endDate: "2026-11-16", sampleSize: 1000, sampleType: "RV", results: { Favorable: 40, Unfavorable: 50 } },   // Nov 16, registered voters
   // ── Added Dec 22, 2026 ──
   { pollster: "Cygnal (R)", endDate: "2026-12-03", sampleSize: 1500, sampleType: "LV", results: { Favorable: 39, Unfavorable: 54 } },   // Dec 1 to 3, likely 2028 general election voters
   // ── Added Nov 21, 2026: post midterm favorability ──

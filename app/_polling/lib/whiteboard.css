@@ -1,4 +1,0 @@
-/* Dec 8 2026: the whiteboard look is retired. Averages below the poll board now render in the site's broadcast
-   deck style on its own tokens, so this sheet only keeps the layout rules the board pages still need. */
-.wbtheme > .wb-crumbs { position: relative; z-index: 2; margin-bottom: 6px; }
-.opp-main > .opp-page:has(.wbtheme), .opp-main > .opp-page:has(.wbpage) { max-width: none; }

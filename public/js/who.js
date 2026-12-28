@@ -1,0 +1,19 @@
+// Who votes in 2028 in the country, a state or a county, next to the people who voted in 2024.
+import { esc } from './lib.js';
+const T = ['#5a2d86', '#8a55bd', '#b98fdd', '#ddc6f0'], P = ['#4f98ee', '#a08bb0', '#ee5f79'], G = [['Age', [0, 1, 2, 3], T], ['Race', [4, 5, 6, 7], T], ['Education', [8, 9], T], ['Politics', [10, 11, 12], P], ['How they voted in 2024', [13, 14, 15, 16], ['#2f7be6', '#dc3350', '#a08bb0', '#ddc6f0']]];
+const n0 = v => Math.round(v).toLocaleString('en-US'), mil = v => v >= 1e6 ? `${(v / 1e6).toFixed(1)} million` : n0(v);
+const step = d => Math.abs(d) < .05 ? 'same as 2024' : `${d > 0 ? 'up' : 'down'} ${Math.abs(d).toFixed(1)}`;
+export function whoVotes(n, w) {
+  const [a, b, [v, v24, t, t24, el]] = w, c = (v / Math.max(v24, 1) - 1) * 100;
+  return `<div class="whoF"><div><b class="n">${mil(v)}</b><span>votes expected, ${Math.abs(c) < .05 ? 'the same as' : `${Math.abs(c).toFixed(1)}% ${c > 0 ? 'more' : 'fewer'} than`} in 2024</span></div><div><b class="n">${t.toFixed(1)}%</b><span>of the ${mil(el)} people who can vote. It was ${t24.toFixed(1)}% in 2024</span></div></div>
+  ${G.map(([h, ks, S], g) => `<div class="stack"><h3>${h}</h3><div>${ks.map((k, i) => `<i style="width:${a[k]}%;background:${S[i]}"></i>`).join('')}</div><p>${ks.map((k, i) => `<span><u style="background:${S[i]}"></u>${esc(n[k])} <b class="n">${a[k].toFixed(1)}%</b>${g < 4 ? ` <small>${step(a[k] - b[k])}</small>` : ''}</span>`).join('')}</p></div>`).join('')}
+  <p class="cap" style="margin-top:16px">Women are ${a[17].toFixed(1)}% of these voters. Changes are in points, next to the people who voted in 2024. Democrats and Republicans include people who lean that way. All of it is estimated from our polls, census counts and past turnout.</p>`;
+}
+/* the national section on the 2028 page */
+export function whoPage(el, D, names) {
+  const L = Object.keys(D.s).filter(k => names[k]).sort((a, b) => D.s[b][2][2] - D.s[a][2][2]); let at = 'US';
+  el.innerHTML = `<div class="split even"><div><label class="whoS">Place<select id="whoP" autocomplete="off"><option value="US">Whole country</option>${[...L].sort((a, b) => names[a] < names[b] ? -1 : 1).map(k => `<option value="${k}">${esc(names[k])}</option>`).join('')}</select></label><div id="whoB"></div></div>
+    <div><h3>Turnout by state</h3><p class="cap">Share of people who can vote. Pick a state to see its voters.</p><ul class="whoL">${L.map(k => { const t = D.s[k][2]; return `<li><button data-k="${k}" aria-pressed="false"><span>${esc(names[k])}</span><i><b style="width:${t[2]}%"></b></i><b class="n">${t[2].toFixed(1)}%</b></button></li>`; }).join('')}</ul></div></div>`;
+  const S = el.querySelector('#whoP'), draw = () => { S.value = at; el.querySelector('#whoB').innerHTML = whoVotes(D.n, at === 'US' ? D.us : D.s[at]); el.querySelectorAll('.whoL button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === at)); };
+  S.onchange = () => { at = S.value; draw(); }; el.querySelector('.whoL').onclick = e => { const b = e.target.closest('button'); if (!b) return; at = at === b.dataset.k ? 'US' : b.dataset.k; draw(); if (matchMedia('(max-width:900px)').matches) S.scrollIntoView({ block: 'center' }); }; draw();
+}

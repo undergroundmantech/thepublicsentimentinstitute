@@ -7,6 +7,9 @@ export const GOLD_STANDARD_NAMES = [
 ];
 
 export const RAW_POLLS: Poll[] = [
+  // ── Added Dec 27, 2026: polls released through Dec 27 ──
+  { pollster: "Economist/YouGov", endDate: "2026-12-21", sampleSize: 1398, sampleType: "RV", results: { Approve: 36, Disapprove: 62 } },   // Dec 18 to 21, registered voters; 33 to 62 among all 1,583 adults
+  { pollster: "ABC/Washington Post/Ipsos", endDate: "2026-12-08", sampleSize: 2473, sampleType: "A", results: { Approve: 33, Disapprove: 66 } },   // Dec 4 to 8, adults
   // ── Added Dec 22, 2026: polls released Nov 30 to Dec 20 ──
   { pollster: "On Point Polling", endDate: "2026-12-20", sampleSize: 1754, sampleType: "RV", results: { Approve: 41.0, Disapprove: 54.2 } },   // On Point Christmas national poll, Dec 20, registered voters, as published; likely voters 43.2 to 54.7
   { pollster: "Morning Consult", endDate: "2026-12-20", sampleSize: 2209, sampleType: "RV", results: { Approve: 42, Disapprove: 56 } },   // Dec 18 to 20, registered voters
