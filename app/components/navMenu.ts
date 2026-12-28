@@ -15,7 +15,6 @@ export type NavGroup = {
   feature?: { href: string; eyebrow: string; title: string; note: string; cta: string };
 };
 
-export const VSENT_URL = "https://vsent.app";
 
 export const MENU: NavGroup[] = [
   // 2028 leads the menu now the midterms are counted: the forecast, then the game built on it
@@ -145,8 +144,6 @@ export const MENU: NavGroup[] = [
         { href: "/on-point-polling/methodology", label: "Methodology" },
       ] },
     ] },
-  // Dec 22 2026: VSENT AI, the answer desk on On Point Polling's respondent database, lives on its own site
-  { key: "vsent", label: "VSENT AI", href: VSENT_URL, direct: true, cols: [] },
   { key: "more", label: "More", href: "/news", more: true,
     cols: [
       { h: "Analysis", href: "/analysis", links: [

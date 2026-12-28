@@ -97,7 +97,6 @@ export function orgLd(): LD[] {
       contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "pollster@onpointpolitics.us", areaServed: "US", availableLanguage: "English" },
       award: ["#1 forecast of the 2026 midterms"],
       slogan: "Nonpartisan polling for both parties",
-      subOrganization: { "@type": "Organization", name: "VSENT AI", url: "https://vsent.app" },
       knowsAbout: ["Public opinion polling", "Likely voter modeling", "Multilevel regression and poststratification", "Voter file sampling", "Message testing"],
     },
     {
