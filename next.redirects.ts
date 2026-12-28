@@ -98,6 +98,7 @@ export const redirects: Redirect[] = [
   ...all("/tpsi", "/polling"),
   p("/work-with-on-point", "/polling"),
   p("/careers", "/jobs"),
+  p("/faq", "/polling-faq"),
   p("/internships", "/jobs"),
   p("/services", "/polling"),
   p("/hire", "/polling"),
