@@ -1,5 +1,5 @@
 // The house pages: who we are, how the numbers are made, how to reach us, the text program, and the legal pages.
-import { form, wireForm, WHO } from './brief.js';
+import { form, wireForm, WHO, BUDGET } from './brief.js';
 import { $, $$, esc, data, calm } from './lib.js';
 
 const MAIL = 'pollster@onpointpolitics.us', LIVE = 'https://onpointpolitics.us', m = `<a href="mailto:${MAIL}">${MAIL}</a>`, out = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
@@ -43,8 +43,8 @@ const methods = async () => { const A = await data('averages'), name = { 'NY Tim
 <h2 id="t-senate">The 2028 Senate</h2><p>Each race takes our presidential margin in the state and adds an edge for the senator and the seat, learned from how past Senate candidates ran against the top of their ticket. <a href="#senate-how">Read how it would have done.</a></p>
 <h2 id="t-submit">Send us a poll</h2><p>Have a release with field dates, sample details and documentation? Email ${m}. Every submission is reviewed against the same rules.</p>` }; };
 
-const F = [...WHO, ['race', 'Place', { ph: 'National, a state, a district or a city' }], ['when', 'When you need it', { ph: 'Your deadline' }], ['need', 'What do you need to learn?', { w: 1, req: 1 }], ['notes', 'Anything else, such as budget or sample size', { w: 1, area: 1 }]];
-const contact = () => ({ h: 'Talk to On Point', lede: 'Tell us the decision, the place and the deadline. A researcher replies with a written proposal and quote, usually the same business day. Client work is confidential, and we work with both parties.', b: `
+const F = [...WHO, ['race', 'Place', { ph: 'National, a state, a district or a city' }], ['when', 'When you need it', { ph: 'Your deadline' }], ['need', 'What do you need to learn?', { w: 1, req: 1 }], BUDGET, ['notes', 'Anything else, such as sample size or questions you already have', { w: 1, area: 1 }]];
+const contact = () => ({ h: 'Talk to On Point', lede: 'Tell us the decision, the place, the deadline and an estimated budget. A researcher replies with a written proposal and quote, usually the same business day. Client work is confidential, and we work with both parties.', b: `
 <h2 id="t-brief">Send your brief</h2><p>It goes to our research desk. We use it only to answer you.</p>${form(F, 'Send my brief')}
 <h2 id="t-email">Or email us</h2><p class="bigm">${m}</p><p>One address reaches everyone: polling proposals, press and interview requests, corrections, and privacy requests.</p>
 <h2 id="t-more">Before you write</h2><p>The <a href="#polling">Hire us page</a> shows every service, the process and what you receive. The <a href="#methods">methods page</a> explains how we poll.</p>`,
