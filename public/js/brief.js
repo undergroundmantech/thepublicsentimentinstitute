@@ -19,9 +19,9 @@ export function wireForm(f, extra = () => ({})) {
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: c.signal }), j = await r.json().catch(() => null);
       // only a reference from the desk counts as sent
-      if (!r.ok || !j?.ok || !j.id) throw Object.assign(new Error('refused'), { say: j?.error });
+      if (!r.ok || !j?.ok || !j.id) throw Object.assign(new Error('refused'), { say: j?.error, bad: r.status === 400 });
       const box = document.createElement('div'); box.className = 'brief sent'; box.tabIndex = -1; box.innerHTML = `<img src="img/pointy-cheer.webp" alt="" width="741" height="680"><div class="sx"><h3>We have your request</h3><p>A researcher replies to <b>${esc(d.email)}</b> with a written proposal and quote, usually the same business day.</p><p>Reference <b>${esc(j.id)}</b></p></div>`; f.replaceWith(box); box.focus({ preventScroll: true }); box.scrollIntoView({ block: 'center' });
-    } catch (x) { btn.disabled = false; btn.textContent = label; say(x.say || (LIVE_HOST ? 'That did not go through, and nothing was sent. Try again, or use your email app and your answers will be filled in.' : 'This is the private preview, so nothing was sent. The form sends once the site is on onpointpolitics.us. Your email app works now.')); }
+    } catch (x) { btn.disabled = false; btn.textContent = label; if (x.bad && x.say) return say(x.say); if (LIVE_HOST) { em.href = mailto(d); try { location.href = em.href; } catch { } } say(LIVE_HOST ? 'The form could not reach our desk, so we opened your email app with your answers filled in, addressed to ' + MAIL + '. Press send there and it reaches us.' : (x.say || 'This is the private preview, so nothing was sent. The form sends once the site is on onpointpolitics.us. Your email app works now.')); }
     finally { clearTimeout(t); }
   };
 }
