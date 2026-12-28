@@ -126,3 +126,5 @@ export const roll = root => { if (!calm) $$('[data-roll]', root).forEach(e => { 
 
 /* a gauge drawn with the bands of the On Point mark: each band is filled to its share of 100 */
 export const dial = (rows, mid, sub) => { const c = 100, arc = r => { const a = (180 + 275) * Math.PI / 180; return `M${c - r} 196V${c}A${r} ${r} 0 1 1 ${(c + r * Math.cos(a)).toFixed(2)} ${(c + r * Math.sin(a)).toFixed(2)}`; }; return `<svg class="dial" viewBox="0 0 200 200" aria-hidden="true">${rows.map(([v, k], i) => { const d = arc(86 - i * 25); return `<path d="${d}" class="dt"/><path d="${d}" pathLength="100" class="dv" style="stroke:${k};--v:${v}"/>`; }).join('')}<text x="104" y="${sub ? 104 : 111}" class="n">${mid}</text>${sub ? `<text x="104" y="124" class="s">${sub}</text>` : ''}</svg>`; };
+
+export const csv = (name, rows) => { const q = v => v == null ? '' : /[",\n]/.test(v = String(v)) ? `"${v.replace(/"/g, '""')}"` : v, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(q).join(',')).join('\n') + '\n'], { type: 'text/csv' })); a.download = name + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
