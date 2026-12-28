@@ -90,7 +90,7 @@
 - [About On Point Politics](https://onpointpolitics.us/about): Who we are, what we publish and how to reach us. On Point is independent and nonpartisan.
 - [How the numbers are made: our methods](https://onpointpolitics.us/methods): How the polling averages, the 2028 model, the primary models and the 2027 forecasts work, what they tested at and where they can be wrong.
 - [Contact On Point Politics](https://onpointpolitics.us/contact): How to reach On Point Politics and On Point Polling.
-- [Text messages from On Point Polling](https://onpointpolitics.us/texts): How On Point Polling text surveys work, how to opt out and how your number is used.
+- [Text messages from On Point Polling: sign up and opt out](https://onpointpolitics.us/texts): Sign up for On Point Polling text surveys and polling updates, see what you agree to, how to opt out and how your number is used.
 - [Privacy policy](https://onpointpolitics.us/privacy): The On Point Polling privacy policy.
 - [Terms and conditions](https://onpointpolitics.us/terms): The On Point Polling terms and conditions, including the mobile terms of service.
 - [Put our charts on your site](https://onpointpolitics.us/embeds): Free embeddable polling charts from On Point Politics. Copy one line of code.

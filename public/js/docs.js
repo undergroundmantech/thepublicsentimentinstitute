@@ -1,5 +1,7 @@
 // The house pages: who we are, how the numbers are made, how to reach us, the text program, and the legal pages.
-import { form, wireForm, WHO, BUDGET } from './brief.js';
+import { form, wireForm, WHO, BUDGET, LIVE_HOST } from './brief.js';
+/* the consent wording for the text program, word for word the same wherever it appears */
+const CONSENT = 'By submitting this form and signing up for texts, you consent to receive text messages (e.g., political polling and market research/surveys) from On Point Polling, at the number provided, including messages sent by auto-dialer. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Unsubscribe at any time by replying STOP or clicking the unsubscribe link (where available). Reply HELP for help. Your mobile number and consent are never shared with third parties or affiliates for marketing.';
 import { $, $$, esc, data, calm } from './lib.js';
 
 const MAIL = 'pollster@onpointpolitics.us', LIVE = 'https://onpointpolitics.us', m = `<a href="mailto:${MAIL}">${MAIL}</a>`, out = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
@@ -51,10 +53,28 @@ const contact = () => ({ h: 'Talk to On Point', lede: 'Tell us the decision, the
   wire(el) { wireForm($('.brief', el)); } });
 
 const texts = () => ({ h: 'Polls by text', lede: 'Sign up to take part in surveys and receive polling updates by text from On Point Polling.', b: `
-<p class="acts"><a class="btn go" href="${LIVE}/on-point-polling/sms" target="_blank" rel="noopener">Sign up on onpointpolitics.us</a></p>
+<h2 id="t-join">Sign up</h2><form class="brief smsf" novalidate><label>Email address<input name="email" type="email" autocomplete="email" maxlength="200" required></label><label>First name<input name="name" autocomplete="given-name" maxlength="80"></label><label class="w">Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(555) 555-5555" required></label>
+<label class="w agree"><input name="agree" type="checkbox" required><span>${CONSENT} See our <a href="#privacy">Privacy Policy</a> and <a href="#terms">Terms</a>.</span></label><label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><p class="w ferr" role="alert"></p><p class="acts w"><button class="btn go" type="submit">Sign up</button></p><p class="w fine3">On Point Polling · United States · ${MAIL} · Msg &amp; data rates may apply · Reply HELP for help, STOP to opt out</p></form>
 <h2 id="t-get">What you will get</h2><ul><li><b>Polling surveys.</b> Invitations to take part in political and market research polls.</li><li><b>Breaking data alerts.</b> A text when major polling movements occur, such as approval swings and ballot shifts.</li></ul>
 <h2 id="t-stop">How to stop</h2><p>Reply STOP to any message, or click the unsubscribe link where there is one. Reply HELP for help, or email ${m}.</p>
-<h2 id="t-consent">What you agree to</h2><p>By submitting the sign up form and signing up for texts, you consent to receive text messages (e.g., political polling and market research/surveys) from On Point Polling, at the number provided, including messages sent by auto-dialer. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Unsubscribe at any time by replying STOP or clicking the unsubscribe link (where available). Reply HELP for help. Your mobile number and consent are never shared with third parties or affiliates for marketing.</p><p>Read the full <a href="#terms-mobile-tos">mobile terms of service</a> and the <a href="#privacy">privacy policy</a>.</p>` });
+<h2 id="t-consent">What you agree to</h2><p>${CONSENT}</p><p>Read the full <a href="#terms-mobile-tos">mobile terms of service</a> and the <a href="#privacy">privacy policy</a>.</p>`,
+  wire(el) {
+    const f = $('.smsf', el), err = $('.ferr', f), btn = $('button', f), say = (t, k) => { err.textContent = t; if (k) f.elements[k].focus(); };
+    f.addEventListener('input', () => { if (err.textContent) say(''); });
+    f.onsubmit = async e => {
+      e.preventDefault(); const d = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, String(v).trim()]));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return say('Email address is required.', 'email');
+      if (d.phone.replace(/\D/g, '').length < 10) return say('Enter the mobile number you want texts sent to.', 'phone');
+      if (!f.elements.agree.checked) return say('You must consent to receive SMS messages.', 'agree');
+      say(''); btn.disabled = true; btn.textContent = 'Sending';
+      try {
+        /* the SMS program list: stored with this page's consent wording */
+        const r = await fetch('/api/alerts/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: d.email, phone: d.phone, name: d.name, website: d.website, topics: ['polls', 'videos'], smsConsent: true, from: '/texts', form: 'sms' }) }), j = await r.json().catch(() => null);
+        if (!j?.ok) throw Object.assign(new Error('no'), { say: r.status === 400 && j?.error });
+        const box = document.createElement('div'); box.className = 'brief sent'; box.tabIndex = -1; box.innerHTML = '<img src="img/pointy-cheer.webp" alt="" width="741" height="680"><div class="sx"><h3>You are in</h3><p>Thanks for signing up. Watch for a confirmation text. You will receive polling invitations and data updates from On Point Polling. Reply STOP at any time to unsubscribe.</p></div>'; f.replaceWith(box); box.focus({ preventScroll: true });
+      } catch (x) { btn.disabled = false; btn.textContent = 'Sign up'; say(x.say || (LIVE_HOST ? 'That did not go through. Try again, or email ' + MAIL + '.' : 'This is the private preview, so nothing was sent. Sign up works on onpointpolitics.us.')); }
+    };
+  } });
 
 
 const ROLES = [
