@@ -135,7 +135,7 @@
 
 /* home page on phones, and on phones held sideways */
 .gp1{display:none}.ends{margin-top:8px}
-@media(max-width:819px){.hero h1{font-size:clamp(27px,8.2vw,56px)}.scene{height:560vh}}
+@media(max-width:819px){.hero :is(h1,.hh1){font-size:clamp(27px,8.2vw,56px)}.scene{height:560vh}}
 @media(max-width:760px){
  .row{grid-template-columns:78px minmax(0,1fr);gap:8px 18px;padding:18px 18px 14px}.row h3{font-size:22px}.row .vals{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row .vals .n{font-size:32px}.row .vals span.l{align-items:baseline;line-height:1.25}.row .dial{grid-row:2}.row .dial text{display:none}.row svg:not(.dial){grid-column:2;grid-row:3;height:26px;width:84px;justify-self:end}.row small{grid-column:1/-1;grid-row:3;font-size:14px;align-self:center}.gp1{display:inline}#board{gap:12px}
  .nx{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:12px}.nxa{padding:24px 22px}.nxa.big{grid-row:auto;min-height:0}.nxa.big h2{max-width:none;font-size:clamp(34px,10.5vw,60px)}.nxa.big p{margin:12px 0 20px;max-width:30ch}.nxa.big img{width:36%;max-width:190px;right:2px;bottom:-14px}.newx{padding:10px 0 50px}
@@ -146,7 +146,7 @@
 @media(max-height:500px) and (orientation:landscape){
  html{--top:54px;--strip:0px!important;scroll-padding-top:66px}.logo img{height:38px}.strip{display:none}
  .hero,.panel{left:max(20px,(100vw - 1360px)/2);right:auto;bottom:auto;top:50%;width:min(40vw,400px)}.hero{transform:translateY(-50%)}.panel{transform:translateY(calc(-50% + 20px))}.panel.on{transform:translateY(-50%)}
- .hero h1{font-size:clamp(24px,3.5vw,34px);margin-bottom:8px}.panel h2{font-size:clamp(22px,3.2vw,30px);margin-bottom:8px}.hero p,.panel p{font-size:15px;line-height:1.4;margin-bottom:.5em}.acts{margin-top:10px;gap:8px;flex-wrap:nowrap}.hero .btn,.panel .btn{font-size:14px;padding:6px 12px;min-height:44px;justify-content:center;text-align:center;line-height:1.15}.hero .hx2{display:none}
+ .hero :is(h1,.hh1){font-size:clamp(24px,3.5vw,34px);margin-bottom:8px}.panel h2{font-size:clamp(22px,3.2vw,30px);margin-bottom:8px}.hero p,.panel p{font-size:15px;line-height:1.4;margin-bottom:.5em}.acts{margin-top:10px;gap:8px;flex-wrap:nowrap}.hero .btn,.panel .btn{font-size:14px;padding:6px 12px;min-height:44px;justify-content:center;text-align:center;line-height:1.15}.hero .hx2{display:none}
  .again{top:12px;right:20px;bottom:auto;font-size:14px;min-height:44px;padding:6px 14px}.mk{font-size:13px}.mk.big,.mk.rule,.mk.app,.mk.dis{font-size:15px}.mk small{font-size:12.5px}.duel{font-size:30px}
  #nav.open{max-height:calc(100svh - var(--top));overflow-y:auto}
 }
