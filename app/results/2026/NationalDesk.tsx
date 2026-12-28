@@ -35,7 +35,7 @@ const countdown = (ms: number) => { if (ms <= 0) return "now"; const h = Math.fl
 const lastName = (n: string) => n.replace(/\s+(Jr\.|Sr\.|II|III|IV)$/, "").split(" ").slice(-1)[0];
 const tipFlip = (t: { x: number; y: number; w: number; h: number }): React.CSSProperties => ({ transform: `translate(${t.x > t.w - 280 ? "calc(-100% - 16px)" : "16px"}, ${t.y > t.h - 200 ? "calc(-100% - 12px)" : "12px"})` });
 
-export default function NationalDesk({ chambers }: { chambers: Chambers }) {
+export default function NationalDesk({ chambers, globe }: { chambers: Chambers; globe?: React.ReactNode }) {
   const router = useRouter();
   // one read of every race type for the whole page, so the four category totals never depend on the open tab
   const shared = useSharedLive();
@@ -158,10 +158,12 @@ export default function NationalDesk({ chambers }: { chambers: Chambers }) {
             <div><dt>Called</dt><dd>{linked ? totalCalled : "—"}</dd></div>
           </dl>
           <ModeSwitch />
-          <Link className="btn g" href="/results/monitor">Open the situation monitor</Link>
+          <Link className="btn g" href="/results/monitor">Open the globe full screen</Link>
           <Link className="btn g" href="/results/2026/calls">Calls desk</Link>
         </div>
       </header>
+
+      {globe}
 
       <div className="nat-board" role="tablist" aria-label="Race category">
         {CATS.map((c, i) => {

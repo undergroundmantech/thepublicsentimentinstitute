@@ -1,0 +1,106 @@
+/* The new On Point Politics look for the results pages. Everything here is scoped to pages that carry .np-skin,
+   which only app/results/layout.tsx renders, so no other page in this app changes. */
+@font-face{font-family:Anybody;src:url(/fonts/anybody-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+/* ---- tokens: the purple ground, violet in place of gold, the new type ---- */
+html:has(.np-skin){
+  --op-bg:#110019; --op-board:#160422; --op-panel:#1d0b2a; --op-raise:#291339; --op-raise2:#33203f;
+  --op-line:rgba(226,205,255,.12); --op-line2:rgba(226,205,255,.24); --op-grid:transparent;
+  --op-ink:#f7f7f7; --op-body:#d9cfe3; --op-mute:#bdb0c9; --op-dark:#110019;
+  --op-gold:#c9a6f5; --op-gold-ink:#110019; --op-violet:#a877ea;
+  --op-grad:linear-gradient(90deg,#d42545,#9245c9 50%,#1769cd);
+  --op-chrome:linear-gradient(#f7f7f7,#f7f7f7);
+  --op-gold-metal:linear-gradient(90deg,#ff7a93,#c08cf5 50%,#6fa8ff);
+  --op-font-d:Anybody,"Arial Narrow",sans-serif;
+  --op-font-b:"Instrument Sans",system-ui,sans-serif;
+  --op-font-m:"Instrument Sans",system-ui,sans-serif;
+  --op-r-sm:10px; --op-r:14px; --op-r-lg:18px;
+  --np-top:68px; --np-soft:#bdb0c9; --np-line:#33203f;
+  --gold2:#a877ea; --accent-fill:var(--op-grad); --on-accent:#fff; --text-on-gold:#fff;
+  --line-rgb:226,205,255; --canvas-rgb:17,0,25; --bg2-rgb:29,11,42; --accent-rgb:168,119,234;
+  --called:#c9a6f5;
+  background:#110019;
+}
+html:has(.np-skin) body{background:#110019!important;font-family:"Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html:has(.np-skin) body::before,html:has(.np-skin) body::after{display:none!important}
+
+/* ---- the old chrome steps aside ---- */
+body:has(.np-skin) :is(.op-mast,.op-ticker,.op-foot,.opp-tabs,.dk-strip,.op-progress,.op-chapters,.oc-site,.opp-ad-foot,.vpp,.ytp,footer.opp){display:none!important}
+body:has(.np-skin) .opp-main{padding-top:0!important;margin-top:0!important}
+body:has(.np-skin) .opp-page{padding-top:0!important}
+
+/* ---- page width ---- */
+.np-skin{width:min(1440px,100% - 48px);margin-inline:auto}
+.np-skin:has(>.mon){width:100%}
+@media(max-width:700px){.np-skin{width:calc(100% - 32px)}.np-skin:has(>.mon){width:100%}}
+
+/* ---- header ---- */
+.np-top{position:sticky;top:0;z-index:1200;height:var(--np-top);background:#110019;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,(100vw - 1360px)/2);margin:0 calc(50% - 50vw);width:100vw;box-sizing:border-box}
+.np-logo{display:flex;align-items:center}.np-logo img{height:46px;width:auto;display:block}
+#np-nav{display:flex;align-items:center;gap:4px}
+#np-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#f7f7f7;text-decoration:none;font:600 16px "Instrument Sans",sans-serif;border-radius:12px;text-transform:none;letter-spacing:0}
+#np-nav a:hover,#np-nav a[aria-current]{background:rgba(247,247,247,.1)}
+#np-nav .np-sic span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#np-nav .np-hire{background:#fff;color:#110019;font-weight:700;margin-left:6px;padding:0 16px}
+#np-nav .np-hire:hover{background:#e8dcf1}
+.np-menu{display:none;min-height:44px;padding:0 18px;background:rgba(247,247,247,.13);color:#fff;border:0;border-radius:14px;font:650 16px "Instrument Sans",sans-serif;cursor:pointer}
+@media(max-width:1100px){
+  .np-top{padding:0 16px}.np-menu{display:block}
+  #np-nav{display:none;position:absolute;left:0;right:0;top:var(--np-top);background:#110019;flex-direction:column;align-items:stretch;padding:4px 20px 24px;gap:0;box-shadow:0 24px 40px rgba(0,0,0,.6);max-height:calc(100dvh - var(--np-top));overflow-y:auto}
+  #np-nav.open{display:flex}
+  #np-nav a{min-height:52px;font-size:20px;border-top:1px solid var(--np-line);border-radius:0;padding:0}
+  #np-nav .np-sic svg{display:none}#np-nav .np-sic span{position:static;width:auto;height:auto;clip:auto}
+  #np-nav .np-hire{margin:14px 0 0;border-radius:14px;justify-content:center;border:0}
+}
+
+/* ---- footer ---- */
+.np-foot{background:#0b0011;margin:90px calc(50% - 50vw) 0;width:100vw;box-sizing:border-box;padding:70px 0 48px;color:#f7f7f7;font-family:"Instrument Sans",sans-serif}
+.np-wrap{width:min(1360px,100% - 48px);margin-inline:auto}
+.np-big{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:48px;align-items:center;margin-bottom:56px}
+.np-big img{width:100%;height:auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
+.np-foot h2{font:850 clamp(30px,3.4vw,52px)/1 Anybody,sans-serif;font-stretch:88%;margin:0;text-transform:none;letter-spacing:0;filter:none!important;color:#f7f7f7}
+.np-big p{font-size:19px;line-height:1.45;margin:16px 0 0;color:var(--np-soft);max-width:38em}
+.np-btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:14px;background:rgba(247,247,247,.1);color:#fff;font-weight:650;text-decoration:none}
+.np-btn:hover{background:rgba(247,247,247,.18)}
+.np-cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-top:36px;border-top:1px solid var(--np-line)}
+.np-cols>div:first-child{columns:2;column-gap:32px}.np-cols h3{font:700 15px "Instrument Sans",sans-serif;color:var(--np-soft);margin:0 0 10px;column-span:all;text-transform:none;letter-spacing:0}
+.np-cols a{display:block;color:#f7f7f7;text-decoration:none;font-size:17px;padding:5px 0;break-inside:avoid}.np-cols a:hover{text-decoration:underline}
+.np-legal{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:40px;padding-top:22px;border-top:1px solid var(--np-line)}.np-legal a{color:var(--np-soft);font-size:15px}
+.np-fine{color:var(--np-soft);font-size:14px;line-height:1.5;margin:18px 0 0}.np-fine a{color:inherit}
+@media(max-width:700px){.np-big{grid-template-columns:1fr;gap:20px}.np-big img{width:150px}.np-cols{grid-template-columns:1fr 1fr;gap:26px 16px}.np-cols>div:first-child{grid-column:1/-1}.np-foot{margin-top:60px;padding-top:48px}.np-wrap{width:calc(100% - 40px)}}
+
+/* ---- type: sentence case, the wide display face, no metal, no hard shadows ---- */
+html body .np-skin :is(h1,h2,h3){font-family:Anybody,sans-serif!important;font-stretch:88%;text-transform:none!important;letter-spacing:-.005em!important;filter:none!important}
+html body .np-skin h1{font-weight:850!important;line-height:.98!important;background:none!important;-webkit-text-fill-color:currentColor!important;color:#f7f7f7!important}
+html body .np-skin :is(h1,h2) em{font-style:normal;background:var(--op-gold-metal)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+html body .np-skin .nat-head h1{font-size:clamp(40px,5.6vw,84px)!important;margin:10px 0 14px!important}
+/* no all caps labels and no tracked out type anywhere on these pages */
+html body .np-skin *{text-transform:none!important;letter-spacing:0!important}
+html body .np-skin :is(h1,h2,h3){letter-spacing:-.005em!important}
+html body .np-skin :is(.eye,.lb,.st,dt,th,.pill,.mon-seg button,.rp-bar *,.nat-upd,.mon-hud,.mon-legend,.mon-clock span,.mon-cp-h *,.mon-feed h3,.mon-office .lb,.rh-head *,.srs h2,.nat-card-h *,.nat-maphead *,.nat-stats span,.nat-test,.mon-nav *){text-transform:none!important;letter-spacing:0!important}
+html body .np-skin .eye{font:650 15px "Instrument Sans",sans-serif!important;color:var(--np-soft)!important}
+html body .np-skin .nat-eye::before{display:none!important}
+html body .np-skin .lede{color:var(--op-body);font-size:clamp(17px,1.4vw,20px)}
+
+/* ---- buttons: one gradient primary, the rest quiet ---- */
+html body .np-skin :is(.btn.g,.btn.gold,.btn.white,.btn.hire,.op-btn--gold,.op-pillbtn:not(.op-pillbtn--line),.rp-play,.rp-go){background:linear-gradient(90deg,#d42545,#9245c9 50%,#1769cd)!important;color:#fff!important;border:0!important;border-radius:14px!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;font:650 16px "Instrument Sans",sans-serif!important;min-height:46px;padding:8px 18px!important;text-shadow:none!important}
+html body .np-skin .nat-side .btn.g~.btn.g{background:rgba(247,247,247,.12)!important}
+html body .np-skin .btn:not(.g,.gold,.white,.hire,.icon){border-radius:14px!important;box-shadow:none!important;background-image:none!important;text-transform:none!important;letter-spacing:0!important}
+
+/* ---- panels: flat purple cards, no gloss, no hard drop ---- */
+html body .np-skin :is(.card,.glass,.panel,.tile,.callout,.kpi,.nat-card,.nat-meta>div,.op-card,.mon-cp){background-image:none!important;box-shadow:none!important;border-radius:16px}
+html body .np-skin .nat-card.on{border-color:#a877ea!important;box-shadow:0 0 0 1px #a877ea!important}
+html body .np-skin .nat-card.on::after{display:none!important}
+html body .np-skin :is(.nat,.opp){background-image:none!important}
+
+/* ---- the globe on the main results page ---- */
+.np-skin .mon{background:radial-gradient(120% 90% at 55% 45%,#2b0c40 0%,#160422 55%,#110019 100%)!important}
+.np-skin .mon-emb{margin:26px 0 34px;border-radius:22px;border:1px solid var(--np-line);height:max(640px,min(820px,calc(100dvh - 120px)))}
+.np-skin .mon :is(.glass,.mon-title,.mon-right,.mon-seg,.mon-cp),.np-skin .mon-left>*{background:rgba(29,11,42,.82)!important;border-color:rgba(226,205,255,.14)!important}
+.np-skin .mon-title :is(h1,h2){margin:6px 0 4px;font-size:clamp(24px,2.3vw,34px)!important;line-height:1.05!important;color:#fff!important}
+.np-skin .mon-emb .mon-nav-more a{color:#f7f7f7}
+@media(max-width:1100px){.np-skin .mon-emb{height:auto;margin:18px 0 26px}}
+
+/* ---- replay bar ---- */
+html body .np-skin .rp-bar{background:rgba(17,0,25,.94)!important;border-top:1px solid var(--np-line)!important;font-family:"Instrument Sans",sans-serif}

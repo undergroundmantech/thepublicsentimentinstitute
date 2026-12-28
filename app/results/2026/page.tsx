@@ -5,6 +5,7 @@ import path from "node:path";
 import Link from "@/app/components/Link";
 import RacesHub from "./RacesHub";
 import NationalDesk from "./NationalDesk";
+import Monitor from "../monitor/Monitor";
 import { LiveProvider } from "./LiveProvider";
 import { seo } from "@/app/lib/seo";
 import { getModel } from "@/app/lib/forecastData";
@@ -34,7 +35,7 @@ export default function Page() {
   return (
     <>
       <LiveProvider>
-        <NationalDesk chambers={chambers} />
+        <NationalDesk chambers={chambers} globe={<Monitor chambers={chambers} embedded />} />
         <Suspense fallback={<div className="rl-load sx-skel" />}><RacesHub embedded /></Suspense>
       </LiveProvider>
       <nav className="opp srs srs-states" aria-label="Results by state" style={{ paddingTop: 0 }}>

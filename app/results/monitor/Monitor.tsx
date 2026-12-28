@@ -60,7 +60,9 @@ const OFFICE_GROUPS: [string, string, RegExp][] = [
 const officeGroup = (off: string) => OFFICE_GROUPS.find((g) => g[2].test(off))?.[0] ?? "other";
 const clockET = (d: Date) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
 
-export default function Monitor({ chambers }: { chambers: Chambers }) {
+export default function Monitor({ chambers, embedded = false }: { chambers: Chambers; embedded?: boolean }) {
+  // on the main results page the globe sits inside a page that scrolls, so the wheel only zooms with Ctrl or Command held
+  const emb = useRef(embedded); emb.current = embedded;
   const ixAll = useIndex();
   const [mode, setMode] = useState<Mode>("sen");
   const [color, setColor] = useState<Color>("results");
@@ -518,7 +520,7 @@ export default function Monitor({ chambers }: { chambers: Chambers }) {
       view.current.target = { rot: [-ll[0], -ll[1], 0], k: Math.max(1.6, Math.min(30, fitK)) }; setZoomK(view.current.target.k);
       setSel(st); setPick(null); running = false; cancelAnimationFrame(raf); kick();
     };
-    const wheel = (e: WheelEvent) => { e.preventDefault(); autoFit.current = false; const k = Math.max(0.7, Math.min(40, view.current.k * Math.exp(-e.deltaY * 0.0015))); view.current.k = k; view.current.target = null; setZoomK(k); running = false; cancelAnimationFrame(raf); kick(); };
+    const wheel = (e: WheelEvent) => { if (emb.current && !e.ctrlKey && !e.metaKey && !document.fullscreenElement) return; e.preventDefault(); autoFit.current = false; const k = Math.max(0.7, Math.min(40, view.current.k * Math.exp(-e.deltaY * 0.0015))); view.current.k = k; view.current.target = null; setZoomK(k); running = false; cancelAnimationFrame(raf); kick(); };
     const leave = () => { hovRef.current = null; setHov(null); running = false; cancelAnimationFrame(raf); kick(); };
     box.addEventListener("pointerdown", down); box.addEventListener("pointermove", move); box.addEventListener("pointerup", up); box.addEventListener("wheel", wheel, { passive: false }); box.addEventListener("pointerleave", leave);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); box.removeEventListener("pointerdown", down); box.removeEventListener("pointermove", move); box.removeEventListener("pointerup", up); box.removeEventListener("wheel", wheel); box.removeEventListener("pointerleave", leave); };
@@ -611,11 +613,11 @@ export default function Monitor({ chambers }: { chambers: Chambers }) {
   };
 
   return (
-    <div className={`mon${desk ? " desk-on" : ""}`}>
+    <div className={`mon${desk ? " desk-on" : ""}${embedded ? " mon-emb" : ""}`} id="globe">
       {splash !== "off" ? <MonitorSplash out={splash === "out"} note={splashNote} /> : null}
       <section className="mon-top" aria-label="Monitor controls">
         <nav className="mon-nav" aria-label="Where you are">
-          <Link className="mon-nav-out" href="/results/2026"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><path d="M7.5 1.5 3 6l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>2026 results</Link>
+          {embedded ? null : <Link className="mon-nav-out" href="/results/2026"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><path d="M7.5 1.5 3 6l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>2026 results</Link>}
           <ol>
             <li>{sel || desk ? <button type="button" onClick={() => { if (desk) closeDesk(); home(); setFocus(null); }}>Situation Monitor</button> : <span aria-current="page">Situation Monitor</span>}</li>
             {sel ? <li>{desk ? <button type="button" onClick={closeDesk}>{STN[sel]}</button> : <span aria-current="page">{STN[sel]}</span>}</li> : null}
@@ -623,12 +625,12 @@ export default function Monitor({ chambers }: { chambers: Chambers }) {
           </ol>
           <span className="mon-nav-more">
             <Link href="/results/2026/calls">Calls desk</Link>
-            <Link href="/results/2026#rh">Every race as a list</Link>
+            <Link href={embedded ? "#rh" : "/results/2026#rh"}>Every race as a list</Link>
           </span>
         </nav>
         <div className="mon-title">
           <span className="eye"><i className={anyLive ? "on" : ""} />Situation monitor · November 3, 2026</span>
-          <h1>Election night, <em>as it comes in.</em></h1>
+          {embedded ? <h2>Every race, <em>on the globe.</em></h2> : <h1>Election night, <em>as it comes in.</em></h1>}
           <p>{live.loading ? "Connecting to civicAPI" : live.error ? live.error : anyLive ? `${T.sen.counting + T.gov.counting + T.house.counting} federal and governor races counting · last read ${live.at ? clockET(live.at) : ""} ET` : left > 0 ? `${Object.keys(live.byId).length} races linked to civicAPI · first polls close in ${Math.floor(left / 86400000)}d ${Math.floor((left % 86400000) / 3600000)}h` : "Polls are closing. Returns appear as they land."}</p>
           {live.test && live.hidden > 0 ? <p className="mon-test">civicAPI is publishing test returns before Election Day; they are hidden. <a href="?test=1">Preview with test returns</a></p> : null}
           {live.test && live.hidden === 0 && anyLive ? <p className="mon-test">Showing civicAPI test returns for preview. These are not real votes. <a href="?">Hide them</a></p> : null}

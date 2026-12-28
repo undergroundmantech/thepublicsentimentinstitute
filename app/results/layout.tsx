@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import ReplayDock from "./2026/ReplayDock";
 import ResultsNotice from "./ResultsNotice";
+import { NpFooter, NpHeader } from "./NewSkin";
+import "./newskin.css";
 
 // No canonical here: each results page names its own, so none of them points at another.
 export const metadata: Metadata = {
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function ResultsLayout({ children }: { children: React.ReactNode }) {
-  // Dec 8 2026: the results hubs share the gold ring world behind their top; live race boards and the monitor stay bare
-  return <>{children}<ResultsNotice /><ReplayDock /></>;
+  // Dec 28 2026: the results pages wear the new site's header, footer, type and colors. newskin.css hides the old
+  // masthead, ticker, tab bar and footer wherever .np-skin is on the page, so nothing outside results changes.
+  return <div className="np-skin"><NpHeader />{children}<ResultsNotice /><NpFooter /><ReplayDock /></div>;
 }
