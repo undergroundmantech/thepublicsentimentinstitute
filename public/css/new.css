@@ -177,9 +177,9 @@
 /* the game in the menu and the intro, and the two promos under the opening scene */
 #nav a.gme{color:#ffd166}#nav a.gme::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffd166;margin-right:8px;box-shadow:0 0 0 4px rgba(255,209,102,.18)}
 .btn.line.gme{border-color:#ffd166;color:#ffd166}.btn.line.gme:hover{background:#ffd166;color:#110019}
-@media(min-width:761px) and (max-width:1500px){#nav a{padding-inline:8px!important;font-size:14.5px!important}#nav a::after{left:8px!important;right:8px!important}#nav{gap:0}#nav a.hire{padding-inline:12px!important;margin-left:4px}}
-@media(min-width:761px) and (max-width:1280px){#nav a:is([href="#impeachment"],[href="#play"],[href="#articles"]){display:none}}
-@media(min-width:761px) and (max-width:1000px){#nav a[href="#pollsters"],#nav a[href="#record"]{display:none}}
+@media(min-width:761px){#nav a{padding-inline:8px!important;font-size:14.5px!important}#nav a::after{left:8px!important;right:8px!important}#nav{gap:0}#nav a.hire{padding-inline:12px!important;margin-left:4px}}
+@media(min-width:761px) and (max-width:1420px){#nav a:is([href="#impeachment"],[href="#play"],[href="#articles"]){display:none}}
+@media(min-width:761px) and (max-width:1110px){#nav a[href="#pollsters"],#nav a[href="#record"]{display:none}}
 header.top .logo{flex:none}
 @media(max-width:760px){.acts.a3{flex-wrap:wrap!important}.acts.a3 .btn{flex:1 1 40%}}
 .promo2{padding:56px 0 20px}.promo2 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
