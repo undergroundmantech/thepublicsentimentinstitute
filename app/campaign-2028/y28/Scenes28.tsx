@@ -17,41 +17,12 @@ import { sfx, music } from "../px/sound";
 
 // ============================================================ title
 export function Title28({ onNew, onResume, saved, onClassic, extra }: { onNew: () => void; onResume: () => void; saved: string | null; onClassic: () => void; extra?: React.ReactNode }) {
-  const cv = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const g = cv.current?.getContext("2d"); if (!g) return; const W = 240, H = 110; let raf = 0, lt = 0;
-    const stars = Array.from({ length: 80 }, (_, i) => [(i * 71) % W, (i * 37) % 56, i % 3]);
-    type P = { x: number; y: number; vx: number; vy: number; c: string; life: number };
-    let parts: P[] = [];
-    const cols = ["#3d7bff", "#ff3b5c", "#ffcc4d", "#fff6e0", "#41e08f", "#b78cff"];
-    const loop = (t: number) => {
-      raf = requestAnimationFrame(loop); if (t - lt < 60) return; lt = t;
-      for (let y = 0; y < H; y++) { g.fillStyle = y < 34 ? "#0b0716" : y < 64 ? "#160c30" : "#24124a"; g.fillRect(0, y, W, 1); }
-      for (const [x, y, k] of stars) { g.fillStyle = (Math.floor(t / 400) + k) % 4 ? "#fff6e0" : "#5a4a98"; g.fillRect(x, y, 1, 1); }
-      // fireworks
-      if (Math.random() < 0.09) { const x = 20 + Math.random() * 200, y = 10 + Math.random() * 30, c = cols[Math.floor(Math.random() * cols.length)]; for (let k = 0; k < 22; k++) { const a = (k / 22) * Math.PI * 2, v = 0.6 + Math.random() * 0.8; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c, life: 14 + Math.random() * 8 }); } }
-      parts = parts.filter((p) => p.life > 0); for (const p of parts) { p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 1; g.fillStyle = p.life > 6 ? p.c : "#5a4a98"; g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
-      // the White House: lawn, wings, portico, columns, roof and flag
-      g.fillStyle = "#123a24"; g.fillRect(0, 92, W, 18); g.fillStyle = "#1a5232"; for (let x = 0; x < W; x += 3) g.fillRect(x, 92 + ((x / 3) % 2), 2, 1);
-      g.fillStyle = "#e9e4f6"; g.fillRect(60, 66, 120, 26); g.fillStyle = "#cfc6ea"; g.fillRect(60, 64, 120, 3);
-      g.fillStyle = "#f6f2ff"; g.fillRect(100, 58, 40, 34); for (let y = 0; y < 8; y++) g.fillRect(104 - y + 8, 50 + y, 32 - 2 * (8 - y) + 16 - 16 + 2 * y, 1);
-      g.fillStyle = "#b9b0d8"; for (let i = 0; i < 6; i++) g.fillRect(103 + i * 6.5, 62, 2, 30);
-      g.fillStyle = "#3a2a5a"; for (let i = 0; i < 9; i++) { g.fillRect(64 + i * 4, 72, 2, 3); g.fillRect(64 + i * 4, 82, 2, 3); g.fillRect(146 + i * 4, 72, 2, 3); g.fillRect(146 + i * 4, 82, 2, 3); }
-      const lit = Math.floor(t / 700); g.fillStyle = "#ffcc4d"; g.fillRect(64 + (lit % 9) * 4, 72, 2, 3); g.fillRect(146 + ((lit + 4) % 9) * 4, 82, 2, 3);
-      g.fillStyle = "#8a80b0"; g.fillRect(119, 38, 1, 13); const wave = Math.floor(t / 200) % 2;
-      for (let y = 0; y < 5; y++) { g.fillStyle = y % 2 ? "#fff6e0" : "#ff3b5c"; g.fillRect(120, 38 + y, 8 + (y % 2 ? wave : 1 - wave), 1); } g.fillStyle = "#3d7bff"; g.fillRect(120, 38, 3, 3);
-      // searchlights in the party colors
-      g.fillStyle = "#3d7bff20"; const a = Math.sin(t / 1500) * 34; for (let y = 0; y < 70; y++) g.fillRect(30 + a * (y / 70) - y * 0.12, 92 - y, 2 + y * 0.14, 1);
-      g.fillStyle = "#ff3b5c20"; const b = Math.cos(t / 1700) * 34; for (let y = 0; y < 70; y++) g.fillRect(210 + b * (y / 70) - y * 0.12, 92 - y, 2 + y * 0.14, 1);
-    };
-    raf = requestAnimationFrame(loop); return () => cancelAnimationFrame(raf);
-  }, []);
   return (
     <section className="px-title y28-title">
-      <canvas ref={cv} width={240} height={110} className="px-title-cv" aria-hidden="true" />
+      <img className="px-title-cv y28-art" src="/c28/art/game-map.webp" alt="" width={1920} height={1080} decoding="async" />
       <div className="px-title-in">
-        <div className="px-logo"><span className="a">CAMPAIGN</span><span className="b">2028</span></div>
-        <p className="px-tag2">The road to 270. Run the primaries, win the nomination, take the White House. Every vote is real model data.</p>
+        <div className="px-logo"><span className="a">Campaign</span><span className="b">2028</span></div>
+        <p className="px-tag2">Run for president. Win the primaries, pick a running mate and fight county by county to 270, on the real On Point 2028 forecast.</p>
         <div className="px-title-acts">
           <button type="button" className="px-press blink" onClick={() => { sfx("coin"); onNew(); }}>New campaign</button>
           {saved ? <button type="button" className="px-press ghost" onClick={() => { sfx("click"); onResume(); }}>Continue: {saved}</button> : null}

@@ -10,7 +10,7 @@ const LINKS: { k: string; t: string; s: string; href: string }[] = [
   { k: "lb", t: "Leaderboard", s: "This week's best runs", href: "/campaign-2028/leaderboard" },
   { k: "cm", t: "Polling averages", s: "Every 2028 poll", href: "/averages" },
   { k: "fc", t: "Real forecast", s: "The model behind the game", href: "/2028" },
-  { k: "op", t: "Hire a pollster", s: "On Point Polling", href: "/polling" },
+  { k: "op", t: "Hire our pollsters", s: "On Point Polling, second closest in 2026", href: "/polling" },
 ];
 
 export default function Plug28({ title = "Keep playing on On Point" }: { title?: string }) {

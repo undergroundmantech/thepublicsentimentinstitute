@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import fs from "node:fs";
 import path from "node:path";
-import { Press_Start_2P, Pixelify_Sans } from "next/font/google";
 import { type PIndex } from "./PlayApp";
 import App28 from "./y28/App28";
 import Wr25d from "./Wr25d";
@@ -11,8 +10,6 @@ import JsonLd from "@/app/components/JsonLd";
 import { seo, SITE } from "@/app/lib/seo";
 import "./y28/play28.css";
 
-const head = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--px-d", display: "swap" });
-const body = Pixelify_Sans({ subsets: ["latin"], variable: "--px-b", display: "swap" });
 
 const DESC = "Campaign 2028 is a free presidential election game in your browser. Pick any of 75 Democrats and Republicans, win the primaries and the nomination, pick a running mate, debate, and fight county by county to 270 electoral votes, all on the real On Point 2028 forecast. New daily challenge every day.";
 export const metadata: Metadata = seo({
@@ -26,7 +23,7 @@ export const metadata: Metadata = seo({
 export default function Page() {
   const idx = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public", "c28", "index.json"), "utf8")) as PIndex;
   return (
-    <div className={`opp pg ${head.variable} ${body.variable}`}>
+    <div className={`opp pg`}>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "VideoGame", name: "Campaign 2028", url: `${SITE.url}/campaign-2028`, description: DESC, genre: ["Strategy", "Simulation"], gamePlatform: "Web browser", applicationCategory: "Game", operatingSystem: "Any", playMode: "SinglePlayer", isAccessibleForFree: true, inLanguage: "en", image: `${SITE.url}/campaign-2028/opengraph-image`, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@type": "Organization", name: SITE.name, url: SITE.url } }} />
       <App28 idx={idx} />
       <Wr25d />
@@ -42,7 +39,7 @@ export default function Page() {
           <li><b>Debate stage</b><span>Real 2028 issues, a timing meter for every answer and a live focus group.</span></li>
           <li><b>Running mates</b><span>Home state edges from the model, a VP debate and a second campaign trail.</span></li>
           <li><b>Convention</b><span>Nobody at a majority means a contested floor and a deal to cut.</span></li>
-          <li><b>270 to win</b><span>Every state and the Maine and Nebraska districts on a pixel tile map.</span></li>
+          <li><b>270 to win</b><span>Every state and the Maine and Nebraska districts on one map, shaded by your margin.</span></li>
           <li><b>Vote history</b><span>Turnout drives aimed at six vote history groups from 1,152 per county.</span></li>
           <li><b>Third parties</b><span>Ten third party options, each drawing votes by lane.</span></li>
           <li><b>Stances follow you</b><span>What you said to win the primary, independents remember in November.</span></li>

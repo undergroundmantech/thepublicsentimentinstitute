@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Press_Start_2P, Pixelify_Sans } from "next/font/google";
 import { seo } from "@/app/lib/seo";
 import Editor from "./Editor";
 import "../play.css";
 import "../y28/play28.css";
 
-const head = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--px-d", display: "swap" });
-const body = Pixelify_Sans({ subsets: ["latin"], variable: "--px-b", display: "swap" });
 
 export const metadata: Metadata = seo({
   title: "Campaign 2028 scenario editor: build your own candidate",
@@ -16,5 +13,5 @@ export const metadata: Metadata = seo({
 });
 
 export default function Page() {
-  return <div className={`opp pg ${head.variable} ${body.variable}`}><Editor /></div>;
+  return <div className={`opp pg`}><Editor /></div>;
 }
