@@ -50,7 +50,7 @@ document.addEventListener('pointerover', e => { const h = e.target.closest?.('a[
 
 /* home */
 let stops = [];
-const STOPS = [['Map', .0], ['270', 1], ['Simulations', 2], ['Approval', 3], ['2027', 4], ['Swing', '#s-swing'], ['Averages', '#s-averages'], ['Play', '#s-play'], ['Governors', '#s-2027'], ['Primaries', '#s-noms'], ['Record', '#s-record'], ['Articles', '#s-articles']];
+const STOPS = [['Map', .0], ['270', 1], ['Simulations', 2], ['Approval', 3], ['2027', 4], ['Averages', '#s-averages'], ['Use', '#s-use'], ['Hire', '#s-hire'], ['Swing', '#s-swing'], ['Play', '#s-play'], ['Governors', '#s-2027'], ['Primaries', '#s-noms'], ['Record', '#s-record'], ['Articles', '#s-articles']];
 const top0 = () => $('.top').offsetHeight;
 function measure() {
   if (home.hidden) return; const H = scene.offsetHeight - (innerHeight - top0()), s0 = scene.offsetTop - top0();

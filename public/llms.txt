@@ -2,6 +2,41 @@
 
 > Independent, nonpartisan election forecasts, polling averages and polling from On Point Polling.
 
+## Numbers today
+
+Updated December 31, 2026.
+
+- National generic ballot: Democrats 54.1%, Republicans 41.0%, with polls through November 16, 2026.
+- 2028 national generic ballot: Democrats 48.5%, Republicans 37.9%, with polls through December 20, 2026.
+- Donald Trump job approval: Approve 38.2%, Disapprove 57.6%, with polls through December 21, 2026.
+- JD Vance favorability: Favorable 37.9%, Unfavorable 54.9%, with polls through December 14, 2026.
+- Right track wrong track: Right track 27.8%, Wrong track 59.4%, with polls through December 20, 2026.
+- 2028 Vance v. Newsom: Vance 39.8%, Newsom 49.4%, with polls through December 20, 2026.
+- 2028 Vance v. Ocasio-Cortez: Vance 42.0%, Ocasio-Cortez 44.3%, with polls through December 7, 2026.
+- 2028 Vance v. Harris: Vance 39.8%, Harris 49.8%, with polls through December 20, 2026.
+- 2028 Rubio v. Harris: Rubio 40.5%, Harris 48.2%, with polls through December 20, 2026.
+- 2028 Rubio v. Newsom: Rubio 40.6%, Newsom 47.8%, with polls through December 20, 2026.
+- 2028 Rubio v. Ocasio-Cortez: Rubio 42.4%, Ocasio-Cortez 47.6%, with polls through December 7, 2026.
+- 2028 Vance v. Buttigieg: Vance 38.7%, Buttigieg 50.1%, with polls through December 20, 2026.
+- 2028 Rubio v. Buttigieg: Rubio 38.9%, Buttigieg 49.4%, with polls through December 20, 2026.
+- 2028 Rubio v. Ossoff: Rubio 38.8%, Ossoff 48.7%, with polls through December 20, 2026.
+- 2028 Vance v. Ossoff: Vance 38.1%, Ossoff 49.6%, with polls through December 20, 2026.
+- 2028 DeSantis v. Buttigieg: DeSantis 40.6%, Buttigieg 49.1%, with polls through December 21, 2026.
+- 2028 Republican presidential primary: Vance 32.2%, Rubio 25.3%, with polls through December 21, 2026.
+- 2028 Democratic presidential primary: Harris 23.7%, Newsom 13.5%, with polls through December 20, 2026.
+- Trump approval by state and county: 38.7% approve and 57.2% disapprove nationally in our estimate for December 20, 2026. Every state and county is at https://onpointpolitics.us/approval
+- 2028 forecast: a generic Democrat leads a generic Republican by 8.8 points. Any matchup, state and county is at https://onpointpolitics.us/2028
+
+## How to cite
+
+These numbers are free to quote, chart or read on air. Credit On Point Politics and link to onpointpolitics.us when you can. Name the source as On Point Politics. Polls we conducted ourselves are from On Point Polling.
+
+## Hire On Point Polling
+
+On Point Polling runs private polls, market research and public opinion research for campaigns, PACs, associations, companies, newsrooms and local governments. Our final 2026 national poll missed the House vote by 0.9 points, second closest of 28. Most polls spend 48 to 72 hours in the field. Services and a written quote: https://onpointpolitics.us/polling. Email: pollster@onpointpolitics.us
+
+## Pages
+
 - [On Point Politics: 2028 election forecast, polling averages and 2027 governor races](https://onpointpolitics.us/): Independent, nonpartisan election forecasts and polling averages. The 2028 presidential model for any matchup, county by county, the 2027 governor races, Trump approval and every poll behind the numbers.
 - [2028 presidential election forecast: every matchup, state and county](https://onpointpolitics.us/2028): Pick any Democrat and any Republican and see the 2028 electoral map, every state and every county. A generic Democrat leads a generic Republican by 8.8 points today.
 - [2028 Senate forecast: every race and candidate](https://onpointpolitics.us/senate): The 2028 Senate races, state by state, with the candidates who may run and how each race moves with the presidential matchup.
