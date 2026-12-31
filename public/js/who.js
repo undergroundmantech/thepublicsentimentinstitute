@@ -17,3 +17,13 @@ export function whoPage(el, D, names) {
   const S = el.querySelector('#whoP'), draw = () => { S.value = at; el.querySelector('#whoB').innerHTML = whoVotes(D.n, at === 'US' ? D.us : D.s[at]); el.querySelectorAll('.whoL button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === at)); };
   S.onchange = () => { at = S.value; draw(); }; el.querySelector('.whoL').onclick = e => { const b = e.target.closest('button'); if (!b) return; at = at === b.dataset.k ? 'US' : b.dataset.k; draw(); if (matchMedia('(max-width:900px)').matches) S.scrollIntoView({ block: 'center' }); }; draw();
 }
+
+/* likely voters in one matchup, next to a race between two generic candidates */
+export function likely(L, d, r, generic) {
+  const reg = `<p class="cap">We count ${mil(L.reg)} registered voters in 2028 out of ${mil(L.el)} people who can vote, from Census trends in each county by age, race and education. With two generic candidates ${mil(L.g[0])} of them vote, ${L.g[1].toFixed(1)}% of those registered.</p>`, p = L.p[d + '|' + r];
+  if (generic || !p) return `<div class="lvB">${reg}<p class="cap">Pick two candidates above to see who votes when they are the nominees.</p></div>`;
+  const [v, pr, x, df] = p, c = (v / L.g[0] - 1) * 100, how = x >= 3 ? 'very different from' : x >= 1.5 ? 'somewhat different from' : 'slightly different from', top = df.map((q, i) => [q, i]).filter(([, i]) => i !== 9).sort((a, b) => Math.abs(b[0]) - Math.abs(a[0])).slice(0, 6);
+  return `<div class="lvB"><h3>Likely voters in ${esc(d)} v. ${esc(r)}</h3><div class="whoF"><div><b class="n">${mil(v)}</b><span>people vote, ${Math.abs(c) < .05 ? 'the same as' : `${Math.abs(c).toFixed(1)}% ${c > 0 ? 'more' : 'fewer'} than`} with two generic candidates</span></div><div><b class="n">${pr.toFixed(1)}%</b><span>of registered voters. This electorate is ${how} the generic one</span></div></div>
+  <ul class="lvL">${top.map(([q, i]) => `<li><span>${esc(L.n[i])}</span><b class="n">${(L.g[2][i] + q).toFixed(1)}%</b><small>${Math.abs(q) < .05 ? 'no change' : `${q > 0 ? 'up' : 'down'} ${Math.abs(q).toFixed(1)}`}</small></li>`).join('')}</ul>
+  <p class="cap">The six groups that change most, in points next to a generic race. Some people stay home when they will not back their party's nominee, and some who rarely vote come in for one name. Every county has its own version in the model files.</p>${reg}</div>`;
+}
