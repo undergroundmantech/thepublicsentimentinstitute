@@ -21,7 +21,10 @@ export async function POST(req: Request) {
   if (storeReady()) await putJson(`intake/${id}.json`, { ...r, at }).catch((e) => console.error(`intake ${id} not stored: ${e}`));
   const text = (TIER[r.budget] ? `lead: ${TIER[r.budget]}\n` : "") + F.map((k) => `${k}: ${r[k]}`).join("\n");
   const tag = TIER[r.budget] ? `[${TIER[r.budget]}, ${r.budget}] ` : r.budget ? `[${r.budget}] ` : "[No budget given] ";
-  const mailed = await sendPlain(DESK, `${tag}Consulting request: ${r.need} from ${r.name}${r.org ? `, ${r.org}` : ""}`, text, r.email).catch(() => "error");
+  // internship applications, media requests and sample report readers come through the same form and get their own subject lines
+  const kind = /^Internship application/.test(r.need) ? "[Internship] " : /^Media request/.test(r.need) ? "[Media] " : /^Sample report/.test(r.need) ? "[Sample report reader] " : "";
+  const subject = kind ? `${kind}${r.need} from ${r.name}${r.org && kind !== "[Media] " ? `, ${r.org}` : ""}` : `${tag}Consulting request: ${r.need} from ${r.name}${r.org ? `, ${r.org}` : ""}`;
+  const mailed = await sendPlain(DESK, subject, text, r.email).catch(() => "error");
   // a stored request nobody is told about is a lost request, so the visitor is asked to email instead
   if (mailed !== "sent") { console.error(`intake ${id} not emailed: ${mailed}`); return NextResponse.json({ ok: false, error: `We could not deliver your request to the desk. Email ${DESK} instead.` }, { status: 502 }); }
   return NextResponse.json({ ok: true, id });

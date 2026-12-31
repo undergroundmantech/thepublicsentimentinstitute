@@ -291,3 +291,4 @@ html[data-party]{background:var(--bg)}[data-party] .btn.go{color:var(--deep)}
 /* 2027: county primaries and third party */
 .pch{margin:34px 0 8px}.pcs{margin-top:18px;gap:28px}.pcs h4{margin:0 0 10px;font-size:18px}.pcmap{width:100%;height:auto;max-height:420px}.pcmap path{stroke:var(--bg);stroke-width:.4;cursor:pointer}
 .pckey{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px}.pckey i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.pckey span{color:var(--soft)}.th3{margin-top:10px}
+.gate{background:var(--panel2);border-radius:22px;padding:22px 22px 4px;margin:0 0 1.4em}.gate>p{margin-top:0}.locked[hidden],.gate[hidden]{display:none}.mnow ul{margin-top:0}

@@ -25,7 +25,7 @@ const duel = x => `<figure class="fg duels">${x.map((r, j) => {
   return `<div class="du">${r[0] ? `<strong>${rich(r[0])}</strong>` : ''}<div class="dl2">${r[1].map(v => `<span><u style="background:${INK[v[0]]}"></u>${esc(v[1])} <b class="n">${n1(v[2])}</b></span>`).join('')}${r[2] ? `<em>${esc(r[2])}</em>` : ''}</div><div class="db" style="--i:${j}">${r[1].map((v, i) => `<i style="width:${(v[2] / T * 100).toFixed(1)}%;background:${INK[v[0]]}"${i === z ? ' class="end"' : ''}></i>`).join('')}</div></div>`;
 }).join('')}</figure>`;
 const list = (t, x) => `<${t}>${x.map(i => `<li${i[0] ? ` class="dot" style="--c:${INK[i[0]]}"` : ''}>${rich(i[1])}</li>`).join('')}</${t}>`;
-const block = ([t, x, tag]) => ({
+export const block = ([t, x, tag]) => ({
   h2: () => `<h2>${rich(x)}</h2>`, h3: () => `<h3>${rich(x)}</h3>`, p: () => `<p>${rich(x)}</p>`, k: () => `<blockquote class="key2">${rich(x)}</blockquote>`, q: () => `<blockquote>${rich(x)}</blockquote>`,
   a: () => `<p><a class="btn go" href="${esc(tag)}" target="_blank" rel="noopener">${esc(x)}</a></p>`, ul: () => list('ul', x), ol: () => list('ol', x), bars: () => bars(x, tag), net: () => net(x), duel: () => duel(x)
 })[t]?.() || '';
