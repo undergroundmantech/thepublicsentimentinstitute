@@ -226,7 +226,8 @@ export function tired(s: GenS, G: { rng: number }): string | null {
 
 // ------------------------------------------------------------- starting maps and what ifs
 export const SCENARIOS: { k: string; l: string; blurb: string }[] = [
-  { k: "tied", l: "An even race", blurb: "The national vote starts tied, with every state's lean intact. A fair fight for either party." },
+  { k: "tied", l: "An even race", blurb: "The state that would decide the Electoral College starts tied, with every state's lean intact. A true coin flip for either party." },
+  { k: "shuffle", l: "A different year every time", blurb: "An even race on a map nobody has seen: every region and state leans a few points off the model, so the battlegrounds change every run." },
   { k: "model", l: "The real 2028 forecast", blurb: "Every state where the On Point model has this matchup today. Hard mode for Republicans: the model has Democrats well ahead." },
   { k: "m24", l: "The 2024 map", blurb: "Every state starts where Trump and Harris finished in 2024." },
   { k: "m20", l: "The 2020 map", blurb: "Every state starts where Biden and Trump finished in 2020, from county returns." },
@@ -235,6 +236,14 @@ export const SCENARIOS: { k: string; l: string; blurb: string }[] = [
   { k: "texas", l: "What if: the South Texas shift", blurb: "An even race, but Hispanic voters keep moving toward Democrats the way South Texas did in 2026: Texas six points bluer, Arizona and New Mexico two." },
   { k: "realign", l: "What if: the great realignment", blurb: "An even race, but the Rust Belt runs four points more Republican and the Sun Belt four points more Democratic." },
 ];
+/** The R minus D margin of the state that decides the Electoral College: halfway between the state that gets
+ * Democrats to 270 and the one that gets Republicans there. */
+export function tipRD(d: Data, m: number[]): number {
+  const o = d.states.map((x, i) => ({ m: m[i], ev: x.ev })).sort((a, b) => a.m - b.m); let e = 0, dT = 0, rT = 0;
+  for (const x of o) { e += x.ev; if (e >= 270) { dT = x.m; break; } }
+  e = 0; for (const x of o.slice().reverse()) { e += x.ev; if (e >= 270) { rT = x.m; break; } }
+  return (dT + rT) / 2;
+}
 /** Offsets, R minus D, that move the matchup's map to the scenario's. */
 export function scenarioShift(d: Data, s: GenS, k: string): number[] {
   const D = s.party === "D" ? s.me : s.op, R = s.party === "R" ? s.me : s.op; const base = E.pairMargins(d, D, R);
@@ -242,12 +251,22 @@ export function scenarioShift(d: Data, s: GenS, k: string): number[] {
   if (k === "m24") return d.states.map((x, i) => (x.p24 == null ? 0 : x.p24 - base[i]));
   if (k === "m20") return d.states.map((x, i) => { const v = h20[x.st]; return v == null ? 0 : v - base[i]; });
   if (k === "recession") return d.states.map(() => -3); // the White House is Republican, so R minus D falls
-  if (k === "tied") { const nm = E.natMargin(d, base); return d.states.map(() => -nm); }
+  // An even race ties the state that would decide the Electoral College, not the popular vote: with the popular vote
+  // tied one party still holds the better map, and neither side should start with it.
+  const now = E.marginsRD(d, { ...s, scen: undefined }).map((m) => m - sg(s.party) * s.nat);
+  if (k === "tied") { const t = tipRD(d, now); return d.states.map(() => -t); }
+  if (k === "shuffle") {
+    // a different year every run: each region and each state leans a few points off the model, then the race is evened
+    const G = { rng: Math.round((s.bias + 50) * 1e5) ^ 0x5eed }; const rg = [0, 1, 2, 3, 4].map(() => E.gauss(G) * 2.2);
+    const off = d.states.map((x) => rg[E.REGION[x.st.split("-")[0]] ?? 0] + E.gauss(G) * 1.6); const t = tipRD(d, now.map((m, i) => m + off[i]));
+    return off.map((o) => o - t);
+  }
   if (k === "texas" || k === "realign") {
-    const nm = E.natMargin(d, base);
+    const nm0 = 0;
     const TX: Record<string, number> = { TX: -6, AZ: -2, NM: -2, NV: -1, FL: -1 };
     const RA: Record<string, number> = { MI: 4, WI: 4, PA: 4, OH: 4, MN: 4, IA: 4, AZ: -4, GA: -4, NC: -4, NV: -4, TX: -4, FL: -4 };
-    const M = k === "texas" ? TX : RA; return d.states.map((x) => -nm + (M[x.st.split("-")[0]] ?? 0));
+    const M = k === "texas" ? TX : RA; const off = d.states.map((x) => nm0 + (M[x.st.split("-")[0]] ?? 0)); const t = tipRD(d, now.map((m, i) => m + off[i]));
+    return off.map((o) => o - t);
   }
   if (k === "landslide") { const nm = E.natMargin(d, base) * sg(s.party); return d.states.map(() => sg(s.party) * (5 - nm)); }
   return d.states.map(() => 0);

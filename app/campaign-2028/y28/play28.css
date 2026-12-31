@@ -547,3 +547,8 @@ body.c28wr .y28-close{transform:translateZ(26px);transition:transform .55s ease}
 @media (prefers-reduced-motion:reduce){
   body.c28wr .y28-mapcol,body.c28wr .y28-side,body.c28wr .y28-top,body.c28wr .y28-close{transform:none;transition:none}
 }
+
+.opp.pg .y28-real { background: #1a1238; box-shadow: 0 0 0 3px #000, var(--px-bevel); padding: 10px 14px; }
+.opp.pg .y28-real summary { cursor: pointer; font: 400 11px var(--px-fd); color: var(--px-gold); padding: 4px 0; }
+.opp.pg .y28-real ul { margin: 10px 0; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; color: #e6dcff; }
+.opp.pg .y28-real a { color: #9db8ff; }

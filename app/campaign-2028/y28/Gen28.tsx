@@ -124,9 +124,10 @@ export default function Gen28({ d, g, commit, onDone }: { d: E.Data; g: Game; co
     const x = structuredClone(g); const s = x.Gn!; let tot = 0, del = 0; const F = SY.storyOf(s).flags; const mt = F.msgTest ? 1.2 : 1; if (F.msgTest) delete F.msgTest;
     const nm = debName(s, s.debates.find((y) => y.w === s.week && !y.done));
     for (const a of ans) { const r = E.genStance(d, s, a.k, a.pos, x, a.mult * mt); if (a.say) { const prev = SY.afterStance(d, s, a.k, a.pos, a.say, nm); if (prev) x.log.push({ t: s.week, kind: "bad", s: `On the debate stage you said “${a.say}” ${prev.w ? `In week ${prev.w}` : "In the primary"} you said “${prev.label}”` }); } tot += r.fx; del += (a.mult - 1) * 0.45 * (s.mgr === "message" ? 1.25 : 1); if (a.mult >= 1.45) s.perfect = (s.perfect ?? 0) + 1; }
-    { const cap = Math.max(-1.6, Math.min(1.6, tot)); s.nat += cap - tot; tot = cap; } // one night moves the race, it does not end it
+    { const cap = Math.max(-1.0, Math.min(1.0, tot)); s.nat += cap - tot; tot = cap; } // one night moves the race, it does not end it
     const prep = 0.14 * Math.min(3, s.prep); const rival = E.gauss(x) * 0.3 + 0.1 * (E.DIFF[s.diff].opp - 1);
-    const score = del + prep - rival; s.nat += score; s.enth[0] = Math.min(100, s.enth[0] + score * 3); s.prep = 0;
+    // debates move less than they feel like they do, and half of the bounce is gone within two weeks
+    const score = 0.7 * (del + prep - rival); { const fade = 0.5 * (tot + score); s.nat += score - fade; d.states.forEach((_, i) => (s.ads[i] += fade / E.AD_KEEP)); } s.enth[0] = Math.min(100, s.enth[0] + score * 3); s.prep = 0;
     const j = s.debates.findIndex((y) => y.w === s.week && !y.done); if (j >= 0) { s.debates[j].done = true; s.debates[j].score = tot + score; }
     s.debW = s.week; SY.afterDebate(s, tot + score >= 0);
     x.log.push({ t: s.week, kind: tot + score >= 0 ? "you" : "bad", s: `${nm}: ${tot + score >= 0 ? "the snap polls give you the night" : `the snap polls give ${op} the night`}.`, fx: tot + score });

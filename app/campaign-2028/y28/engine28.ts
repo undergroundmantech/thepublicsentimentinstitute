@@ -22,8 +22,8 @@ export type Prim = { total: number; cal: [string, number, number][]; shares: Rec
 export type Data = { pew?: string[]; px?: Record<string, number[]>; groups?: Grp[]; dmas?: Dma[]; cty?: import("./cty28").CIdx; asOf: string; election: string; nat: number; pD: number; ev: number; iss: string[]; issues: Issue[]; seg: string[]; states: St[]; cands: Record<Party, Cand[]>; primary: Record<Party, Prim>; third: Third[] };
 export type Diff = "safe" | "lean" | "tossup" | "wave";
 export const DIFF: Record<Diff, { name: string; blurb: string; start: number; fund: number; opp: number; neg: number }> = {
-  safe: { name: "Friendly year", blurb: "The wind at your back: two points better than the model, donors give more, rivals are slower.", start: 2, fund: 1.25, opp: 0.8, neg: 0.8 },
-  lean: { name: "The model's year", blurb: "2028 exactly as the On Point model has it today.", start: 0, fund: 1, opp: 1, neg: 1 },
+  safe: { name: "Friendly year", blurb: "The wind at your back: two points better than the starting map, donors give more, rivals are slower. In an even race either party wins about seven times in ten.", start: 2, fund: 1.25, opp: 0.8, neg: 0.8 },
+  lean: { name: "The model's year", blurb: "No help and no headwind. In an even race it is a coin flip that steady play can win.", start: 0, fund: 1, opp: 1, neg: 1 },
   tossup: { name: "Headwinds", blurb: "Two points behind the model, rivals spend sharper and mistakes cost more.", start: -2, fund: 0.92, opp: 1.15, neg: 1.2 },
   wave: { name: "Wave against you", blurb: "A national wave runs against your party. Down three and a half and sliding.", start: -3.5, fund: 0.82, opp: 1.3, neg: 1.35 },
 };
@@ -467,19 +467,28 @@ export function snapshot(d: Data, s: GenS) { const ms = readMargins(d, s); retur
 export function natMargin(d: Data, ms: number[]) { let a = 0, t = 0; d.states.forEach((x, i) => { if (x.st.includes("-")) return; a += ms[i] * x.votes; t += x.votes; }); return a / Math.max(1, t); }
 const si = (d: Data, st: string) => d.states.findIndex((x) => x.st === st);
 const sizeK = (x: St) => 3.2 / Math.sqrt(4 + x.ev); // a visit moves a small state more
+/** A rally's size, the share of it that lasts, and how much of this week's advertising is still felt next week.
+ * Field experiments find a television buy's effect all but gone a week or two later. */
+export const VISIT_K = 0.42, VISIT_KEEP = 0.4, AD_KEEP = 0.5;
+/** The rival's air and trail, against the same curves the player's use. */
+const RIVAL_AIR = 0.78, RIVAL_TRAIL = 0.75, RIVAL_PEW = 0.7;
 
 export function genRally(d: Data, s: GenS, st: string): Res {
   if (s.days < COST.rally) return { ok: false, t: "A rally takes a full day." };
   if (s.cash < 400e3) return { ok: false, t: "Not enough cash for a rally." };
   const i = si(d, st); if (i < 0) return { ok: false, t: "Unknown state." };
-  const v = s.visits[st] ?? 0; const k = sizeK(d.states[i]) * 0.55 / (1 + 0.5 * v) * (0.7 + s.stamina / 330);
-  s.days -= COST.rally; s.cash -= 400e3; s.visits[st] = v + 1; s.pers[i] += k; s.enth[0] = clamp(s.enth[0] + 0.8, 0, 100); s.stamina = clamp(s.stamina - 12, 0, 100);
-  return { ok: true, t: `Rally in ${d.states[i].n}: about ${k.toFixed(2)} points there, and your voters saw it.`, fx: k };
+  // What studies of candidate visits find: a small local bump that mostly fades within days as the coverage does, and
+  // a real lift in small donations and volunteers. So over half of a rally's effect decays like an ad, and it pays its way.
+  const v = s.visits[st] ?? 0; const k = sizeK(d.states[i]) * VISIT_K / (1 + 0.5 * v) * (0.7 + s.stamina / 330);
+  const gift = Math.round((350e3 + 450e3 * (s.enth[0] / 50)) * DIFF[s.diff].fund * mgrOf(s).fund / (1 + 0.25 * v));
+  s.days -= COST.rally; s.cash += gift - 400e3; s.raised = (s.raised ?? 0) + gift; s.vol = (s.vol ?? 0) + 350; s.visits[st] = v + 1;
+  s.pers[i] += k * VISIT_KEEP; s.ads[i] += k * (1 - VISIT_KEEP) / AD_KEEP; s.enth[0] = clamp(s.enth[0] + 0.8, 0, 100); s.stamina = clamp(s.stamina - 12, 0, 100);
+  return { ok: true, t: `Rally in ${d.states[i].n}: about ${k.toFixed(2)} points there this week, and more than half of that fades as the coverage does. The crowd gave ${usd(gift)} and 350 signed up to volunteer.`, fx: k };
 }
 export function genHall(d: Data, s: GenS, st: string): Res {
   if (s.days < 1) return { ok: false, t: "No time left this week." };
   if (s.cash < 80e3) return { ok: false, t: "Not enough cash for a town hall. Raise some money first." };
-  const i = si(d, st); const v = s.visits[st] ?? 0; const k = sizeK(d.states[i]) * 0.25 / (1 + 0.4 * v);
+  const i = si(d, st); const v = s.visits[st] ?? 0; const k = sizeK(d.states[i]) * 0.2 / (1 + 0.4 * v);
   s.days -= 1; s.cash -= 80e3; s.visits[st] = v + 1; s.pers[i] += k; s.nat += 0.02; s.stamina = clamp(s.stamina - 6, 0, 100);
   return { ok: true, t: `Town hall with undecided voters in ${d.states[i].n}.`, fx: k };
 }
@@ -514,8 +523,8 @@ export function genNatTV(d: Data, s: GenS, amt: number): Res {
 export function genOffice(d: Data, s: GenS, st: string): Res {
   if (s.offices.includes(st)) return { ok: false, t: "You already run a field program there." };
   if (s.cash < 2.5e6) return { ok: false, t: "A coordinated field program costs $2.5M." };
-  const i = si(d, st); s.cash -= 2.5e6; s.offices.push(st); s.gotv[i] += 0.35 * sizeK(d.states[i]) * 2 * mgrOf(s).field;
-  return { ok: true, t: `A field program in ${d.states[i].n}: offices, organizers and a voter file. It keeps paying every week.`, fx: 0.35 };
+  const i = si(d, st); s.cash -= 2.5e6; s.offices.push(st); const k0 = 0.2 * sizeK(d.states[i]) * 2 * mgrOf(s).field; s.gotv[i] += k0;
+  return { ok: true, t: `A field program in ${d.states[i].n}: offices, organizers and a voter file. It is worth little on day one and more every week it runs, so open early.`, fx: k0 };
 }
 /** A turnout drive aimed at one vote history segment in one state. It pays where that segment leans your way and has
  * room to turn out more; driving out a segment that leans against you is money spent for the other side. */
@@ -573,14 +582,14 @@ export function genEnd(d: Data, s: GenS, G: { rng: number }): LogItem[] {
   s.opCash -= spend; s.opCash += 24e6 / k;
   const tgt = order.slice(0, 6); s.opVisits = tgt.slice(0, 3).map((x) => d.states[x.i].st);
   // the rival goes hardest where you left the air to them
-  for (const x of tgt) { const open = (s.adWk?.[x.i] ?? 0) < spend / 12 ? 1.3 : 1; s.opAds[x.i] += 0.9 * Math.log(1 + (spend / 6) / (d.states[x.i].votes * 1.6)) * k * 0.92 * open; }
+  for (const x of tgt) { const open = (s.adWk?.[x.i] ?? 0) < spend / 12 ? 1.2 : 1; s.opAds[x.i] += RIVAL_AIR * Math.log(1 + (spend / 6) / (d.states[x.i].votes * 1.6)) * k * open; }
   s.opN = s.opN ?? {};
-  for (const x of tgt.slice(0, 3)) { const st = d.states[x.i].st, v = s.opN[st] ?? 0; s.pers[x.i] -= sizeK(d.states[x.i]) * 0.5 * k * 0.8 / (1 + 0.5 * v); s.opN[st] = v + 1; }
+  for (const x of tgt.slice(0, 3)) { const st = d.states[x.i].st, v = s.opN[st] ?? 0; const q = sizeK(d.states[x.i]) * VISIT_K * RIVAL_TRAIL * k / (1 + 0.5 * v); s.pers[x.i] -= q * VISIT_KEEP; s.opAds[x.i] += q * (1 - VISIT_KEEP) / AD_KEEP; s.opN[st] = v + 1; }
   out.push({ t: s.week, kind: "rival", s: `${s.op} campaigned in ${s.opVisits.map((st) => nameOf(d, st)).join(", ")} and ran about ${usd(spend)} of ads.` });
   // the running mate works the trail
   if (s.vp && s.vpSt && (s.mo?.vpRole ?? "trail") === "trail") { const i = si(d, s.vpSt); s.pers[i] += sizeK(d.states[i]) * 0.3; out.push({ t: s.week, kind: "you", s: `${s.vp} worked ${d.states[i].n} all week.` }); }
   // field programs keep paying
-  for (const st of s.offices) s.gotv[si(d, st)] += 0.06 * mgrOf(s).field;
+  for (const st of s.offices) s.gotv[si(d, st)] += 0.075 * mgrOf(s).field;
   moreWeek(d, s, G, out);
   nextWeek(d, s, G, out);
   // the super PACs: outside money you cannot direct, spent where the race is closest, at worse ad rates
@@ -589,7 +598,7 @@ export function genEnd(d: Data, s: GenS, G: { rng: number }): LogItem[] {
   for (const x of order.slice(0, 5)) { s.ads[x.i] += 0.55 * Math.log(1 + (pacMe / 5) / (d.states[x.i].votes * 1.6)); s.opAds[x.i] += 0.55 * Math.log(1 + (pacOp / 5) / (d.states[x.i].votes * 1.6)); }
   out.push({ t: s.week, kind: "money", s: `Super PACs: about ${usd(pacMe)} on your side and ${usd(pacOp)} on theirs, in ${order.slice(0, 5).map((x) => d.states[x.i].st).join(", ")}.` });
   // ads fade, persuasion holds
-  s.ads = s.ads.map((a) => a * 0.62); s.opAds = s.opAds.map((a) => a * 0.62);
+  s.ads = s.ads.map((a) => a * AD_KEEP); s.opAds = s.opAds.map((a) => a * AD_KEEP);
   s.enth[1] = clamp(s.enth[1] + gauss(G) * 1.2, 30, 75); s.enth[0] = clamp(s.enth[0] + gauss(G) * 0.8, 25, 80);
   s.nat += gauss(G) * 0.35;
   // polls
@@ -612,10 +621,11 @@ export function genEnd(d: Data, s: GenS, G: { rng: number }): LogItem[] {
   }
   if (s.cash < 0) { out.push({ t: s.week, kind: "bad", s: `You ended the week ${usd(-s.cash)} in debt. The bank covered it, and the interest comes out of next week.` }); s.cash = Math.round(s.cash * 1.05); }
   // a big favorite draws scrutiny and the race tightens, as real races do; wasted weeks in safe states let it happen
-  { const p = s.trend[s.trend.length - 1]?.p ?? 0.5; if (p > 0.65) { const k = 0.4 * (p - 0.65); s.nat -= k; out.push({ t: s.week, kind: "bad", s: `The race tightens: as the favorite you drew the press's scrutiny and ${s.op}'s best attacks this week.`, fx: -k }); } }
+  { const p = s.trend[s.trend.length - 1]?.p ?? 0.5; if (p > 0.65) { const k = 0.4 * (p - 0.65); s.nat -= k; out.push({ t: s.week, kind: "bad", s: `The race tightens: as the favorite you drew the press's scrutiny and ${s.op}'s best attacks this week.`, fx: -k }); }
+    else if (p < 0.35) { const k = 0.4 * (0.35 - p); s.nat += k; out.push({ t: s.week, kind: "event", s: `The race tightens: ${s.op} is the favorite now, and the press spent the week on their record.`, fx: k }); } }
   s.adWk = d.states.map(() => 0); s.fundN = 0;
   // the other campaign courts the open voter types too, the ones where you lead
-  if (d.pew) { s.pew = s.pew ?? Array(9).fill(0); const k = [3, 4, 5, 6, 2][Math.floor(rand(G) * 5)]; const a = 1.1 * PEW_OPEN[k] * DIFF[s.diff].opp; s.pew[k] -= a; out.push({ t: s.week, kind: "rival", s: `${s.op} spent the week courting the ${PEW_SHORT[k]}.` }); s.pew = s.pew.map((x) => x * 0.92); }
+  if (d.pew) { s.pew = s.pew ?? Array(9).fill(0); const k = [3, 4, 5, 6, 2][Math.floor(rand(G) * 5)]; const a = RIVAL_PEW * PEW_OPEN[k] * DIFF[s.diff].opp; s.pew[k] -= a; out.push({ t: s.week, kind: "rival", s: `${s.op} spent the week courting the ${PEW_SHORT[k]}.` }); s.pew = s.pew.map((x) => x * 0.92); }
   s.week += 1; s.days = DAYS; s.stamina = clamp(s.stamina + 16, 0, 100);
   s.spentLast = (s.spent ?? 0) + payroll(s); s.spentTot = (s.spentTot ?? 0) + s.spentLast; s.spent = 0; weekStart(d, s);
   if (s.week <= s.weeks) dueStory(d, s, G);
@@ -648,9 +658,9 @@ export function election(d: Data, s: GenS, seed: number): NightRes {
   const calls: Call[] = d.states.map((x, i) => {
     const r = REGION[x.st.split("-")[0]] ?? 0; const b = bankOf(s, i); const cast = Math.min(0.95, b.cast); const rest = 1 - cast;
     const err = nat + rg[r] + gauss(G) * Math.max(1.2, x.sd * 0.4);
-    const wx = storm[r] * side * 0.7 * (s.offices.includes(x.st) && side < 0 ? 0.5 : 1) - (lines.has(x.st) ? 0.6 * lineK * (s.lawyers ? 0.4 : 1) : 0);
+    const wx = storm[r] * side * 0.45 * (s.offices.includes(x.st) && side < 0 ? 0.5 : 1) - (lines.has(x.st) ? 0.6 * lineK * (s.lawyers ? 0.4 : 1) : 0);
     // what is left to vote on Election Day leans the other way by as much as the early vote leaned toward Democrats
-    const sideD = s.party === "D" ? 1 : -1; const skewAdj = rest > 0 ? skewOf(x.st) * sideD * Math.min(cast, 0.9) / rest * 0.9 : 0;
+    const sideD = s.party === "D" ? 1 : -1; const skewAdj = rest > 0 ? skewOf(x.st) * sideD * Math.min(cast, 0.9) / rest : 0;
     const dm = ms[i] + err - skewAdj + wx; const em = cast > 0 ? b.m + err : ms[i] + err + skewOf(x.st) * sideD;
     const m = cast > 0 ? cast * em + rest * dm : ms[i] + err + wx;
     const close = Math.abs(m); const delay = close < 1 ? 5 + rand(G) * 6 : close < 3 ? 1.5 + rand(G) * 3 : close < 6 ? 0.4 + rand(G) * 1 : rand(G) * 0.1;

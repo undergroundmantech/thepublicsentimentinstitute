@@ -185,7 +185,7 @@ export function chase(d: Data, s: GenS, st: string, amt: number): Res {
   return { ok: true, t: `${E.usd(amt)} into ballot chase in ${d.states[i].n}: mail ballot follow ups, rides to early voting and cure teams for rejected ballots.${earlyOpen(s) ? "" : " It starts working when early voting opens."}`, fx: 0 };
 }
 // a lost lawsuit can leave a campaign's chase below zero: that costs votes the same way a chase wins them
-const chaseFx = (votes: number, amt: number) => Math.sign(amt) * 2.2 * Math.log(1 + Math.abs(amt) / (votes * 0.9));
+const chaseFx = (votes: number, amt: number) => Math.sign(amt) * 0.9 * Math.log(1 + Math.abs(amt) / (votes * 0.9));
 
 // ------------------------------------------------------------- television by media market, and reserved time
 export type Dma = { n: string; v: number; s: [string, number][] };
