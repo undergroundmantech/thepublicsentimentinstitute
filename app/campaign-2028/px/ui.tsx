@@ -1,40 +1,45 @@
 "use client";
 // Small pieces shared by the scenes: animated portraits, typewriter text, rolling numbers.
 import React, { useEffect, useRef, useState } from "react";
-import { portrait, figure, paintGrid, type Who } from "./sprites";
+import { type Who } from "./sprites";
+import { faceFrames, figureFrames } from "./hd";
 import { sfx } from "./sound";
 
+/** How many canvas pixels a portrait gets for its size on screen: twice the size, for sharp displays, within reason. */
+const facePx = (size: number) => Math.max(64, Math.min(192, Math.round(size * 2)));
 export function Portrait({ seed, role, party, talking = false, size = 96, female, className }: { seed: number; role: Who; party: string; talking?: boolean; size?: number; female?: boolean; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const talk = useRef(talking); useEffect(() => { talk.current = talking; }, [talking]);
+  const px = facePx(size);
   useEffect(() => {
     const cv = ref.current; if (!cv) return; const g = cv.getContext("2d")!;
-    const frames = [0, 1, 2].map((f) => portrait(seed, role, party, f, female));
+    const frames = faceFrames(seed, party, px, role, female);
     let raf = 0, last = -1;
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
-      const blink = t % 3400 < 140; const mouth = talk.current && Math.floor(t / 130) % 2 === 1;
+      const blink = (t + seed % 2900) % 3400 < 140; const mouth = talk.current && Math.floor(t / 130) % 2 === 1;
       const f = blink ? 2 : mouth ? 1 : 0; if (f === last) return; last = f;
-      g.clearRect(0, 0, 24, 24); paintGrid(g, frames[f], 0, 0);
+      g.clearRect(0, 0, px, px); g.drawImage(frames[f], 0, 0);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [seed, role, party, female]);
-  return <canvas ref={ref} width={24} height={24} className={`px-portrait ${className ?? ""}`} style={{ width: size, height: size }} aria-hidden="true" />;
+  }, [seed, role, party, female, px]);
+  return <canvas ref={ref} width={px} height={px} className={`px-portrait ${className ?? ""}`} style={{ width: size, height: size }} aria-hidden="true" />;
 }
 
-export function Figure({ seed, party, role = "cand", talking = false, scale = 6, flip = false }: { seed: number; party: string; role?: Who; talking?: boolean; scale?: number; flip?: boolean }) {
+export function Figure({ seed, party, role = "cand", talking = false, scale = 6, flip = false, female }: { seed: number; party: string; role?: Who; talking?: boolean; scale?: number; flip?: boolean; female?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const talk = useRef(talking); useEffect(() => { talk.current = talking; }, [talking]);
+  const w = Math.max(48, Math.min(160, Math.round(8 * scale * 2)));
   useEffect(() => {
     const cv = ref.current; if (!cv) return; const g = cv.getContext("2d")!;
-    const fr = [figure(seed, party, 0, role), figure(seed, party, 1, role)];
+    const fr = figureFrames(seed, party, w, flip, role, female);
     let raf = 0, last = -1;
-    const loop = (t: number) => { raf = requestAnimationFrame(loop); const f = talk.current && Math.floor(t / 160) % 2 ? 1 : 0; if (f === last) return; last = f; g.clearRect(0, 0, 8, 14); paintGrid(g, fr[f], 0, 0, flip); };
+    const loop = (t: number) => { raf = requestAnimationFrame(loop); const f = talk.current && Math.floor(t / 160) % 2 ? 1 : 0; if (f === last) return; last = f; g.clearRect(0, 0, w, w * 2); g.drawImage(fr[f], 0, 0); };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [seed, party, role, flip]);
-  return <canvas ref={ref} width={8} height={14} className="px-fig" style={{ width: 8 * scale, height: 14 * scale }} aria-hidden="true" />;
+  }, [seed, party, role, flip, female, w]);
+  return <canvas ref={ref} width={w} height={w * 2} className="px-fig" style={{ width: 8 * scale, height: 16 * scale }} aria-hidden="true" />;
 }
 
 /** Text that types itself out, with a tick per letter. Click to finish. */

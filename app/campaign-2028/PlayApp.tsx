@@ -26,6 +26,8 @@ import { checkTrophies, saveTrophies, trophyCase, type Trophy } from "./achieve"
 import { useKalshi, fetchKalshi, kxPrice, cents, LedTicker, RealMarket, MarketPane, PxFilters, Crt, type KxMap, type Board } from "./px/Market";
 import { eventChart } from "@/app/kalshiWidgets";
 import { CrowdWork, AdStudio, type AdPlan } from "./px/Show";
+/** County shapes for a state, drawn with north straight up: the same files the 2028 county war room uses. */
+const toPaths = (j: { p?: Record<string, string> }): CountyPath[] => Object.entries(j.p ?? {}).map(([id, d]) => ({ id, d }));
 import { RivalPanel, RivalMoveCard, CrisisClock, Breaking, isLoud, ChaosWheel, Splash, TrophyToasts, TrophyCase, RivalBadge, ShowPane, loadShow, saveShow, DEF_SHOW, type ShowCfg, type SplashKind } from "./px/Stream";
 
 export type PIndex = { asOf: string; election: string; board?: Board; races: { id: string; office: string; st: string; state: string; name: string; m: number; p: number; c: [string, string, boolean][] }[] };
@@ -101,7 +103,7 @@ function Lobby({ idx, kx, onStart }: { idx: PIndex; kx: KxMap; onStart: (r: E.Ra
   const race = idx.races.find((r) => r.id === pick);
   useEffect(() => {
     if (!pick) return; let live = true; setRf(null); setPaths(null);
-    fetch(`/c28/r/${pick}.json`).then((x) => x.json()).then((j: E.RaceFile) => { if (!live) return; setRf(j); fetch(`/c28/st/${j.st}.json`).then((x) => x.json()).then((g) => live && setPaths(g.counties)).catch(() => live && setPaths([])); }).catch(() => {});
+    fetch(`/c28/r/${pick}.json`).then((x) => x.json()).then((j: E.RaceFile) => { if (!live) return; setRf(j); fetch(`/c28/cty/${j.st}.json`).then((x) => x.json()).then((g) => live && setPaths(toPaths(g))).catch(() => live && setPaths([])); }).catch(() => {});
     return () => { live = false; };
   }, [pick]);
   const preview = useMemo(() => (rf ? E.newGame(rf, "D", "lean", 1) : null), [rf]);
@@ -794,7 +796,7 @@ export default function PlayApp({ idx }: { idx: PIndex }) {
     setImm(on);
     try { if (on && root.current?.requestFullscreen && !document.fullscreenElement) root.current.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch { /* not allowed */ }
   };
-  const loadPaths = (r: E.RaceFile) => { setPaths(null); fetch(`/c28/st/${r.st}.json`).then((x) => x.json()).then((j) => setPaths(j.counties as CountyPath[])).catch(() => setPaths([])); };
+  const loadPaths = (r: E.RaceFile) => { setPaths(null); fetch(`/c28/cty/${r.st}.json`).then((x) => x.json()).then((j) => setPaths(toPaths(j))).catch(() => setPaths([])); };
   const start = (r: E.RaceFile, side: E.Side, d: E.Diff, seed?: number, len = 8, mgr: E.Mgr = "vet") => { setRace(r); loadPaths(r); setRolled(0); const ns = E.newGame(r, side, d, seed, len, mgr); const mine = r.cands[side === "D" ? 0 : 1], k = kx[r.id], kp = kxPrice(k, mine); if (k && kp != null) E.openMarket(ns, kp, k.event, k.asOf); setSt(ns);
     // prices still loading when you pressed start: fetch your race now and open the line if the campaign has not moved on
     if (!(k && kp != null)) fetchKalshi([r.id]).then((j) => { const k2 = j?.[r.id], p2 = kxPrice(k2, mine); if (!k2 || p2 == null) return; setSt((cur) => { if (!cur || cur !== ns || cur.mkt || cur.week > 0) return cur; const c2 = { ...cur }; E.openMarket(c2, p2, k2.event, k2.asOf); return c2; }); }); setScreen("intro"); goImm(true); track("Play start", { race: r.id, side, diff: d, len }); };

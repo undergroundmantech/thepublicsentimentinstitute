@@ -17,6 +17,8 @@ const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const hex = (h: string) => { const n = parseInt(h.slice(1, 7), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 const REGC = ["#ffb547", "#7fd1ff", "#b78cff", "#5ee0a0", "#ff8fb0", "#f4e06b", "#7f8cff", "#ff9f6b"];
 
+/** Canvas pixels per map unit: the map is drawn four times finer than the grid that finds the county under the cursor. */
+const HS = 4;
 export function useMapGeo(paths: CountyPath[] | null, maxW = 300, maxH = 220): Geo | null {
   return useMemo(() => {
     if (!paths || !paths.length || typeof document === "undefined") return null;
@@ -81,8 +83,8 @@ export default function PixelMap({ r, s, geo, mode, layer = "read", sel, onSel, 
   // ---------------------------------------------------------------- the base layer, a game board, redrawn when the state changes
   useEffect(() => {
     const cv = base.current; if (!cv || !geo) return;
-    const { LW, LH, id, fips } = geo; cv.width = LW; cv.height = LH;
-    const g = cv.getContext("2d")!; const im = g.createImageData(LW, LH); const d = im.data;
+    const { LW, LH, fips, paths, tr } = geo; cv.width = LW * HS; cv.height = LH * HS;
+    const g = cv.getContext("2d")!;
     const you = [hex(partyCol(meP, 1)), hex(partyCol(meP, 2)), hex(partyCol(meP, 3))], them = [hex(partyCol(opP, 1)), hex(partyCol(opP, 2)), hex(partyCol(opP, 3))];
     const toss = hex("#d9bf84"), fog = hex("#4a4070"), none = hex("#3a3160"), line = hex("#140c26"), shadow = hex("#05030b");
     const mix = (a: number[], b: number[], t: number) => [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];
@@ -102,23 +104,22 @@ export default function PixelMap({ r, s, geo, mode, layer = "read", sel, onSel, 
       if (clear) return { c: dith ? mix(c, fog, dith >= 5 ? 0.5 : 0.28) : c, dith: 0, alt: c };
       return { c, dith, alt: mix(c, fog, 0.65) };
     });
-    for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) {
-      const q = y * LW + x, k = id[q], o = q * 4;
-      if (k < 0) {
-        // the board's drop shadow, a few pixels under the state
-        const above = [1, 2, 3, 4].some((dy) => y - dy >= 0 && id[q - dy * LW] >= 0);
-        if (above && mode !== "preview") { d[o] = shadow[0]; d[o + 1] = shadow[1]; d[o + 2] = shadow[2]; d[o + 3] = 200; } else d[o + 3] = 0;
-        continue;
-      }
-      const right = x + 1 < LW ? id[q + 1] : -2, down = y + 1 < LH ? id[q + LW] : -2, left = x > 0 ? id[q - 1] : -2, up = y > 0 ? id[q - LW] : -2;
-      let c = cols[k].c;
-      if (cols[k].dith && BAYER[(y & 3) * 4 + (x & 3)] < cols[k].dith) c = cols[k].alt;
-      if (right < 0 || down < 0 || left < 0) c = line; // the state's outline
-      else if (up < 0) c = mix(c, [255, 255, 255], 0.35); // a lit top edge
-      else if (right !== k || down !== k) c = mix(c, line, 0.6); // county lines
-      d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
-    }
-    g.putImageData(im, 0, 0);
+    // Drawn as clean vector shapes, the way the 2028 county war room is: a drop shadow under the state, a light line
+    // around it, a thin dark line between counties, and fine hatching where the read is still fuzzy.
+    const css = (c: number[], a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    const world = () => g.setTransform(HS * tr.sc, 0, 0, HS * tr.sc, HS * tr.ox, HS * tr.oy);
+    const u = 1 / tr.sc; // one map pixel, in the shapes' own units
+    g.clearRect(0, 0, cv.width, cv.height); g.lineJoin = "round";
+    if (mode !== "preview") { g.setTransform(HS * tr.sc, 0, 0, HS * tr.sc, HS * tr.ox, HS * (tr.oy + 3)); g.fillStyle = css(shadow, 0.8); g.strokeStyle = css(shadow, 0.8); g.lineWidth = 1.6 * u; for (const p of paths) { g.fill(p); g.stroke(p); } }
+    world(); g.strokeStyle = mode === "preview" ? css(line) : "#fff6e0"; g.lineWidth = (mode === "preview" ? 1.6 : 2) * u; for (const p of paths) g.stroke(p);
+    paths.forEach((p, k) => { g.fillStyle = css(cols[k].c); g.fill(p); });
+    paths.forEach((p, k) => {
+      const dth = cols[k].dith; if (!dth) return;
+      g.save(); g.clip(p); g.setTransform(HS, 0, 0, HS, 0, 0); g.strokeStyle = css(cols[k].alt, dth >= 5 ? 0.85 : 0.6); g.lineWidth = dth >= 5 ? 0.7 : 0.45;
+      g.beginPath(); for (let x = -LH; x < LW; x += dth >= 5 ? 2.2 : 3) { g.moveTo(x, 0); g.lineTo(x + LH, LH); } g.stroke(); g.restore();
+    });
+    world(); g.strokeStyle = css(line, 0.9); g.lineWidth = 0.42 * u; for (const p of paths) g.stroke(p);
+    g.setTransform(1, 0, 0, 1, 0, 0);
   }, [geo, s, r, mode, layer, night, byF, regOf, meP, opP, clear]);
 
   // ---------------------------------------------------------------- sprites, animated, drawn at double size with an outline
@@ -132,21 +133,25 @@ export default function PixelMap({ r, s, geo, mode, layer = "read", sel, onSel, 
   const live = useRef({ s, fx, sel, hover, oppPath, oppT0, flash, detail, layer }); useEffect(() => { live.current = { s, fx, sel, hover, oppPath, oppT0, flash, detail, layer }; });
   useEffect(() => {
     const cv = over.current; if (!cv || !geo) return;
-    const { LW, LH, id, cen } = geo; cv.width = LW; cv.height = LH;
+    const { LW, LH, cen, tr } = geo; cv.width = LW * HS; cv.height = LH * HS;
     const g = cv.getContext("2d")!; g.imageSmoothingEnabled = false;
     const K = LW >= 240 ? 2 : 1;
     const busPal = { P: partyCol(meP, 1), w: "#d8f0ff", S: PAL.gold, k: "#111", g: "#888" };
     const oppPal = { P: partyCol(opP, 1), w: "#ffe0e6", S: "#eee", k: "#111", g: "#888" };
     const put = (b: Bits, cx: number, cy: number, pal: Record<string, string>, flip = false, k = K) => bitsOutlined(g, b, cx - (b[0].length * k) / 2, cy - b.length * k, pal, flip, k);
+    // a county's edge, traced along its real outline; the picked county's edge marches
     const outline = (k: number, col: string, phase: number, solid = false) => {
-      g.fillStyle = col;
-      for (let q = 0; q < LW * LH; q++) if (id[q] === k) { const x = q % LW, y = (q / LW) | 0; const e = (x + 1 < LW && id[q + 1] !== k) || (x > 0 && id[q - 1] !== k) || (y + 1 < LH && id[q + LW] !== k) || (y > 0 && id[q - LW] !== k); if (e && (solid || ((x + y + phase) & 3) < 3)) g.fillRect(x, y, 1, 1); }
+      const p = geo.paths[k]; if (!p) return; const u = 1 / tr.sc;
+      g.save(); g.setTransform(HS * tr.sc, 0, 0, HS * tr.sc, HS * tr.ox, HS * tr.oy); g.lineJoin = "round";
+      g.strokeStyle = "#0b0716"; g.lineWidth = 2.2 * u; g.stroke(p);
+      g.strokeStyle = col; g.lineWidth = 1.2 * u; if (!solid) { g.setLineDash([3 * u, 1.6 * u]); g.lineDashOffset = -phase * 0.6 * u; } g.stroke(p);
+      g.restore();
     };
     let raf = 0, lastDraw = 0;
     const draw = (t: number) => {
       raf = requestAnimationFrame(draw);
       if (t - lastDraw < 66) return; lastDraw = t;
-      const L = live.current; g.clearRect(0, 0, LW, LH);
+      const L = live.current; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(HS, 0, 0, HS, 0, 0);
       const fr = Math.floor(t / 260) % 2;
       if (L.flash) for (const f of L.flash) { const k = geo.idx.get(f); if (k != null) outline(k, PAL.gold, 0, true); }
       if (L.hover && mode !== "preview") { const k = geo.idx.get(L.hover); if (k != null) outline(k, "#ffffff", 0, true); }

@@ -48,7 +48,7 @@
 .opp.pg .px-pips { display: inline-flex; gap: 2px; }
 .opp.pg .px-pips i { width: 8px; height: 12px; background: #2a1f4a; box-shadow: 0 0 0 1px #000; }
 .opp.pg .px-pips i.f { background: var(--px-hi); } .opp.pg .px-pips i.gold { background: var(--px-gold); } .opp.pg .px-pips i.green { background: var(--px-green); } .opp.pg .px-pips i.hot { background: var(--px-gop); } .opp.pg .px-pips i.pink { background: var(--px-pink); }
-.opp.pg .px-portrait, .opp.pg .px-fig, .opp.pg .px-cv, .opp.pg .px-stagecv, .opp.pg .px-title-cv, .opp.pg .px-warroom { image-rendering: pixelated; }
+.opp.pg .px-stagecv, .opp.pg .px-title-cv, .opp.pg .px-warroom { image-rendering: pixelated; }
 .opp.pg .px-portrait { background: radial-gradient(circle at 50% 40%, #3a2a6a, #1a1030 70%); box-shadow: 0 0 0 3px #000, var(--px-bevel); flex: none; }
 .opp.pg .px-caret { display: inline-block; width: .5em; height: 1em; background: var(--px-gold); vertical-align: -2px; margin-left: 2px; animation: px-blink .5s steps(2) infinite; }
 
