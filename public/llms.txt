@@ -37,6 +37,7 @@ On Point Polling runs private polls, market research and public opinion research
 
 ## Pages
 
+- [Campaign 2028, a free presidential election game](https://onpointpolitics.us/campaign-2028): Run for president as any of 75 Democrats and Republicans on the On Point 2028 model, from the primaries to election night.
 - [On Point Politics: 2028 election forecast, polling averages and 2027 governor races](https://onpointpolitics.us/): Independent, nonpartisan election forecasts and polling averages. The 2028 presidential model for any matchup, county by county, the 2027 governor races, Trump approval and every poll behind the numbers.
 - [2028 presidential election forecast: every matchup, state and county](https://onpointpolitics.us/2028): Pick any Democrat and any Republican and see the 2028 electoral map, every state and every county. A generic Democrat leads a generic Republican by 8.8 points today.
 - [2028 Senate forecast: every race and candidate](https://onpointpolitics.us/senate): The 2028 Senate races, state by state, with the candidates who may run and how each race moves with the presidential matchup.

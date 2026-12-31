@@ -1,0 +1,12 @@
+/* Campaign 2028 pages: the site's older header, footer, signup band, ad band, phone tabs, promos and opening film stay off */
+body:has(.c28) > .op-mast, body:has(.c28) > .op-drawer, body:has(.c28) > .dk-strip, body:has(.c28) > .oc-site,
+body:has(.c28) > .opp-ad-foot, body:has(.c28) > .op-foot, body:has(.c28) > .op-progress, body:has(.c28) > .opp-tabs,
+body:has(.c28) > .so, body:has(.c28) .vpp-card, body:has(.c28) [class^="ytp"], body:has(.c28) [class^="vpp"] { display: none !important; }
+body:has(.c28) { padding-bottom: 0 !important; }
+.c28-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; padding: 14px 16px 10px; }
+.c28-home { font: 800 20px/1 var(--font-display), sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; text-decoration: none; }
+.c28-links { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.c28-links a, .c28-foot a { font: 600 15px/1.2 var(--font-body), sans-serif; color: #c9cde0; text-decoration: none; }
+.c28-links a:hover, .c28-foot a:hover, .c28-home:hover { color: #ffc94a; }
+.c28-foot { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; max-width: 1240px; margin: 36px auto 0; padding: 18px 16px 28px; border-top: 1px solid rgba(255,255,255,.12); font: 500 14px/1.4 var(--font-body), sans-serif; color: #9aa0b8; }
+.c28-foot span:last-child { display: flex; gap: 16px; flex-wrap: wrap; }

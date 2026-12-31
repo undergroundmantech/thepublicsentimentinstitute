@@ -1,0 +1,39 @@
+{
+  "id": "season-2027",
+  "name": "The 2027 season",
+  "about": "Events and scandals for the year before the primaries. Every card and scandal here loads into the game's decks at start. Copy this file to make a new pack and add its file name to index.json.",
+  "cards": [
+    { "id": "pk27-datacenter", "k": 8, "when": "both", "title": "A data center fight comes to town",
+      "prompt": "A tech company wants to build a giant AI data center outside a swing county seat. Power bills are up and the town is split. A local reporter asks where you stand.",
+      "opts": [
+        { "label": "Build it", "say": "This is thousands of jobs and the future of American industry. Build it.", "pos": 1.0 },
+        { "label": "Build it, but the company pays", "say": "Build it, but the company pays for the power plant and the water, not your family.", "pos": 0.2 },
+        { "label": "Let the town decide", "say": "That is for the people of this county to decide, not a company and not me.", "pos": -0.4 },
+        { "label": "Stop it", "say": "No more giant data centers until we know what they do to power bills and water.", "pos": -1.2 } ] },
+    { "id": "pk27-insulin", "k": 1, "when": "both", "title": "Insulin prices spike again",
+      "prompt": "A drug maker raises insulin prices for patients without coverage. A mother's video about rationing her son's insulin has twenty million views.",
+      "opts": [
+        { "label": "Cap it by law", "say": "Insulin should cost thirty five dollars a month for everyone, by law.", "pos": -1.2 },
+        { "label": "Shame the company", "say": "I am calling on this company to reverse it today, and I will name every company that does this.", "pos": -0.3 },
+        { "label": "More competition", "say": "Get the generics approved faster and prices fall on their own.", "pos": 0.6 } ] },
+    { "id": "pk27-strike", "k": 0, "when": "both", "title": "The rail strike",
+      "prompt": "Freight rail workers walk out over sick days. Shelves start to empty in the Midwest within a week.",
+      "opts": [
+        { "label": "Stand with the workers", "say": "Give them the sick days. Nobody should lose a job for getting sick.", "pos": -1.0 },
+        { "label": "Force a deal", "say": "Both sides get to the table tonight, and Congress forces a fair deal if they do not.", "pos": 0.0 },
+        { "label": "End the strike", "say": "The economy cannot stop for a strike. Get the trains moving.", "pos": 1.0 } ] }
+  ],
+  "crises": [
+    { "id": "pk27-ghost", "title": "A ghostwritten op ed", "prompt": "A newspaper reveals that {me}'s signature op ed on farm policy was written by a lobbyist for the largest seed company in the country.",
+      "opts": [
+        { "label": "Own it", "say": "My office should never have run it. It is withdrawn, and my staff will write my words from now on.", "risk": 0.12, "base": -0.2, "up": 0.05, "dn": -0.35 },
+        { "label": "Deny it", "say": "Every word in that piece is mine.", "risk": 0.45, "base": 0, "up": 0.06, "dn": -0.9 },
+        { "label": "Hit back", "say": "{op} has taken more from that industry than anyone in the race.", "risk": 0.38, "base": 0, "up": 0.28, "dn": -0.7 },
+        { "label": "Ride it out", "say": "Let the news cycle move on.", "risk": 0.3, "base": -0.25, "up": 0, "dn": -0.45 } ] },
+    { "id": "pk27-deepfake", "title": "A deepfake goes viral", "prompt": "A fake video of {me} insulting veterans spreads to forty million people before anyone flags it.",
+      "opts": [
+        { "label": "Prove it is fake", "say": "Here is the forensic report. It is fake, and whoever made it should face charges.", "risk": 0.15, "base": -0.1, "up": 0.12, "dn": -0.3 },
+        { "label": "Blame the other side", "say": "We all know who benefits from this.", "risk": 0.45, "base": 0, "up": 0.3, "dn": -0.8 },
+        { "label": "Go meet veterans", "say": "I am spending the week with veterans. They know who I am.", "risk": 0.2, "base": -0.15, "up": 0.2, "dn": -0.35 } ] }
+  ]
+}

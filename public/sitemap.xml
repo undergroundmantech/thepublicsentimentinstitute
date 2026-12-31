@@ -406,6 +406,9 @@
 <url><loc>https://onpointpolitics.us/privacy</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 <url><loc>https://onpointpolitics.us/terms</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 <url><loc>https://onpointpolitics.us/embeds</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://onpointpolitics.us/campaign-2028</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://onpointpolitics.us/campaign-2028/leaderboard</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+<url><loc>https://onpointpolitics.us/campaign-2028/editor</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
 <url><loc>https://onpointpolitics.us/results/2026</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 <url><loc>https://onpointpolitics.us/results/2026-08-18/florida-governor-republican-primary</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 <url><loc>https://onpointpolitics.us/results/2026-08-25/oklahoma-governor-republican-runoff</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
