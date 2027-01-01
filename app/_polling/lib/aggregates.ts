@@ -14,6 +14,10 @@ import { RAW_POLLS as TRACK, GOLD_STANDARD_NAMES as TRACK_GOLD } from "../righto
 import { GENERAL_2028_AGGS, PRIMARY_2028_MULTI } from "../2028/matchups";
 import { GENERIC_2028 } from "../2028/generic";
 import { GOLD_2026, LEAN_CAL_2026 } from "./ratings2026";
+import { EXTRA_POLLS } from "./extraPolls";
+// Jan 1 2027: polls from the VoteHub archive that our own lists did not have, added to the national averages
+// AVG_NO_EXTRA=1 runs the averages on our own lists alone, to see what the added polls change
+const withExtra = (id: string, polls: Poll[]): Poll[] => (process.env.AVG_NO_EXTRA ? polls : [...polls, ...(EXTRA_POLLS[id] ?? [])]);
 
 // 2025 governor races
 import { VA_GOV_POLLS, NJ_GOV_POLLS } from "../2025pollingview/data";
@@ -332,7 +336,7 @@ const RAW_AGGREGATES: AggregateDef[] = [
     seriesB: { label: "Republicans", color: RED },
     marginLabel: "Margin",
     fmtMargin: (n) => (Math.abs(n) < 0.05 ? "Even" : n > 0 ? `D+${n.toFixed(1)}` : `R+${Math.abs(n).toFixed(1)}`),
-    polls: GENERIC, gold: GENERIC_GOLD, goldMult: 2,
+    polls: withExtra("generic-ballot", GENERIC), gold: GENERIC_GOLD, goldMult: 2,
   },
   {
     id: "generic-ballot-2028",
@@ -361,7 +365,7 @@ const RAW_AGGREGATES: AggregateDef[] = [
     seriesB: { label: "Disapprove", color: MAGENTA },
     marginLabel: "Net approval",
     fmtMargin: netPM,
-    polls: TRUMP, gold: TRUMP_GOLD, goldMult: 2,
+    polls: withExtra("trump-approval", TRUMP), gold: TRUMP_GOLD, goldMult: 2,
   },
   {
     id: "vance-favorability",
@@ -376,7 +380,7 @@ const RAW_AGGREGATES: AggregateDef[] = [
     seriesB: { label: "Unfavorable", color: RED },
     marginLabel: "Net favorability",
     fmtMargin: netPM,
-    polls: VANCE, gold: VANCE_GOLD, goldMult: 2,
+    polls: withExtra("vance-favorability", VANCE), gold: VANCE_GOLD, goldMult: 2,
   },
   {
     id: "right-wrong-track",
@@ -497,7 +501,8 @@ function cleanPolls(d: AggregateDef, calibrated = d.category === "2028"): Poll[]
 
 // Nov 13 2026: the national averages weight up the 2026 Gold Standard (ratings2026.ts) in place of their old lists
 const GOLD_CATS = new Set(["Approval", "2026 House", "National mood", "2028", "2028 House"]);
-export const AGGREGATES: AggregateDef[] = RAW_AGGREGATES.map((d) => ({ ...d, gold: GOLD_CATS.has(d.category) ? GOLD_2026 : d.gold, polls: cleanPolls(d) }));
+// Jan 1 2027: the Gold Standard sample bonus is retired on the desk. Every firm, ours included, is weighed on the one scale in ratingsSite.ts.
+export const AGGREGATES: AggregateDef[] = RAW_AGGREGATES.map((d) => ({ ...d, gold: GOLD_CATS.has(d.category) ? [] : d.gold, polls: cleanPolls(d) }));
 /** Nov 13 2026: the 2026 Senate and governor averages closed with the election. They stay in AGGREGATES for the
  *  forecast race pages and are kept off the polling desk, which reads DESK_AGGREGATES. */
 export const RETIRED_CATEGORIES = new Set(["2026 Senate", "2026 Governor"]);
@@ -606,7 +611,7 @@ export function buildAggregate(def0: AggregateDef): BuiltAggregate {
         margin: round1(a - b),
         sampleSize: p.sampleSize,
         sampleType: p.sampleType,
-        grade: getPollsterEntry(p.pollster).grade,
+        grade: getPollsterEntry(p.pollster, p.endDate).grade,
         rLean: (p as Poll & { rLean?: number }).rLean,
         share: ((shA.get(adjusted[i] as Poll) ?? 0) + (shB.get(adjusted[i] as Poll) ?? 0)) / 2,
       };
@@ -666,7 +671,7 @@ function multiDef(id: string, label: string, title: string, subtitle: string, po
 // The Primaries category was retired from the polling desk. The primary poll
 // files stay on disk, but nothing registers them, so no Primaries tab renders.
 // Nov 13 2026: the 2028 Republican and Democratic primaries, every candidate.
-export const MULTI_AGGREGATES: MultiAggregateDef[] = PRIMARY_2028_MULTI;
+export const MULTI_AGGREGATES: MultiAggregateDef[] = PRIMARY_2028_MULTI.map((d) => ({ ...d, polls: withExtra(d.id, d.polls as Poll[]) as typeof d.polls }));
 
 export function buildMulti(def0: MultiAggregateDef): BuiltMulti {
   const def = { ...def0, polls: def0.polls.filter((p) => !isExcludedPollster(p.pollster)) };
@@ -687,7 +692,7 @@ export function buildMulti(def0: MultiAggregateDef): BuiltMulti {
       v: keys.map((k) => { const val = Number((p.results as Record<string, number>)[k]); return Number.isFinite(val) ? val : NaN; }),
       sampleSize: p.sampleSize,
       sampleType: p.sampleType,
-      grade: getPollsterEntry(p.pollster).grade,
+      grade: getPollsterEntry(p.pollster, p.endDate).grade,
     }))
     .filter((p) => p.v.some((x) => Number.isFinite(x)) && (!def0.from || p.date >= def0.from));
   const last = daily[daily.length - 1] ?? null;

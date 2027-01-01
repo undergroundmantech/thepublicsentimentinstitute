@@ -1,4 +1,5 @@
 import { SCORECARD_2026 } from "./ratings2026";
+import { SITE_RATINGS, RASMUSSEN_AS_HONEST_BEFORE, HONEST } from "./ratingsSite";
 export type SampleType = "LV" | "RV" | "A";
 
 export type Poll = {
@@ -125,7 +126,15 @@ function normalizePollsterKey(raw: string): string {
     .replace(/[–—]/g, "-");
 }
 
-export function getPollsterWeight(rawPollster: string): number {
+// Jan 1 2027: the averages take their pollster weights from the ratings published on the site (ratingsSite.ts), one scale
+// for every firm, our own included. The 2026 table below is kept only for names the site ratings file does not list.
+function siteEntry(rawPollster: string, endDate?: string): { grade: string; weight: number } | null {
+  if (endDate && endDate < RASMUSSEN_AS_HONEST_BEFORE && /rasmussen/i.test(rawPollster)) return HONEST;
+  return SITE_RATINGS[normalizePollsterKey(rawPollster)] ?? null;
+}
+
+export function getPollsterWeight(rawPollster: string, endDate?: string): number {
+  const site = siteEntry(rawPollster, endDate); if (site) return site.weight;
   const n = normalizePollsterKey(rawPollster);
   if (POLLSTER_SCORECARD[n]) return POLLSTER_SCORECARD[n].weight;
   for (const key of Object.keys(POLLSTER_SCORECARD)) {
@@ -137,7 +146,8 @@ export function getPollsterWeight(rawPollster: string): number {
   return UNKNOWN_POLLSTER_WEIGHT;
 }
 
-export function getPollsterEntry(rawPollster: string): { grade: string; weight: number } {
+export function getPollsterEntry(rawPollster: string, endDate?: string): { grade: string; weight: number } {
+  const site = siteEntry(rawPollster, endDate); if (site) return site;
   const n = normalizePollsterKey(rawPollster);
   if (POLLSTER_SCORECARD[n]) return POLLSTER_SCORECARD[n];
   for (const key of Object.keys(POLLSTER_SCORECARD)) {
@@ -352,7 +362,7 @@ export function pollWeight(
     recencyWeight(dAgo) *
     sampleTypeWeight(p.sampleType, opts) *
     pollsterRepetitionFactor(pollsterOccurrenceIndex, daysSinceNewestFromSameFirm) *
-    getPollsterWeight(p.pollster) *
+    getPollsterWeight(p.pollster, p.endDate) *
     undecidedPenalty(p.results, opts)
   );
 }

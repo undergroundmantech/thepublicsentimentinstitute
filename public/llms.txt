@@ -6,24 +6,24 @@
 
 Updated January 1, 2027.
 
-- National generic ballot: Democrats 54.1%, Republicans 41.0%, with polls through November 16, 2026.
-- 2028 national generic ballot: Democrats 48.5%, Republicans 37.9%, with polls through December 20, 2026.
-- Donald Trump job approval: Approve 38.2%, Disapprove 57.6%, with polls through December 21, 2026.
-- JD Vance favorability: Favorable 37.9%, Unfavorable 54.9%, with polls through December 14, 2026.
-- Right track wrong track: Right track 27.8%, Wrong track 59.4%, with polls through December 20, 2026.
-- 2028 Vance v. Newsom: Vance 39.8%, Newsom 49.4%, with polls through December 20, 2026.
-- 2028 Vance v. Ocasio-Cortez: Vance 42.0%, Ocasio-Cortez 44.3%, with polls through December 7, 2026.
-- 2028 Vance v. Harris: Vance 39.8%, Harris 49.8%, with polls through December 20, 2026.
-- 2028 Rubio v. Harris: Rubio 40.5%, Harris 48.2%, with polls through December 20, 2026.
-- 2028 Rubio v. Newsom: Rubio 40.6%, Newsom 47.8%, with polls through December 20, 2026.
-- 2028 Rubio v. Ocasio-Cortez: Rubio 42.4%, Ocasio-Cortez 47.6%, with polls through December 7, 2026.
-- 2028 Vance v. Buttigieg: Vance 38.7%, Buttigieg 50.1%, with polls through December 20, 2026.
-- 2028 Rubio v. Buttigieg: Rubio 38.9%, Buttigieg 49.4%, with polls through December 20, 2026.
-- 2028 Rubio v. Ossoff: Rubio 38.8%, Ossoff 48.7%, with polls through December 20, 2026.
-- 2028 Vance v. Ossoff: Vance 38.1%, Ossoff 49.6%, with polls through December 20, 2026.
-- 2028 DeSantis v. Buttigieg: DeSantis 40.6%, Buttigieg 49.1%, with polls through December 21, 2026.
-- 2028 Republican presidential primary: Vance 32.2%, Rubio 25.3%, with polls through December 21, 2026.
-- 2028 Democratic presidential primary: Harris 23.7%, Newsom 13.5%, with polls through December 20, 2026.
+- National generic ballot: Democrats 53.9%, Republicans 41.7%, with polls through November 16, 2026.
+- 2028 national generic ballot: Democrats 48.9%, Republicans 37.7%, with polls through December 20, 2026.
+- Donald Trump job approval: Approve 38.2%, Disapprove 59.7%, with polls through December 21, 2026.
+- JD Vance favorability: Favorable 38.2%, Unfavorable 55.2%, with polls through December 14, 2026.
+- Right track wrong track: Right track 27.6%, Wrong track 61.3%, with polls through December 20, 2026.
+- 2028 Vance v. Newsom: Vance 40.0%, Newsom 48.5%, with polls through December 20, 2026.
+- 2028 Vance v. Ocasio-Cortez: Vance 42.0%, Ocasio-Cortez 43.2%, with polls through December 7, 2026.
+- 2028 Vance v. Harris: Vance 39.5%, Harris 49.6%, with polls through December 20, 2026.
+- 2028 Rubio v. Harris: Rubio 40.7%, Harris 48.2%, with polls through December 20, 2026.
+- 2028 Rubio v. Newsom: Rubio 40.1%, Newsom 47.3%, with polls through December 20, 2026.
+- 2028 Rubio v. Ocasio-Cortez: Rubio 42.6%, Ocasio-Cortez 47.1%, with polls through December 7, 2026.
+- 2028 Vance v. Buttigieg: Vance 38.5%, Buttigieg 49.1%, with polls through December 20, 2026.
+- 2028 Rubio v. Buttigieg: Rubio 38.1%, Buttigieg 49.1%, with polls through December 20, 2026.
+- 2028 Rubio v. Ossoff: Rubio 38.8%, Ossoff 48.2%, with polls through December 20, 2026.
+- 2028 Vance v. Ossoff: Vance 38.3%, Ossoff 49.4%, with polls through December 20, 2026.
+- 2028 DeSantis v. Buttigieg: DeSantis 39.0%, Buttigieg 43.6%, with polls through December 21, 2026.
+- 2028 Republican presidential primary: Vance 33.4%, Rubio 25.7%, with polls through December 21, 2026.
+- 2028 Democratic presidential primary: Harris 24.2%, Newsom 13.9%, with polls through December 20, 2026.
 - Trump approval by state and county: 38.7% approve and 57.2% disapprove nationally in our estimate for December 20, 2026. Every state and county is at https://onpointpolitics.us/approval
 - 2028 forecast: a generic Democrat leads a generic Republican by 8.8 points. Any matchup, state and county is at https://onpointpolitics.us/2028
 
@@ -41,32 +41,32 @@ On Point Polling runs private polls, market research and public opinion research
 - [On Point Politics: 2028 election forecast, polling averages and 2027 governor races](https://onpointpolitics.us/): Independent, nonpartisan election forecasts and polling averages from On Point Polling: the 2028 model for any matchup, the 2027 governor races and Trump approval.
 - [2028 presidential election forecast: every matchup, state and county](https://onpointpolitics.us/2028): Pick any Democrat and any Republican and see the 2028 electoral map, every state and every county. A generic Democrat leads a generic Republican by 8.8 points today.
 - [2028 Senate forecast: every race and candidate](https://onpointpolitics.us/senate): The 2028 Senate races, state by state, with the candidates who may run and how each race moves with the presidential matchup.
-- [2028 Democratic primary forecast: every state and county](https://onpointpolitics.us/democratic-primary): Who wins the 2028 Democratic nomination, state by state and county by county. Harris leads the national average at 23.7%.
-- [2028 Republican primary forecast: every state and county](https://onpointpolitics.us/republican-primary): Who wins the 2028 Republican nomination, state by state and county by county. Vance leads the national average at 32.2%.
+- [2028 Democratic primary forecast: every state and county](https://onpointpolitics.us/democratic-primary): Who wins the 2028 Democratic nomination, state by state and county by county. Harris leads the national average at 24.2%.
+- [2028 Republican primary forecast: every state and county](https://onpointpolitics.us/republican-primary): Who wins the 2028 Republican nomination, state by state and county by county. Vance leads the national average at 33.4%.
 - [2027 governor forecasts: Kentucky, Mississippi and Louisiana](https://onpointpolitics.us/2027): Forecasts for the three governor races of 2027, each run 20,000 times, with every county and every likely matchup.
 - [Kentucky governor 2027 forecast by county](https://onpointpolitics.us/2027-kentucky): The 2027 Kentucky governor forecast: who is favored, by how much, every likely matchup and every county.
 - [Mississippi governor 2027 forecast by county](https://onpointpolitics.us/2027-mississippi): The 2027 Mississippi governor forecast: who is favored, by how much, every likely matchup and every county.
 - [Louisiana governor 2027 forecast by county](https://onpointpolitics.us/2027-louisiana): The 2027 Louisiana governor forecast: who is favored, by how much, every likely matchup and every county.
 - [Polling averages: Trump approval, generic ballot and 2028 matchups](https://onpointpolitics.us/averages): Live polling averages with every poll behind them and how each one is weighted: Trump approval, the generic ballot, right track and the 2028 head to heads.
-- [National generic ballot polling average](https://onpointpolitics.us/averages-generic-ballot): National generic ballot: Democrats 54.1%, Republicans 41.0% in our average, with polls through November 16, 2026. Every poll and its weight.
-- [2028 national generic ballot polling average](https://onpointpolitics.us/averages-generic-ballot-2028): 2028 national generic ballot: Democrats 48.5%, Republicans 37.9% in our average, with polls through December 20, 2026. Every poll and its weight.
-- [Donald Trump job approval polling average](https://onpointpolitics.us/averages-trump-approval): Donald Trump job approval: Approve 38.2%, Disapprove 57.6% in our average, with polls through December 21, 2026. Every poll and its weight.
-- [JD Vance favorability polling average](https://onpointpolitics.us/averages-vance-favorability): JD Vance favorability: Favorable 37.9%, Unfavorable 54.9% in our average, with polls through December 14, 2026. Every poll and its weight.
-- [Right track wrong track polling average](https://onpointpolitics.us/averages-right-wrong-track): Right track wrong track: Right track 27.8%, Wrong track 59.4% in our average, with polls through December 20, 2026. Every poll and its weight.
-- [2028 Vance v. Newsom polling average](https://onpointpolitics.us/averages-2028-vance-newsom): 2028 Vance v. Newsom: Vance 39.8%, Newsom 49.4% in our average, with polls through December 20, 2026. Every poll and its weight.
-- [2028 Vance v. Ocasio-Cortez polling average](https://onpointpolitics.us/averages-2028-vance-ocasio-cortez): 2028 Vance v. Ocasio-Cortez: Vance 42.0%, Ocasio-Cortez 44.3% in our average, with polls through December 7, 2026. Every poll and its weight.
-- [2028 Vance v. Harris polling average](https://onpointpolitics.us/averages-2028-vance-harris): 2028 Vance v. Harris: Vance 39.8%, Harris 49.8% in our average, with polls through December 20, 2026. Every poll and its weight.
-- [2028 Rubio v. Harris polling average](https://onpointpolitics.us/averages-2028-rubio-harris): 2028 Rubio v. Harris: Rubio 40.5%, Harris 48.2% in our average, with polls through December 20, 2026. Every poll and its weight.
-- [2028 Rubio v. Newsom polling average](https://onpointpolitics.us/averages-2028-rubio-newsom): 2028 Rubio v. Newsom: Rubio 40.6%, Newsom 47.8% in our average, with polls through December 20, 2026. Every poll and its weight.
-- [2028 Rubio v. Ocasio-Cortez polling average](https://onpointpolitics.us/averages-2028-rubio-ocasio-cortez): 2028 Rubio v. Ocasio-Cortez: Rubio 42.4%, Ocasio-Cortez 47.6% in our average, with polls through December 7, 2026. Every poll and its weight.
-- [2028 Vance v. Buttigieg polling average](https://onpointpolitics.us/averages-2028-vance-buttigieg): 2028 Vance v. Buttigieg: Vance 38.7%, Buttigieg 50.1% in our average, with polls through December 20, 2026. Every poll and its weight.
-- [2028 Rubio v. Buttigieg polling average](https://onpointpolitics.us/averages-2028-rubio-buttigieg): 2028 Rubio v. Buttigieg: Rubio 38.9%, Buttigieg 49.4% in our average, with polls through December 20, 2026. Every poll and its weight.
-- [2028 Rubio v. Ossoff polling average](https://onpointpolitics.us/averages-2028-rubio-ossoff): 2028 Rubio v. Ossoff: Rubio 38.8%, Ossoff 48.7% in our average, with polls through December 20, 2026. Every poll and its weight.
-- [2028 Vance v. Ossoff polling average](https://onpointpolitics.us/averages-2028-vance-ossoff): 2028 Vance v. Ossoff: Vance 38.1%, Ossoff 49.6% in our average, with polls through December 20, 2026. Every poll and its weight.
-- [2028 DeSantis v. Buttigieg polling average](https://onpointpolitics.us/averages-2028-desantis-buttigieg): 2028 DeSantis v. Buttigieg: DeSantis 40.6%, Buttigieg 49.1% in our average, with polls through December 21, 2026. Every poll and its weight.
-- [2028 Republican presidential primary polling average](https://onpointpolitics.us/averages-2028-gop-primary): 2028 Republican presidential primary: Vance 32.2%, Rubio 25.3% in our average, with polls through December 21, 2026.
-- [2028 Democratic presidential primary polling average](https://onpointpolitics.us/averages-2028-dem-primary): 2028 Democratic presidential primary: Harris 23.7%, Newsom 13.5% in our average, with polls through December 20, 2026.
-- [Trump approval rating by state and county](https://onpointpolitics.us/approval): Estimated Trump approval in every state and county, built from our national polls. Nationally 38.2% approve and 57.6% disapprove in the polling average.
+- [National generic ballot polling average](https://onpointpolitics.us/averages-generic-ballot): National generic ballot: Democrats 53.9%, Republicans 41.7% in our average, with polls through November 16, 2026. Every poll and its weight.
+- [2028 national generic ballot polling average](https://onpointpolitics.us/averages-generic-ballot-2028): 2028 national generic ballot: Democrats 48.9%, Republicans 37.7% in our average, with polls through December 20, 2026. Every poll and its weight.
+- [Donald Trump job approval polling average](https://onpointpolitics.us/averages-trump-approval): Donald Trump job approval: Approve 38.2%, Disapprove 59.7% in our average, with polls through December 21, 2026. Every poll and its weight.
+- [JD Vance favorability polling average](https://onpointpolitics.us/averages-vance-favorability): JD Vance favorability: Favorable 38.2%, Unfavorable 55.2% in our average, with polls through December 14, 2026. Every poll and its weight.
+- [Right track wrong track polling average](https://onpointpolitics.us/averages-right-wrong-track): Right track wrong track: Right track 27.6%, Wrong track 61.3% in our average, with polls through December 20, 2026. Every poll and its weight.
+- [2028 Vance v. Newsom polling average](https://onpointpolitics.us/averages-2028-vance-newsom): 2028 Vance v. Newsom: Vance 40.0%, Newsom 48.5% in our average, with polls through December 20, 2026. Every poll and its weight.
+- [2028 Vance v. Ocasio-Cortez polling average](https://onpointpolitics.us/averages-2028-vance-ocasio-cortez): 2028 Vance v. Ocasio-Cortez: Vance 42.0%, Ocasio-Cortez 43.2% in our average, with polls through December 7, 2026. Every poll and its weight.
+- [2028 Vance v. Harris polling average](https://onpointpolitics.us/averages-2028-vance-harris): 2028 Vance v. Harris: Vance 39.5%, Harris 49.6% in our average, with polls through December 20, 2026. Every poll and its weight.
+- [2028 Rubio v. Harris polling average](https://onpointpolitics.us/averages-2028-rubio-harris): 2028 Rubio v. Harris: Rubio 40.7%, Harris 48.2% in our average, with polls through December 20, 2026. Every poll and its weight.
+- [2028 Rubio v. Newsom polling average](https://onpointpolitics.us/averages-2028-rubio-newsom): 2028 Rubio v. Newsom: Rubio 40.1%, Newsom 47.3% in our average, with polls through December 20, 2026. Every poll and its weight.
+- [2028 Rubio v. Ocasio-Cortez polling average](https://onpointpolitics.us/averages-2028-rubio-ocasio-cortez): 2028 Rubio v. Ocasio-Cortez: Rubio 42.6%, Ocasio-Cortez 47.1% in our average, with polls through December 7, 2026. Every poll and its weight.
+- [2028 Vance v. Buttigieg polling average](https://onpointpolitics.us/averages-2028-vance-buttigieg): 2028 Vance v. Buttigieg: Vance 38.5%, Buttigieg 49.1% in our average, with polls through December 20, 2026. Every poll and its weight.
+- [2028 Rubio v. Buttigieg polling average](https://onpointpolitics.us/averages-2028-rubio-buttigieg): 2028 Rubio v. Buttigieg: Rubio 38.1%, Buttigieg 49.1% in our average, with polls through December 20, 2026. Every poll and its weight.
+- [2028 Rubio v. Ossoff polling average](https://onpointpolitics.us/averages-2028-rubio-ossoff): 2028 Rubio v. Ossoff: Rubio 38.8%, Ossoff 48.2% in our average, with polls through December 20, 2026. Every poll and its weight.
+- [2028 Vance v. Ossoff polling average](https://onpointpolitics.us/averages-2028-vance-ossoff): 2028 Vance v. Ossoff: Vance 38.3%, Ossoff 49.4% in our average, with polls through December 20, 2026. Every poll and its weight.
+- [2028 DeSantis v. Buttigieg polling average](https://onpointpolitics.us/averages-2028-desantis-buttigieg): 2028 DeSantis v. Buttigieg: DeSantis 39.0%, Buttigieg 43.6% in our average, with polls through December 21, 2026. Every poll and its weight.
+- [2028 Republican presidential primary polling average](https://onpointpolitics.us/averages-2028-gop-primary): 2028 Republican presidential primary: Vance 33.4%, Rubio 25.7% in our average, with polls through December 21, 2026.
+- [2028 Democratic presidential primary polling average](https://onpointpolitics.us/averages-2028-dem-primary): 2028 Democratic presidential primary: Harris 24.2%, Newsom 13.9% in our average, with polls through December 20, 2026.
+- [Trump approval rating by state and county](https://onpointpolitics.us/approval): Estimated Trump approval in every state and county, built from our national polls. Nationally 38.2% approve and 59.7% disapprove in the polling average.
 - [Pollster ratings: 2024, 2025 and 2026 polls graded](https://onpointpolitics.us/pollsters): Which pollsters were most accurate in 2024, 2025 and 2026. 2,596 polls from 267 pollsters, graded against the results and the other polls of each race.
 - [2028 presidential candidates: polls and odds](https://onpointpolitics.us/candidate): 56 people who could run for president in 2028, with each one's chance of the nomination and of winning in November.
 - [County forecasts: 2028 in the 100 largest counties](https://onpointpolitics.us/county): The 2028 presidential forecast, past results and Trump approval for the 100 counties that cast the most votes.
