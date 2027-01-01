@@ -2,6 +2,7 @@ import { watchMaps } from './gloss.js';
 import './count.js';
 import { duel, results, n0, $, $$, esc, data, calm, lead, last, prow, tip, spark, rating, color, reveal, roll, dial } from './lib.js';
 import { mountScene } from './scene.js';
+import { newYear } from './ny.js';
 import { geo, shape, countyPath, box, ringed, wipe, assemble, click, markMap } from './shapes.js';
 import { mountSwing, stateTip } from './swing.js';
 import { homeArticles } from './articles.js';
@@ -107,6 +108,7 @@ async function buildHome() {
 }
 function boot(saved) {
   if (saved && typeof saved === 'object') { Object.assign(PG.SEL, saved); PG.generic(); }
+  newYear($('.scene'), calm);
   buildHome().catch(e => { console.error(e); $('#heroText').textContent = 'The numbers did not load. Reload the page to try again.'; });
   render();
 }

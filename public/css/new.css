@@ -205,3 +205,10 @@ b.gr{display:inline-grid;grid-template-columns:none;place-items:center;gap:0;mar
 @media(max-width:800px){.calc{grid-template-columns:1fr}}
 .svc li.at,.svc li>a{display:block}.svc li>a h3{text-decoration:underline;text-underline-offset:4px}
 .sdet .brief label,.sdet .brief small{color:#110019}.sdet .brief{margin-top:18px}
+.stl{display:flex;flex-wrap:wrap;gap:8px 10px;max-width:none}.stl a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:15px;text-decoration:none}.stl a.at{border-color:var(--violet)}
+/* New Year, first week of January */
+.stage .nyfx{pointer-events:none;z-index:1}
+.nyk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;font-size:15px}
+.nyk[hidden]{display:none}
+.nyb{font:inherit;font-weight:750;color:#110019;background:#f5c451;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.nyb:hover{background:#ffe9a8}.nyk a{color:#ffe9a8}
