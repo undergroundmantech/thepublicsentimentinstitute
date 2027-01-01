@@ -193,3 +193,7 @@ header.top .logo{flex:none}
 @media(prefers-reduced-motion:reduce){.promo2 .pc img{transition:none}.promo2 .pc:hover img{transform:none}}
 @media(min-width:761px){.acts.a3{flex-wrap:nowrap;gap:10px}.acts.a3 .btn{padding-inline:16px;white-space:nowrap}}
 .btn.line.gme{box-shadow:inset 0 0 0 2px #ffd166}
+
+/* grade badges: keep the letter centered; the .gr bar rows above share the class name */
+b.gr{display:inline-grid;grid-template-columns:none;place-items:center;gap:0;margin-top:0;text-align:center;line-height:1;vertical-align:middle}
+.facts b.gr{display:grid;width:100%;height:84px}
