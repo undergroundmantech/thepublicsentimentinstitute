@@ -22,6 +22,7 @@ const parse = () => { let h = decodeURIComponent(location.hash.slice(1)); h = h.
 /* menu */
 const shut = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); };
 menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
+{ const hm = $('.hm'); if (hm) { hm.addEventListener('click', e => { if (e.target.closest('a')) { hm.classList.add('shut'); document.activeElement?.blur(); } }); hm.addEventListener('mouseleave', () => hm.classList.remove('shut')); } }
 addEventListener('keydown', e => { if (e.key === '/' && here !== 'search' && !e.target.closest?.('input,textarea,select')) { e.preventDefault(); location.hash = 'search'; } if (e.key === 'Escape') { shut(); tip(); } });
 document.addEventListener('click', e => { if (!e.target.closest('.top')) shut(); if (e.target.closest('.skip')) { e.preventDefault(); $('#main-content').focus(); } });
 

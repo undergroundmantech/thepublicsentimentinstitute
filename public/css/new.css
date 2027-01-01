@@ -212,3 +212,22 @@ b.gr{display:inline-grid;grid-template-columns:none;place-items:center;gap:0;mar
 .nyk[hidden]{display:none}
 .nyb{font:inherit;font-weight:750;color:#110019;background:#f5c451;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
 .nyb:hover{background:#ffe9a8}.nyk a{color:#ffe9a8}
+/* Hire us menu: every client and careers page */
+.hm{position:relative;display:flex;align-items:center}
+.hmp{display:none}
+#nav .hmp h3{font:750 13px/1.2 "Instrument Sans",sans-serif;color:var(--mute,#b9a9c9);margin:0 0 6px;letter-spacing:0}
+#nav .hmp a{min-height:36px!important;padding:0!important;font-size:15px!important;font-weight:600;white-space:normal;border:0}
+#nav .hmp a::after{display:none}
+#nav .hmp a:hover{color:#ffe9a8}
+@media(min-width:761px){
+.hm::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.hm:is(:hover,:focus-within):not(.shut) .hmp{display:grid}
+.hmp{position:absolute;right:0;top:calc(100% + 10px);grid-template-columns:repeat(3,200px);gap:8px 26px;padding:20px 22px;background:#1a0a26;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.6);z-index:30}
+}
+@media(max-width:760px){
+.hm{display:block}
+.hm>a.hire{display:flex;justify-content:center}
+.hmp{display:block;padding:6px 0 0}
+#nav .hmp h3{margin:18px 0 2px;font-size:14px}
+#nav .hmp a{min-height:44px!important;font-size:17px!important;border-top:1px solid var(--line)}
+}
