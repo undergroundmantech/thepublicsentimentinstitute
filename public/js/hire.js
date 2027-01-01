@@ -105,6 +105,6 @@ export async function pHire(el, next, sub) {
   <section class="sec bar"><div class="wrap"><h2>We also build the tools</h2><ul class="svc">${MORE.map(s => `<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ul></div></section>
   <section class="sec contact" id="t-ask"><div class="wrap"><h2>Tell us what you need to decide</h2><p style="font-size:19px">Send the race or topic, the place, the timeline and an estimated budget.</p><p style="max-width:none"><a class="n" href="mailto:${MAIL}">${MAIL}</a></p><p>Or <a href="#contact">send a brief</a> and get a written quote, usually the same business day.</p></div></section>${next('record', 'Check our record', 'articles', 'Read our polls')}`;
   hero(el); wireServices(el, plan(el)); if (tl) tl.wire($('#t-detail', el)); $$('.ln,.bc', el).forEach(e => reveal(e));
-  const at = sub && !seg && !sv && !gd && !st && !tl && (el.querySelector('#w-' + CSS.escape(sub)) || el.querySelector('#t-' + CSS.escape(sub))); if (at) { at.classList.add('at'); setTimeout(() => at.scrollIntoView({ block: 'center' }), 60); }
+  const at = sub && !seg && !sv && !gd && !st && !tl && (el.querySelector('#w-' + CSS.escape(sub)) || el.querySelector('#t-' + CSS.escape(sub))); if (at) { at.classList.add('at'); setTimeout(() => at.scrollIntoView({ block: at.tagName === 'SECTION' ? 'start' : 'center' }), 60); }
   $$('[data-to]', el).forEach(a => a.onclick = e => { e.preventDefault(); $('#t-' + a.dataset.to, el).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
 }
