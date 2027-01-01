@@ -3,7 +3,9 @@ import { $, esc, data, date, lead, csv } from './lib.js';
 const GC = { A: '#30b981', B: '#8fd16a', C: '#e7bd3d', D: '#ef8038', F: '#b8552a' }, f1 = x => x.toFixed(1), sg = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
 const badge = g => g ? `<b class="gr" style="--g:${GC[g]}">${g}</b>` : '<b class="gr no">·</b>', vs = x => Math.abs(x) < .05 ? 'Same as the field' : `${f1(Math.abs(x))} ${x < 0 ? 'closer' : 'further off'}`;
 export async function pPollsters(el, head, next, sub) {
-  const P = await data('pollsters'), F = P.f.map(r => ({ slug: r[0], name: r[1], n: r[2], err: r[3], pm: r[4], spm: r[5], bias: r[6], right: r[7], called: r[8], g: r[9], polls: r[10], c26: r[11], c24: r[12], np: r[13], c25: r[14] || [0, 0], sc: r[15] || [0, 0, 0, 0, 0] })), R = P.r, one = F.find(x => x.slug === sub);
+  let P = await data('pollsters');
+  if (P.a25 == null || !P.f[0][15]) P = await fetch('data/pollsters.json', { cache: 'reload' }).then(r => r.json()); // an older cached copy without 2025 or scores
+  const F = P.f.map(r => ({ slug: r[0], name: r[1], n: r[2], err: r[3], pm: r[4], spm: r[5], bias: r[6], right: r[7], called: r[8], g: r[9], polls: r[10], c26: r[11], c24: r[12], np: r[13], c25: r[14] || [0, 0], sc: r[15] || [0, 0, 0, 0, 0] })), R = P.r, one = F.find(x => x.slug === sub);
   const rname = k => R[k][0], cav = k => k.startsWith('p24') ? P.a24 : k.startsWith('g25') ? P.a25 : P.a26, cy = c => c[0] ? f1(c[1]) : '', cs = (c, y, a) => c[0] ? `In ${y}, its polls of ${c[0]} ${c[0] > 1 ? 'races' : 'race'} missed by ${f1(c[1])} points on average, when all the ${y} polls we scored missed by ${f1(a)}.` : '', tb = (h, rows) => `<div class="printout"><div class="scrollx"><table class="recs"><thead><tr>${h.map((x, i) => `<th${i ? ' class="r"' : ''}>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
   if (one) {
     const L = one.polls.slice().sort((a, b) => a[3] - b[3]), rank = F.filter(x => x.g).indexOf(one) + 1, NG = F.filter(x => x.g).length;

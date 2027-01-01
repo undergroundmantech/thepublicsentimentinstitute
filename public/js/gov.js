@@ -11,7 +11,9 @@ const when = s => s.jungle.length ? [[s.meta.primary, 'Primary', 'Every candidat
 const tabs = (G, on) => `<nav class="seg tabs gtabs" aria-label="2027 governor races"><a href="#2027"${on ? '' : ' aria-current="page"'}>All three</a>${G.map(s => `<a href="#2027-${slim(s)}"${s === on ? ' aria-current="page"' : ''}>${s.name}</a>`).join('')}</nav>`;
 
 export async function p2027(el, sub) {
-  const [G, Q] = await Promise.all([data('gov27'), geo()]), s = G.find(x => slim(x) === sub || x.code.toLowerCase() === sub);
+  let [G, Q] = await Promise.all([data('gov27'), geo()]);
+  if (G.some(x => x.pc && x.pc.R && !x.pc.R.v)) G = await fetch('data/gov27.json', { cache: 'reload' }).then(r => r.json()); // an older cached copy without vote totals
+  const s = G.find(x => slim(x) === sub || x.code.toLowerCase() === sub);
   return s ? race(el, s, G, Q) : all(el, G);
 }
 
